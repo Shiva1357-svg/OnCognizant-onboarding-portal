@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Onboarding Progress | OnboardOne</title>
+<link rel="stylesheet" th:href="@{/css/portal.css}">
+</head>
+<body>
+	<div th:replace="~{fragments :: bgvHeader}"></div>
+	<div class="brand-line">
+		<strong>OnboardOne</strong><span>Global Onboarding</span>
+	</div>
+	<div th:replace="~{fragments :: nav}"></div>
+	<main class="content-page">
+		<div th:if="${param.submitted}" class="alert success">Your offer
+			response has been submitted successfully.</div>
+		<div th:if="${param.completed}" class="alert success">Your demo
+			pre-joining details have been marked as submitted.</div>
+		<div th:if="${successMessage}" class="alert success"
+			th:text="${successMessage}"></div>
+		<div class="welcome-note">
+			<b>Dear <span th:text="${candidateName}">Candidate</span>,
+			</b>
+			<p>
+				Your joining date with OnboardOne is <b>30 May 2027</b>. Please
+				complete the background verification and pre-joining forms as soon
+				as possible to help us prepare for your first day.
+			</p>
+		</div>
+		<div class="progress-track">
+			<div class="track-step active">
+				<span>♙</span><b>Background Verification</b>
+			</div>
+			<i></i>
+			<div class="track-step">
+				<span>▤</span><b>Pre Joining</b>
+			</div>
+			<i></i>
+			<div class="track-step">
+				<span>♧</span><b>Onboarding Pass</b><small>Generated three
+					days before joining, subject to completion and validation</small>
+			</div>
+		</div>
+		<div class="panel prejoin-panel">
+			<h2>Welcome to OnboardOne!</h2>
+			<p>
+				As part of your pre-joining formalities, please proceed to fill your
+				information by clicking <a class="text-link" th:href="@{/bgv}">here</a>.
+			</p>
+			<p>
+				Thanks and Regards,<br>Talent Acquisition Group
+			</p>
+			<p class="muted">The demo onboarding pass becomes eligible for
+				generation after required pre-joining forms and document checks are
+				complete. This local demo does not perform real background
+				verification.</p>
+			<a class="outline-btn link-button" th:href="@{/bgv}">OPEN
+				DOCUMENT SUBMISSION</a>
+		</div>
+	</main>
+	<footer>
+	</footer>
+</body>
+</html>

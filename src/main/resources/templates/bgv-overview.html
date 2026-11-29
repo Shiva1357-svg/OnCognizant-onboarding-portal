@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Background Verification | OnboardOne</title>
+    <link rel="stylesheet" th:href="@{/css/portal.css}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .bgv-overview {
+            width: 100%;
+            background: #f5f5f5;
+            color: #333;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px 0 0;
+        }
+
+        .bgv-instructions {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 35px 25px;
+        }
+
+        .joining-date {
+            color: #397e84;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 5px 0 20px;
+        }
+
+        .joining-date strong {
+            color: #2a9c48;
+        }
+
+        .instruction-text {
+            color: #333;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 12px 0;
+        }
+
+        /* Compact Cognizant-style progress tracker */
+        .milestone-page {
+            width: 100%;
+            min-height: 0;
+            background: #f5f5f5;
+            padding: 22px 0 15px;
+        }
+
+        .milestone-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+            gap: 0;
+        }
+
+        .milestone {
+            min-height: 105px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: center;
+            padding: 0 12px;
+            border: none;
+            text-decoration: none;
+            color: #444;
+            position: relative;
+            background: transparent;
+        }
+
+        /* Connecting line between milestone circles */
+        .milestone:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            width: 100%;
+            height: 1px;
+            background: #c9c9c9;
+            z-index: 0;
+        }
+
+        .milestone-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            min-height: 42px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 7px;
+            background: #f5f5f5;
+            border: 1px solid #ccc;
+            color: #a5a5a5;
+            position: relative;
+            z-index: 1;
+        }
+
+        .milestone-icon svg {
+            width: 23px;
+            height: 23px;
+            max-width: 23px;
+            max-height: 23px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .milestone.active .milestone-icon {
+            background: #00ad50;
+            border: 1px solid #00ad50;
+            color: #fff;
+        }
+
+        .milestone.active .milestone-title {
+            color: #39985f;
+            font-weight: 600;
+        }
+
+        .milestone-title {
+            font-size: 11px;
+            font-weight: 400;
+            line-height: 1.3;
+            margin: 0;
+        }
+
+        .milestone-description {
+            font-size: 10px;
+            line-height: 1.25;
+            color: #333;
+            margin: 2px 0 0;
+            max-width: 220px;
+        }
+
+        /* Welcome message is a separate full-width section,
+           not part of the third milestone */
+        .welcome-message {
+            display: block;
+            width: 100%;
+            margin: 15px 0 0;
+            padding: 15px 35px;
+            background: #f0eef0;
+            color: #333;
+            font-size: 12px;
+            line-height: 1.4;
+            text-align: left;
+        }
+
+        .welcome-message p {
+            margin: 0 0 10px;
+        }
+
+        .welcome-message p:last-child {
+            margin-bottom: 0;
+        }
+
+        .welcome-message a {
+            color: #1683c5;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        @media (max-width: 850px) {
+            .bgv-instructions {
+                padding: 15px 20px;
+            }
+
+            .joining-date {
+                font-size: 20px;
+            }
+
+            .instruction-text {
+                font-size: 14px;
+            }
+
+            .milestone-container {
+                grid-template-columns: 1fr;
+                max-width: 100%;
+            }
+
+            .milestone {
+                min-height: 95px;
+                border: none;
+                padding: 8px 15px;
+            }
+
+            .milestone:not(:last-child)::after {
+                display: none;
+            }
+
+            .welcome-message {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+     <!-- BGV-specific header -->
+    <div th:replace="~{fragments :: bgvHeader}"></div>
+
+    <!-- Common navigation -->
+    <div th:replace="~{fragments :: nav}"></div>
+
+    <main class="bgv-overview">
+
+        <!-- Joining Date and Instructions -->
+        <div class="bgv-instructions">
+
+            <p class="joining-date">
+                Your joining date with Cognizant is
+                <strong th:text="${joiningDate}">30 May 2027</strong>
+            </p>
+
+            <p class="instruction-text">
+                Later hires: To avoid delaying in your joining date,
+                complete all background verification (within seven (7)
+                days of offer acceptance / no later than five (5) days
+                prior to scheduled date of joining (DOJ). If your DOJ
+                is less than five (5) days away, you must complete all
+                background verification no later than one (1) day prior
+                to your DOJ. Failure to do so, will result in a delayed
+                start date.
+            </p>
+
+            <p class="instruction-text">
+                Campus Hires: Campus hires are advised to complete the
+                background verification as soon as possible, in order
+                to fast-track the onboarding process.
+            </p>
+
+        </div>
+
+        <!-- Three Milestones -->
+        <section class="milestone-page">
+
+            <div class="milestone-container">
+
+                <!-- Background Verification -->
+                <a class="milestone active"
+                   th:href="@{/bgv/documents}">
+
+                    <div class="milestone-icon">
+                        <svg viewBox="0 0 48 48">
+                            <circle cx="22" cy="14" r="7"></circle>
+                            <path d="M9 38v-5c0-8 6-12 13-12 5 0 9 2 11 6"></path>
+                            <circle cx="34" cy="34" r="9"></circle>
+                            <path d="M30 34l3 3 5-6"></path>
+                        </svg>
+                    </div>
+
+                    <h2 class="milestone-title">
+                        Background Verification
+                    </h2>
+
+                </a>
+
+                <!-- Pre Joining -->
+                <a class="milestone"
+                   th:href="@{/prejoining}">
+
+                    <div class="milestone-icon">
+                        <svg viewBox="0 0 48 48">
+                            <rect x="12" y="9" width="24" height="32" rx="3"></rect>
+                            <path d="M19 9V6h10v3"></path>
+                            <path d="M18 20l3 3 5-5"></path>
+                            <path d="M29 21h3"></path>
+                            <path d="M18 31l3 3 5-5"></path>
+                            <path d="M29 32h3"></path>
+                        </svg>
+                    </div>
+
+                    <h2 class="milestone-title">
+                        Pre Joining
+                    </h2>
+
+                </a>
+
+                <!-- Onboarding Pass -->
+                <div class="milestone disabled">
+
+                    <div class="milestone-icon">
+                        <svg viewBox="0 0 48 48">
+                            <path d="M7 15l7-8 10 5 7-2 10 7-6 8-8-5"></path>
+                            <path d="M15 23l8-7c2-2 5 1 3 3l-5 5"></path>
+                            <path d="M21 24l9 8c3 3 6-1 3-4"></path>
+                            <path d="M17 28l8 8c3 3 6-1 3-4"></path>
+                            <path d="M13 25l-4 6c-2 3 2 6 5 3l5-5"></path>
+                        </svg>
+                    </div>
+
+                    <p class="milestone-description">
+                        Onboarding Pass will be generated
+                        <strong>three days before your DOJ,</strong>
+                        provided all pre-joining formalities are complete.
+                    </p>
+
+                </div>
+
+            </div>
+            <!-- milestone-container ends here -->
+
+            <!-- Welcome Message: placed AFTER all three milestones -->
+            <div class="welcome-message">
+                <p>Welcome to Cognizant!</p>
+
+                <p>
+                    As part of your pre-joining formalities, please proceed to fill
+                    your information by clicking
+                    <a th:href="@{/prejoining}">here</a>
+                </p>
+
+                <p>
+                    Thanks and Regards,<br>
+                    Talent Acquisition Group
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+    
+    </footer>
+
+</body>
+</html>
