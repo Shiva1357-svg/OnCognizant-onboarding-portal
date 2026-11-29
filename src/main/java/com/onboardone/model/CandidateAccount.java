@@ -49,6 +49,7 @@ public class CandidateAccount {
     public CandidateAccount(String username, String passwordHash) {
         this.username = username;
         this.passwordHash = passwordHash;
+		this.candidateName = username;
     }
 
     public String getOfferLetterFileName() {
