@@ -24,16 +24,32 @@
 
             <span>
                 Welcome :
-                <b sec:authentication="name">candidate</b>
+                <b th:text="${candidateDisplayName != null ? candidateDisplayName : #authentication.name}">
+                    Candidate
+                </b>
             </span>
 
-            <img th:src="@{/images/avatar-demo.svg}"
-                 class="avatar-photo"
-                 alt="Profile">
-
-            <form th:action="@{/logout}" method="post">
-                <button type="submit">Logout</button>
-            </form>
+            <details class="candidate-profile-menu">
+                <summary class="candidate-profile-trigger" title="Profile options">
+                    <img th:if="${candidatePhotoFileName != null and !#strings.isEmpty(candidatePhotoFileName)}"
+                         th:src="@{/candidate-photos/{filename}(filename=${candidatePhotoFileName})}"
+                         class="avatar-photo"
+                         alt="Candidate Profile">
+                    <img th:unless="${candidatePhotoFileName != null and !#strings.isEmpty(candidatePhotoFileName)}"
+                         th:src="@{/images/avatar-demo.svg}"
+                         class="avatar-photo"
+                         alt="Default Profile">
+                </summary>
+                <div class="candidate-profile-dropdown">
+                    <span class="candidate-profile-dropdown-name"
+                          th:text="${candidateDisplayName != null ? candidateDisplayName : #authentication.name}">
+                        Candidate
+                    </span>
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="candidate-logout-button">Logout</button>
+                    </form>
+                </div>
+            </details>
 
         </div>
     </div>
@@ -138,22 +154,39 @@
 
             </div>
 
-            <!-- Profile -->
+            <!-- Candidate name and profile photo -->
             <div class="header-profile">
 
-                <form th:action="@{/logout}" method="post">
+                <span class="header-candidate-name"
+                      th:text="${candidateDisplayName != null ? candidateDisplayName : 'Candidate'}">
+                    Candidate Name
+                </span>
 
-                    <button type="submit"
-                            class="profile-button"
-                            title="Logout">
-
-                        <img th:src="@{/images/avatar-demo.svg}"
+                <details class="candidate-profile-menu">
+                    <summary class="candidate-profile-trigger" title="Profile options">
+                        <img th:if="${candidatePhotoFileName != null and !#strings.isEmpty(candidatePhotoFileName)}"
+                             th:src="@{/candidate-photos/{filename}(filename=${candidatePhotoFileName})}"
                              alt="Candidate profile"
                              class="avatar-photo">
 
-                    </button>
+                        <img th:unless="${candidatePhotoFileName != null and !#strings.isEmpty(candidatePhotoFileName)}"
+                             th:src="@{/images/avatar-demo.svg}"
+                             alt="Default profile"
+                             class="avatar-photo">
+                    </summary>
 
-                </form>
+                    <div class="candidate-profile-dropdown">
+                        <span class="candidate-profile-dropdown-name"
+                              th:text="${candidateDisplayName != null ? candidateDisplayName : 'Candidate'}">
+                            Candidate
+                        </span>
+                        <form th:action="@{/logout}" method="post">
+                            <button type="submit" class="candidate-logout-button">
+                                Logout
+                            </button>
+                        </form>
+                    </div>
+                </details>
 
             </div>
 

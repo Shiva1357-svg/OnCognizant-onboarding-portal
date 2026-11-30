@@ -18,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -26,9 +27,11 @@ import org.springframework.ui.Model;
 import org.springframework.util.StringUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.multipart.MultipartHttpServletRequest;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -94,6 +97,66 @@ public class PortalController {
 		return "login";
 	}
 
+	/**
+	 * Makes the logged-in candidate's profile photo filename available
+	 * to all Thymeleaf pages rendered by this controller.
+	 */
+	@ModelAttribute("candidatePhotoFileName")
+	public String candidatePhotoFileName(Authentication auth) {
+		if (auth == null || !auth.isAuthenticated()
+				|| "anonymousUser".equals(auth.getName())) {
+			return null;
+		}
+
+		return candidateRepository.findByUsernameIgnoreCase(auth.getName())
+				.map(CandidateAccount::getPhotoFileName)
+				.filter(StringUtils::hasText)
+				.orElse(null);
+	}
+
+	/**
+	 * Supplies the actual candidate name stored by the admin,
+	 * rather than displaying the login username in the header.
+	 */
+	@ModelAttribute("candidateDisplayName")
+	public String candidateDisplayName(Authentication auth) {
+		if (auth == null || !auth.isAuthenticated()
+				|| "anonymousUser".equals(auth.getName())) {
+			return null;
+		}
+
+		return candidateRepository.findByUsernameIgnoreCase(auth.getName())
+				.map(CandidateAccount::getCandidateName)
+				.filter(StringUtils::hasText)
+				.orElseGet(() -> displayName(auth.getName()));
+	}
+
+	/**
+	 * Serves the candidate profile photo saved by the admin upload flow.
+	 */
+	@GetMapping("/candidate-photos/{filename:.+}")
+	@ResponseBody
+	public ResponseEntity<Resource> candidatePhoto(@PathVariable String filename) throws IOException {
+		if (filename == null || !filename.matches("[A-Za-z0-9._-]+")) {
+			return ResponseEntity.notFound().build();
+		}
+
+		Path photoPath = photoRoot.resolve(filename).normalize();
+		if (!photoPath.startsWith(photoRoot) || !Files.isRegularFile(photoPath)) {
+			return ResponseEntity.notFound().build();
+		}
+
+		String detectedType = Files.probeContentType(photoPath);
+		MediaType mediaType = detectedType != null
+				? MediaType.parseMediaType(detectedType)
+				: MediaType.APPLICATION_OCTET_STREAM;
+
+		return ResponseEntity.ok()
+				.contentType(mediaType)
+				.header("Content-Disposition", "inline; filename=\"" + filename + "\"")
+				.body(new FileSystemResource(photoPath));
+	}
+
 	@GetMapping("/dashboard")
 	public String dashboard(Authentication auth, Model model) {
 		model.addAttribute("candidateName", displayName(auth.getName()));
@@ -115,16 +178,25 @@ public class PortalController {
 		model.addAttribute("day1Status", getSectionStatus(auth.getName(), "DAY1"));
 		return "dashboard";
 	}
-
+   
+	@GetMapping("/debug-auth")
+	@ResponseBody
+	public String debugAuth(Authentication authentication) {
+	    return "Username: " + authentication.getName()
+	            + "\nAuthorities: " + authentication.getAuthorities();
+	}
 	@GetMapping("/offer")
 	public String offer(Authentication auth, Model model) {
-
+       
 	    String username = auth.getName();
+	    System.out.println("========== OFFER DEBUG ==========");
+	    System.out.println("Logged-in username: " + username);
+	  
 
 	    CandidateAccount candidate = candidateRepository
 	            .findByUsernameIgnoreCase(username)
 	            .orElse(null);
-
+	    System.out.println("Candidate found: " + (candidate != null));
 	    model.addAttribute("candidateName",
 	            candidate != null && candidate.getCandidateName() != null
 	                    ? candidate.getCandidateName()
@@ -146,7 +218,10 @@ public class PortalController {
 
 	    markInProgress(username, "OFFER");
 
+System.out.println("=================================");
+
 	    return "offer";
+	    
 	}
 
 	@GetMapping("/candidate/offer-letter")

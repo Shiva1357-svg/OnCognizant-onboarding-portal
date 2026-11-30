@@ -45,11 +45,10 @@ public class CandidateAccount {
 
     protected CandidateAccount() {
     }
-
     public CandidateAccount(String username, String passwordHash) {
         this.username = username;
         this.passwordHash = passwordHash;
-		this.candidateName = username;
+        this.candidateName = username; // temporary fallback
     }
 
     public String getOfferLetterFileName() {
