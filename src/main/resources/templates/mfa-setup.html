@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Cognizant | Authenticator Setup</title>
+
+    <link rel="stylesheet" th:href="@{/css/portal.css}">
+
+    <style>
+        .mfa-setup-box {
+            max-width: 520px;
+            margin: 50px auto;
+            padding: 35px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,.10);
+            text-align: center;
+        }
+
+        .mfa-setup-box img {
+            width: 230px;
+            height: 230px;
+            margin: 20px auto;
+        }
+
+        .mfa-setup-box input {
+            width: 100%;
+            padding: 14px;
+            margin: 15px 0;
+            box-sizing: border-box;
+            text-align: center;
+            font-size: 22px;
+            letter-spacing: 7px;
+        }
+
+        .mfa-setup-box button {
+            width: 100%;
+            padding: 14px;
+            background: #17479e;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .mfa-message {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .error-message {
+            background: #ffe5e5;
+            color: #a40000;
+        }
+
+        .success-message {
+            background: #e5f7e9;
+            color: #176b2c;
+        }
+    </style>
+</head>
+
+<body class="login-page">
+
+    <section class="mfa-setup-box">
+
+        <h1>Set up Microsoft Authenticator</h1>
+
+        <p>
+            Scan the QR code below using your Microsoft Authenticator app.
+        </p>
+
+        <div th:if="${error}"
+             class="mfa-message error-message"
+             th:text="${error}">
+        </div>
+
+        <div th:if="${success}"
+             class="mfa-message success-message"
+             th:text="${success}">
+        </div>
+
+        <img th:src="@{/mfa/qr}"
+             alt="Authenticator QR Code">
+
+        <p>
+            Account:
+            <strong th:text="${candidateEmail}"></strong>
+        </p>
+
+        <h3>Verify your authenticator</h3>
+
+        <p>
+            Enter the six-digit code displayed in Microsoft Authenticator.
+        </p>
+
+        <form th:action="@{/mfa/enable}" method="post">
+
+            <input type="text"
+                   name="code"
+                   placeholder="000000"
+                   maxlength="6"
+                   inputmode="numeric"
+                   pattern="[0-9]{6}"
+                   autocomplete="one-time-code"
+                   required>
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <button type="submit">
+                VERIFY AND ENABLE MFA
+            </button>
+
+        </form>
+
+    </section>
+
+</body>
+</html>

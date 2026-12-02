@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -23,6 +24,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.util.StringUtils;
 import org.springframework.validation.annotation.Validated;
@@ -36,16 +38,21 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.multipart.MultipartHttpServletRequest;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.onboardone.model.BgvCandidateDetails;
+import com.onboardone.model.BgvEducationDetails;
 import com.onboardone.model.CandidateAccount;
 import com.onboardone.model.DocumentRecord;
 import com.onboardone.model.OfferResponse;
 import com.onboardone.model.OnboardingProgress;
+import com.onboardone.repository.BgvCandidateDetailsRepository;
 import com.onboardone.repository.BgvDocumentRepository;
+import com.onboardone.repository.BgvEducationDetailsRepository;
 import com.onboardone.repository.CandidateAccountRepository;
 import com.onboardone.repository.DocumentRecordRepository;
 import com.onboardone.repository.OfferResponseRepository;
 import com.onboardone.repository.OnboardingProgressRepository;
 import com.onboardone.service.BgvDocumentService;
+import com.onboardone.service.CandidateInvitationService;
 
 import jakarta.validation.constraints.NotBlank;
 
@@ -60,11 +67,16 @@ public class PortalController {
 	private final Path photoRoot;
 	private final Path offerRoot;
 	private final OnboardingProgressRepository progressRepository;
+	private final BgvCandidateDetailsRepository bgvCandidateDetailsRepository;
+	private final BgvEducationDetailsRepository bgvEducationDetailsRepository;
 	private final BgvDocumentRepository bgvDocumentRepository;
 	@Autowired
 	BgvDocumentService bgvDocumentService;
+	@Autowired
+	private CandidateInvitationService candidateInvitationService;
 
-	public PortalController(OfferResponseRepository offerRepository, DocumentRecordRepository documentRepository,
+	public PortalController(OfferResponseRepository offerRepository,BgvCandidateDetailsRepository bgvCandidateDetailsRepository,
+			BgvEducationDetailsRepository bgvEducationDetailsRepository, DocumentRecordRepository documentRepository,
 			BgvDocumentRepository bgvDocumentRepository, OnboardingProgressRepository progressRepository,
 			CandidateAccountRepository candidateRepository, BgvDocumentService bgvDocumentService,
 			PasswordEncoder passwordEncoder, @Value("${app.upload-dir:./demo-uploads}") String uploadDir)
@@ -77,6 +89,8 @@ public class PortalController {
 		this.passwordEncoder = passwordEncoder;
 		this.bgvDocumentRepository = bgvDocumentRepository;
 		this.bgvDocumentService = bgvDocumentService;
+		this.bgvCandidateDetailsRepository = bgvCandidateDetailsRepository;
+		this .bgvEducationDetailsRepository = bgvEducationDetailsRepository;
 
 		this.uploadRoot = Paths.get(uploadDir)
 		        .toAbsolutePath()
@@ -224,6 +238,304 @@ System.out.println("=================================");
 	    
 	}
 
+@PostMapping("/bgv/personal/save")
+public String saveBgvPersonalInformation(
+        @ModelAttribute BgvCandidateDetails details,
+        Authentication auth,
+        RedirectAttributes redirect) {
+
+    String username = auth.getName();
+
+    BgvCandidateDetails existing = bgvCandidateDetailsRepository
+            .findByUsername(username)
+            .orElseGet(BgvCandidateDetails::new);
+
+    existing.setUsername(username);
+
+    existing.setFirstName(details.getFirstName());
+    existing.setMiddleName(details.getMiddleName());
+    existing.setLastName(details.getLastName());
+    existing.setDateOfBirth(details.getDateOfBirth());
+    existing.setGender(details.getGender());
+    existing.setEmail(details.getEmail());
+    existing.setMobileNumber(details.getMobileNumber());
+    existing.setAlternateMobile(details.getAlternateMobile());
+
+    bgvCandidateDetailsRepository.save(existing);
+
+    markCompleted(username, "BGV_PERSONAL");
+
+    redirect.addFlashAttribute(
+            "successMessage",
+            "Personal information saved successfully.");
+
+    return "redirect:/bgv/documents";
+}
+
+
+@PostMapping("/bgv/pan/save")
+public String saveBgvPanDetails(
+        @RequestParam String panNumber,
+        @RequestParam String panName,
+        Authentication auth,
+        RedirectAttributes redirect) {
+
+    String username = auth.getName();
+
+    if (panNumber == null || !panNumber.trim().toUpperCase()
+            .matches("[A-Z]{5}[0-9]{4}[A-Z]")) {
+
+        redirect.addFlashAttribute(
+                "errorMessage",
+                "Please enter a valid PAN number.");
+
+        return "redirect:/bgv/documents";
+    }
+
+    if (panName == null || panName.isBlank()) {
+        redirect.addFlashAttribute(
+                "errorMessage",
+                "Please enter the name as printed on your PAN card.");
+
+        return "redirect:/bgv/documents";
+    }
+
+    BgvCandidateDetails existing = bgvCandidateDetailsRepository
+            .findByUsername(username)
+            .orElseGet(BgvCandidateDetails::new);
+
+    existing.setUsername(username);
+    existing.setPanNumber(panNumber.trim().toUpperCase());
+    existing.setPanName(panName.trim());
+
+    bgvCandidateDetailsRepository.save(existing);
+
+    markCompleted(username, "BGV_PAN");
+
+    redirect.addFlashAttribute(
+            "successMessage",
+            "PAN card details saved successfully.");
+
+    return "redirect:/bgv/documents";
+}
+
+@PostMapping("/bgv/address/save")
+public String saveBgvAddressDetails(
+        @ModelAttribute BgvCandidateDetails details,
+        Authentication auth,
+        RedirectAttributes redirect) {
+
+    String username = auth.getName();
+
+    // Validate Current Address
+    if (details.getCurrentAddressLine1() == null
+            || details.getCurrentAddressLine1().isBlank()
+            || details.getCurrentCity() == null
+            || details.getCurrentCity().isBlank()
+            || details.getCurrentPinCode() == null
+            || !details.getCurrentPinCode().matches("[0-9]{6}")) {
+
+        redirect.addFlashAttribute(
+                "errorMessage",
+                "Please provide the required Current Address details.");
+
+        return "redirect:/bgv/documents";
+    }
+
+    // Validate Permanent Address
+    if (details.getPermanentAddressLine1() == null
+            || details.getPermanentAddressLine1().isBlank()
+            || details.getPermanentCity() == null
+            || details.getPermanentCity().isBlank()
+            || details.getPermanentPinCode() == null
+            || !details.getPermanentPinCode().matches("[0-9]{6}")) {
+
+        redirect.addFlashAttribute(
+                "errorMessage",
+                "Please provide the required Permanent Address details.");
+
+        return "redirect:/bgv/documents";
+    }
+
+    BgvCandidateDetails existing = bgvCandidateDetailsRepository
+            .findByUsername(username)
+            .orElseGet(BgvCandidateDetails::new);
+
+    existing.setUsername(username);
+
+    // Current Address
+    existing.setCurrentAddressLine1(details.getCurrentAddressLine1());
+    existing.setCurrentAddressLine2(details.getCurrentAddressLine2());
+    existing.setCurrentAddressLine3(details.getCurrentAddressLine3());
+    existing.setCurrentLandmark(details.getCurrentLandmark());
+    existing.setCurrentCity(details.getCurrentCity());
+    existing.setCurrentCountry(details.getCurrentCountry());
+    existing.setCurrentState(details.getCurrentState());
+    existing.setCurrentPinCode(details.getCurrentPinCode());
+    existing.setCurrentStayFrom(details.getCurrentStayFrom());
+    existing.setCurrentStayTo(details.getCurrentStayTo());
+    existing.setCurrentLocationType(details.getCurrentLocationType());
+
+    // Permanent Address
+    existing.setPermanentAddressLine1(details.getPermanentAddressLine1());
+    existing.setPermanentAddressLine2(details.getPermanentAddressLine2());
+    existing.setPermanentAddressLine3(details.getPermanentAddressLine3());
+    existing.setPermanentLandmark(details.getPermanentLandmark());
+    existing.setPermanentCity(details.getPermanentCity());
+    existing.setPermanentCountry(details.getPermanentCountry());
+    existing.setPermanentState(details.getPermanentState());
+    existing.setPermanentPinCode(details.getPermanentPinCode());
+    existing.setPermanentStayFrom(details.getPermanentStayFrom());
+    existing.setPermanentStayTo(details.getPermanentStayTo());
+    existing.setPermanentLocationType(details.getPermanentLocationType());
+
+    bgvCandidateDetailsRepository.save(existing);
+
+    markCompleted(username, "BGV_ADDRESS");
+
+    redirect.addFlashAttribute(
+            "successMessage",
+            "Current and Permanent Address details saved successfully.");
+
+    return "redirect:/bgv/documents";
+}
+
+
+@PostMapping("/bgv/education/save")
+@Transactional
+public String saveBgvEducationDetails(
+        @RequestParam(required = false) List<String> qualification,
+        @RequestParam(required = false) List<String> institution,
+        @RequestParam(required = false) List<Integer> yearOfPassing,
+        @RequestParam(required = false) List<Double> percentage,
+        Authentication auth,
+        RedirectAttributes redirect) {
+
+    String username = auth.getName();
+
+    if (qualification == null || qualification.isEmpty()) {
+        redirect.addFlashAttribute(
+                "errorMessage",
+                "Please add at least one education qualification.");
+
+        return "redirect:/bgv/documents";
+    }
+
+    if (institution == null || yearOfPassing == null
+            || percentage == null
+            || qualification.size() != institution.size()
+            || qualification.size() != yearOfPassing.size()
+            || qualification.size() != percentage.size()) {
+
+        redirect.addFlashAttribute(
+                "errorMessage",
+                "Education details are incomplete.");
+
+        return "redirect:/bgv/documents";
+    }
+
+    List<BgvEducationDetails> educationRecords = new ArrayList<>();
+
+    for (int i = 0; i < qualification.size(); i++) {
+
+        String q = qualification.get(i);
+        String college = institution.get(i);
+        Integer year = yearOfPassing.get(i);
+        Double marks = percentage.get(i);
+
+        if (q == null || q.isBlank()
+                || college == null || college.isBlank()
+                || year == null || year < 1900
+                || year > LocalDate.now().getYear()
+                || marks == null || marks < 0 || marks > 100) {
+
+            redirect.addFlashAttribute(
+                    "errorMessage",
+                    "Please check all education details. Passing year and percentage must be valid.");
+
+            return "redirect:/bgv/documents";
+        }
+
+        BgvEducationDetails education = new BgvEducationDetails();
+
+        education.setUsername(username);
+        education.setQualification(q.trim());
+        education.setInstitution(college.trim());
+        education.setYearOfPassing(year);
+        education.setPercentage(marks);
+
+        educationRecords.add(education);
+    }
+
+    // Replace the candidate's previous education records.
+    bgvEducationDetailsRepository.deleteByUsername(username);
+    bgvEducationDetailsRepository.saveAll(educationRecords);
+
+    markCompleted(username, "BGV_EDUCATION");
+
+    redirect.addFlashAttribute(
+            "successMessage",
+            "Education details saved successfully.");
+
+    return "redirect:/bgv/documents";
+}
+@GetMapping("/bgv")
+public String bgv(Authentication auth, Model model) {
+
+    String username = auth.getName();
+
+    model.addAttribute("candidateName", displayName(username));
+
+    CandidateAccount candidate = candidateRepository
+            .findByUsernameIgnoreCase(username)
+            .orElse(null);
+
+    model.addAttribute("joiningDate",
+            candidate != null ? candidate.getJoiningDate() : null);
+
+    // Pass BGV status to Thymeleaf
+    model.addAttribute("bgvStatus",
+            getSectionStatus(username, "BGV"));
+
+    return "bgv-overview";
+}
+@GetMapping("/bgv/documents")
+public String bgvDocuments(Authentication auth, Model model) {
+
+    String username = auth.getName();
+
+    model.addAttribute("candidateName", displayName(username));
+
+    model.addAttribute("documents",
+            documentRepository.findByUsernameOrderByUploadedAtDesc(username));
+
+    model.addAttribute("bgvDocuments",
+            bgvDocumentRepository.findByUsernameOrderByCreatedAtDesc(username));
+
+    model.addAttribute("bgvDetails",
+            bgvCandidateDetailsRepository.findByUsername(username)
+                    .orElseGet(BgvCandidateDetails::new));
+
+    model.addAttribute("educationDetails",
+            bgvEducationDetailsRepository
+                    .findByUsernameOrderByYearOfPassingDesc(username));
+
+    model.addAttribute("personalStatus",
+            getSectionStatus(username, "BGV_PERSONAL"));
+
+    model.addAttribute("educationStatus",
+            getSectionStatus(username, "BGV_EDUCATION"));
+
+    model.addAttribute("panStatus",
+            getSectionStatus(username, "BGV_PAN"));
+
+    model.addAttribute("addressStatus",
+            getSectionStatus(username, "BGV_ADDRESS"));
+
+    markInProgress(username, "BGV");
+
+    return "bgv-documents";
+}
 	@GetMapping("/candidate/offer-letter")
 	public ResponseEntity<Resource> downloadOfferLetter(Authentication auth)
 	        throws IOException {
@@ -303,95 +615,155 @@ System.out.println("=================================");
 		return "redirect:/offer";
 	}
 
-	@GetMapping("/bgv")
-	public String bgv(Authentication auth, Model model) {
-		model.addAttribute("candidateName", displayName(auth.getName()));
-		CandidateAccount candidate = candidateRepository
-		        .findByUsernameIgnoreCase(auth.getName())
-		        .orElse(null);
-
-		model.addAttribute("joiningDate",
-		        candidate != null ? candidate.getJoiningDate() : null);
-		return "bgv-overview";
-	}
-
 	@PostMapping("/bgv/upload")
+	@Transactional
 	public String uploadBgvDocuments(MultipartHttpServletRequest request,
 			@RequestParam(value = "unavailableDocs", required = false) List<String> unavailableDocs,
+			@RequestParam(value = "employerNames", required = false) List<String> employerNames,
 			Authentication auth, RedirectAttributes redirect) {
 
 		String username = auth.getName();
-
-		Map<String, String> documentFields = new LinkedHashMap<>();
-
-		documentFields.put("Driving License", "DrivingLicense");
-		documentFields.put("PAN Card", "PANCard");
-		documentFields.put("Passport", "Passport");
-		documentFields.put("Voter ID", "VoterID");
-		documentFields.put("Letter of Authorization", "LetterOfAuthorization");
-
-		Set<String> unavailable = unavailableDocs == null ? Collections.emptySet() : new HashSet<>(unavailableDocs);
+		String[] docTypes = request.getParameterValues("docTypes");
+		String[] employerTypes = request.getParameterValues("employerTypes");
+		String[] employerIndexes = request.getParameterValues("employerIndexes");
+		Set<String> unavailable = unavailableDocs == null
+				? Collections.emptySet() : new HashSet<>(unavailableDocs);
 
 		try {
-
-			// Validate all document rows before processing.
-			for (Map.Entry<String, String> entry : documentFields.entrySet()) {
-
-				String documentType = entry.getKey();
-				String fieldName = "files_" + entry.getValue();
-
-				List<MultipartFile> uploadedFiles = request.getFiles(fieldName);
-
-				boolean hasFile = uploadedFiles.stream().anyMatch(file -> !file.isEmpty());
-
-				boolean isUnavailable = unavailable.contains(documentType);
-
-				if (hasFile && isUnavailable) {
-					throw new IllegalArgumentException(documentType + ": Upload a file or mark unavailable, not both.");
-				}
-
-				if (!hasFile && !isUnavailable) {
-					throw new IllegalArgumentException(
-							documentType + ": Please upload the document or mark it unavailable.");
-				}
+			if (docTypes == null || employerTypes == null || employerIndexes == null
+					|| docTypes.length == 0 || docTypes.length != employerTypes.length
+					|| docTypes.length != employerIndexes.length) {
+				throw new IllegalArgumentException("The document form is incomplete. Please refresh and try again.");
 			}
 
-			// Process documents.
-			for (Map.Entry<String, String> entry : documentFields.entrySet()) {
+			List<BgvUploadRow> rows = new ArrayList<>();
+			Map<Integer, Integer> previousRowCounters = new LinkedHashMap<>();
 
-				String documentType = entry.getKey();
-				String suffix = entry.getValue();
+			// Validate every row before persisting any document.
+			for (int i = 0; i < docTypes.length; i++) {
+				String type = docTypes[i] == null ? "" : docTypes[i].trim();
+				String category = employerTypes[i] == null ? "" : employerTypes[i].trim();
+				int employerIndex;
+				try {
+					employerIndex = Integer.parseInt(employerIndexes[i]);
+				} catch (Exception ex) {
+					throw new IllegalArgumentException("Invalid document row information. Please refresh the page.");
+				}
 
-				String fieldName = "files_" + suffix;
-				String remarks = request.getParameter("remarks_" + suffix);
+				String unavailableKey;
+				String remarksKey;
+				String employerName = null;
+				List<MultipartFile> rowFiles;
 
-				List<MultipartFile> uploadedFiles = request.getFiles(fieldName);
-
-				boolean hasFile = uploadedFiles.stream().anyMatch(file -> !file.isEmpty());
-
-				if (hasFile) {
-
-					// Supports multiple Passport files.
-					for (MultipartFile file : uploadedFiles) {
-						if (!file.isEmpty()) {
-							bgvDocumentService.uploadDocument(username, documentType, file, remarks);
-						}
+				if ("PREVIOUS".equals(category)) {
+					int rowNumber = previousRowCounters.getOrDefault(employerIndex, 0);
+					previousRowCounters.put(employerIndex, rowNumber + 1);
+					String rowKey = employerIndex + "_" + rowNumber;
+					rowFiles = nonEmptyFiles(request.getFiles("upload_" + i));
+					unavailableKey = rowKey;
+					remarksKey = "remarks_" + rowKey;
+					if (employerNames != null && employerIndex > 0 && employerIndex <= employerNames.size()) {
+						employerName = employerNames.get(employerIndex - 1);
 					}
+					if (employerName == null || employerName.isBlank()) {
+						throw new IllegalArgumentException("Please enter the previous employer name for employer " + employerIndex + ".");
+					}
+				} else {
+					rowFiles = nonEmptyFiles(request.getFiles("upload_" + i));
+					if ("CURRENT".equals(category)) {
+						int keyIndex = currentCategoryIndex(employerTypes, i);
+						unavailableKey = String.valueOf(keyIndex);
+						remarksKey = "remarks_" + keyIndex;
+					} else if ("DATABASE".equals(category)) {
+						unavailableKey = "database_" + employerIndex;
+						remarksKey = "remarks_database_" + employerIndex;
+					} else if ("OTHER".equals(category)) {
+						unavailableKey = "other_" + employerIndex;
+						remarksKey = "remarks_other_" + employerIndex;
+					} else if ("EDUCATION".equals(category)) {
+						String suffix = type.replaceAll("[^a-zA-Z0-9]+", "_");
+						unavailableKey = "education_" + employerIndex + "_" + suffix;
+						if (!unavailable.contains(unavailableKey)) unavailableKey = "education_" + employerIndex;
+						remarksKey = "remarks_education_" + employerIndex + "_" + suffix;
+						if (request.getParameter(remarksKey) == null) remarksKey = "remarks_education_" + employerIndex;
+					} else {
+						throw new IllegalArgumentException("Invalid document category: " + category);
+					}
+				}
 
-				} else if (unavailable.contains(documentType)) {
+				boolean hasFile = !rowFiles.isEmpty();
+				boolean isUnavailable = unavailable.contains(unavailableKey);
+				String remarks = request.getParameter(remarksKey);
+				if (hasFile == isUnavailable) {
+					throw new IllegalArgumentException(type + ": Upload a file OR mark it unavailable.");
+				}
+				if (isUnavailable && (remarks == null || remarks.isBlank())) {
+					throw new IllegalArgumentException(type + ": Please provide a reason in Remarks.");
+				}
+				rows.add(new BgvUploadRow(type, category, employerName, employerIndex,
+						rowFiles, remarks, isUnavailable));
+			}
 
-					bgvDocumentService.markUnavailable(username, documentType, remarks);
+			for (BgvUploadRow row : rows) {
+				if (row.unavailable) {
+					bgvDocumentService.markUnavailable(username, row.documentType, row.remarks,
+							row.employerType, row.employerName, row.employerIndex);
+				} else {
+					for (MultipartFile file : row.files) {
+						bgvDocumentService.uploadDocument(username, row.documentType, file,
+								row.remarks, row.employerType, row.employerName, row.employerIndex);
+					}
 				}
 			}
+
+			// Mark the dashboard BGV section complete only after every document row is saved.
+			markCompleted(username, "BGV");
 
 			redirect.addFlashAttribute("successMessage", "BGV documents submitted successfully.");
-
-		} catch (IllegalArgumentException | IOException e) {
-
-			redirect.addFlashAttribute("errorMessage", e.getMessage());
+			return "redirect:/bgv/submission-success";
+		} catch (IllegalArgumentException | IOException ex) {
+			redirect.addFlashAttribute("errorMessage", ex.getMessage());
 		}
-
 		return "redirect:/bgv/documents";
+	}
+
+	@GetMapping("/bgv/submission-success")
+	public String bgvSubmissionSuccess(Authentication auth, Model model) {
+		model.addAttribute("candidateName", displayName(auth.getName()));
+		return "bgv-submission-success";
+	}
+
+	private List<MultipartFile> nonEmptyFiles(List<MultipartFile> files) {
+		if (files == null) return Collections.emptyList();
+		return files.stream().filter(file -> file != null && !file.isEmpty()).toList();
+	}
+
+	private int currentCategoryIndex(String[] employerTypes, int rowIndex) {
+		int count = -1;
+		for (int i = 0; i <= rowIndex; i++) {
+			if ("CURRENT".equals(employerTypes[i])) count++;
+		}
+		return count;
+	}
+
+	private static class BgvUploadRow {
+		private final String documentType;
+		private final String employerType;
+		private final String employerName;
+		private final Integer employerIndex;
+		private final List<MultipartFile> files;
+		private final String remarks;
+		private final boolean unavailable;
+		private BgvUploadRow(String documentType, String employerType, String employerName,
+				Integer employerIndex, List<MultipartFile> files, String remarks, boolean unavailable) {
+			this.documentType = documentType;
+			this.employerType = employerType;
+			this.employerName = employerName;
+			this.employerIndex = employerIndex;
+			this.files = files;
+			this.remarks = remarks;
+			this.unavailable = unavailable;
+		}
 	}
 
 	@GetMapping("/bgv-overview")
@@ -413,7 +785,7 @@ System.out.println("=================================");
 	
 	@GetMapping("/")
 	public String root() {
-	    return "redirect:/oauth2/authorization/microsoft";
+		return "redirect:/login";
 	}
 
 	@PostMapping("/bgv/upload-old")
@@ -446,26 +818,62 @@ System.out.println("=================================");
 		} catch (IOException ex) {
 			redirect.addFlashAttribute("errorMessage", "Upload failed. Please try again.");
 		}
-		markCompleted(auth.getName(), "BGV");
 		return "redirect:/bgv";
 	}
 
 	@GetMapping("/prejoining")
 	public String prejoining(Authentication auth, Model model) {
-		model.addAttribute("candidateName", displayName(auth.getName()));
-		model.addAttribute("latestOffer",
-				offerRepository.findByUsernameOrderBySubmittedAtDesc(auth.getName()).stream().findFirst().orElse(null));
-		model.addAttribute("submitted", false);
-		markInProgress(auth.getName(), "PREJOINING");
-		return "prejoining";
+
+	    String username = auth.getName();
+
+	    // Allow access only after BGV completion
+	    String bgvStatus = getSectionStatus(username, "BGV");
+
+	    if (!"Completed".equalsIgnoreCase(bgvStatus)) {
+	        return "redirect:/dashboard";
+	    }
+
+	    model.addAttribute("candidateName", displayName(username));
+
+	    model.addAttribute("latestOffer",
+	            offerRepository.findByUsernameOrderBySubmittedAtDesc(username)
+	                    .stream()
+	                    .findFirst()
+	                    .orElse(null));
+
+	    model.addAttribute("submitted", false);
+
+	    markInProgress(username, "PREJOINING");
+
+	    return "prejoining";
 	}
 
 	@PostMapping("/prejoining/complete")
-	public String completePrejoining(Authentication auth, RedirectAttributes redirect) {
-		markCompleted(auth.getName(), "PREJOINING");
-		redirect.addFlashAttribute("successMessage", "Your demo pre-joining details have been marked as submitted.");
+	public String completePrejoining(
+	        Authentication auth,
+	        RedirectAttributes redirect) {
 
-		return "redirect:/prejoining?completed";
+	    String username = auth.getName();
+
+	    // Recheck BGV before allowing completion
+	    String bgvStatus = getSectionStatus(username, "BGV");
+
+	    if (!"Completed".equalsIgnoreCase(bgvStatus)) {
+
+	        redirect.addFlashAttribute(
+	                "errorMessage",
+	                "Please complete BGV before proceeding to Pre-Joining.");
+
+	        return "redirect:/dashboard";
+	    }
+
+	    markCompleted(username, "PREJOINING");
+
+	    redirect.addFlashAttribute(
+	            "successMessage",
+	            "Your demo pre-joining details have been marked as submitted.");
+
+	    return "redirect:/prejoining?completed";
 	}
 
 	@GetMapping("/admin")
@@ -476,129 +884,141 @@ System.out.println("=================================");
 		return "admin";
 	}
 
-	@PostMapping("/admin/candidates/new")
-	public String createCandidate(@RequestParam String candidateName,
-	        @RequestParam String username,
-	        @RequestParam String password,
-	        @RequestParam("profilePhoto") MultipartFile profilePhoto,
-	        @RequestParam("offerLetter") MultipartFile offerLetter,
-	        @RequestParam LocalDate joiningDate,
-	        @RequestParam String joiningLocation,
-	        RedirectAttributes redirect){
 
-		String cleanUser = username.trim().toLowerCase();
-		// Validate offer letter
-		if (offerLetter == null || offerLetter.isEmpty()) {
-		    redirect.addFlashAttribute("errorMessage",
-		            "Please upload the offer letter.");
-		    return "redirect:/admin/candidates/new";
-		}
+@PostMapping("/admin/candidates/new")
+public String createCandidate(
+        @RequestParam String candidateName,
+        @RequestParam String username,
+        @RequestParam("profilePhoto") MultipartFile profilePhoto,
+        @RequestParam("offerLetter") MultipartFile offerLetter,
+        @RequestParam LocalDate joiningDate,
+        @RequestParam String joiningLocation,
+        RedirectAttributes redirect) {
 
-		if (offerLetter.getSize() > 10 * 1024 * 1024) {
-		    redirect.addFlashAttribute("errorMessage",
-		            "Offer letter must not exceed 10 MB.");
-		    return "redirect:/admin/candidates/new";
-		}
+    String cleanUser = username == null ? "" : username.trim().toLowerCase();
 
-		String offerOriginalName = offerLetter.getOriginalFilename();
+    if (!cleanUser.matches("[a-z0-9._%+@-]{4,80}") || !cleanUser.contains("@")) {
+        redirect.addFlashAttribute("errorMessage", "Please enter a valid candidate email.");
+        return "redirect:/admin/candidates/new";
+    }
 
-		String offerExtension = (offerOriginalName != null
-		        && offerOriginalName.contains("."))
-		        ? offerOriginalName.substring(
-		                offerOriginalName.lastIndexOf('.') + 1).toLowerCase()
-		        : "";
+    if ("admin".equalsIgnoreCase(cleanUser)
+            || candidateRepository.existsByUsernameIgnoreCase(cleanUser)) {
+        redirect.addFlashAttribute("errorMessage",
+                "A candidate account already exists for this email.");
+        return "redirect:/admin/candidates/new";
+    }
 
-		if (!"pdf".equals(offerExtension)
-		        || !"application/pdf".equalsIgnoreCase(offerLetter.getContentType())) {
-		    redirect.addFlashAttribute("errorMessage",
-		            "Only PDF offer letters are allowed.");
-		    return "redirect:/admin/candidates/new";
-		}
-		if (!cleanUser.matches("[a-z0-9._@-]{4,80}")) {
-			redirect.addFlashAttribute("errorMessage", "Use a valid username (4–80 characters).");
-			return "redirect:/admin/candidates/new";
-		}
+    if (candidateName == null || candidateName.isBlank()
+            || candidateName.trim().length() > 150) {
+        redirect.addFlashAttribute("errorMessage", "Please enter a valid candidate name.");
+        return "redirect:/admin/candidates/new";
+    }
 
-		if (password == null || password.length() < 10) {
-			redirect.addFlashAttribute("errorMessage", "Temporary password must contain at least 10 characters.");
-			return "redirect:/admin/candidates/new";
-		}
+    if (offerLetter == null || offerLetter.isEmpty()) {
+        redirect.addFlashAttribute("errorMessage", "Please upload the offer letter.");
+        return "redirect:/admin/candidates/new";
+    }
 
-		if (cleanUser.equals("admin") || candidateRepository.existsByUsernameIgnoreCase(cleanUser)) {
-			redirect.addFlashAttribute("errorMessage", "That username already exists.");
-			return "redirect:/admin/candidates/new";
-		}
+    if (offerLetter.getSize() > 10 * 1024 * 1024) {
+        redirect.addFlashAttribute("errorMessage", "Offer letter must not exceed 10 MB.");
+        return "redirect:/admin/candidates/new";
+    }
 
-		// Validate candidate photo
-		if (profilePhoto == null || profilePhoto.isEmpty()) {
-			redirect.addFlashAttribute("errorMessage", "Please upload a candidate profile photo.");
-			return "redirect:/admin/candidates/new";
-		}
+    String offerOriginalName = offerLetter.getOriginalFilename();
+    String offerExtension = (offerOriginalName != null && offerOriginalName.contains("."))
+            ? offerOriginalName.substring(offerOriginalName.lastIndexOf('.') + 1).toLowerCase()
+            : "";
 
-		if (profilePhoto.getSize() > 2 * 1024 * 1024) {
-			redirect.addFlashAttribute("errorMessage", "Profile photo must not exceed 2 MB.");
-			return "redirect:/admin/candidates/new";
-		}
-		if (candidateName == null || candidateName.isBlank()
-		        || candidateName.trim().length() > 150) {
-		    redirect.addFlashAttribute("errorMessage",
-		            "Please enter a valid candidate name.");
-		    return "redirect:/admin/candidates/new";
-		}
+    if (!"pdf".equals(offerExtension)
+            || !"application/pdf".equalsIgnoreCase(offerLetter.getContentType())) {
+        redirect.addFlashAttribute("errorMessage", "Only PDF offer letters are allowed.");
+        return "redirect:/admin/candidates/new";
+    }
 
-		String originalName = profilePhoto.getOriginalFilename();
+    if (profilePhoto == null || profilePhoto.isEmpty()) {
+        redirect.addFlashAttribute("errorMessage", "Please upload a candidate profile photo.");
+        return "redirect:/admin/candidates/new";
+    }
 
-		String extension = (originalName != null && originalName.contains("."))
-				? originalName.substring(originalName.lastIndexOf('.') + 1).toLowerCase()
-				: "";
+    if (profilePhoto.getSize() > 2 * 1024 * 1024) {
+        redirect.addFlashAttribute("errorMessage", "Profile photo must not exceed 2 MB.");
+        return "redirect:/admin/candidates/new";
+    }
 
-		if (!java.util.Set.of("jpg", "jpeg", "png").contains(extension)) {
-			redirect.addFlashAttribute("errorMessage", "Only JPG, JPEG and PNG profile photos are allowed.");
-			return "redirect:/admin/candidates/new";
-		}
+    String originalName = profilePhoto.getOriginalFilename();
+    String extension = (originalName != null && originalName.contains("."))
+            ? originalName.substring(originalName.lastIndexOf('.') + 1).toLowerCase()
+            : "";
 
-		String photoFileName = UUID.randomUUID() + "." + extension;
+    if (!java.util.Set.of("jpg", "jpeg", "png").contains(extension)) {
+        redirect.addFlashAttribute("errorMessage",
+                "Only JPG, JPEG and PNG profile photos are allowed.");
+        return "redirect:/admin/candidates/new";
+    }
 
-		try {
-			Path destination = photoRoot.resolve(photoFileName).normalize();
+    if (joiningLocation == null || joiningLocation.isBlank()
+            || joiningLocation.trim().length() > 150) {
+        redirect.addFlashAttribute("errorMessage", "Please enter a valid joining location.");
+        return "redirect:/admin/candidates/new";
+    }
 
-			if (!destination.startsWith(photoRoot)) {
-				throw new IOException("Invalid photo path");
-			}
-			String offerFileName = UUID.randomUUID() + ".pdf";
+    String photoFileName = UUID.randomUUID() + "." + extension;
+    String offerFileName = UUID.randomUUID() + ".pdf";
+    Path photoDestination = photoRoot.resolve(photoFileName).normalize();
+    Path offerDestination = offerRoot.resolve(offerFileName).normalize();
 
-			Path offerDestination = offerRoot.resolve(offerFileName).normalize();
+    try {
+        if (!photoDestination.startsWith(photoRoot)
+                || !offerDestination.startsWith(offerRoot)) {
+            throw new IOException("Invalid upload path");
+        }
 
-			if (!offerDestination.startsWith(offerRoot)) {
-			    throw new IOException("Invalid offer letter path");
-			}
+        Files.copy(offerLetter.getInputStream(), offerDestination,
+                StandardCopyOption.REPLACE_EXISTING);
+        Files.copy(profilePhoto.getInputStream(), photoDestination,
+                StandardCopyOption.REPLACE_EXISTING);
 
-			Files.copy(offerLetter.getInputStream(), offerDestination,
-			        StandardCopyOption.REPLACE_EXISTING);
-			Files.copy(profilePhoto.getInputStream(), destination,
-			        StandardCopyOption.REPLACE_EXISTING);
+        // Candidate sets their own password through the emailed registration link.
+        CandidateAccount candidate = new CandidateAccount(cleanUser, null);
+        candidate.setPhotoFileName(photoFileName);
+        candidate.setCandidateName(candidateName.trim());
+        candidate.setOfferLetterFileName(offerFileName);
+        candidate.setJoiningDate(joiningDate);
+        candidate.setJoiningLocation(joiningLocation.trim());
 
-			CandidateAccount candidate =
-			        new CandidateAccount(cleanUser, passwordEncoder.encode(password));
+        candidate.setMustChangePassword(false);
+        candidate.setRegistrationCompleted(false);
+        candidate.setEmailVerified(false);
+        candidate.setMfaEnabled(false);
 
-			candidate.setPhotoFileName(photoFileName);
-			candidate.setCandidateName(candidateName.trim());
-			candidate.setOfferLetterFileName(offerFileName);
-			candidate.setJoiningDate(joiningDate);
-			candidate.setJoiningLocation(joiningLocation.trim());
-			
-			candidateRepository.save(candidate);
+        // Generate and save a unique registration link. Admin shares it with the candidate.
+        String registrationLink = candidateInvitationService.createRegistrationLink(candidate);
 
-			redirect.addFlashAttribute("successMessage", "Candidate account and profile photo created successfully.");
+        redirect.addFlashAttribute("successMessage",
+                "Candidate account created. Share the registration link with " + cleanUser + ".");
+        redirect.addFlashAttribute("registrationLink", registrationLink);
 
-		} catch (IOException ex) {
-			redirect.addFlashAttribute("errorMessage", "Profile photo upload failed. Please try again.");
-		}
+    } catch (Exception ex) {
+        try {
+            Files.deleteIfExists(photoDestination);
+            Files.deleteIfExists(offerDestination);
+        } catch (IOException cleanupException) {
+            // Best-effort cleanup; preserve the original exception.
+        }
 
-		return "redirect:/admin/candidates/new";
-	}
+        org.slf4j.LoggerFactory.getLogger(PortalController.class)
+                .error("Unable to create candidate or generate registration link for {}",
+                        cleanUser, ex);
 
-	@GetMapping("/admin/dashboard")
+        redirect.addFlashAttribute("errorMessage",
+                "Candidate creation or registration link generation failed. Check the application console.");
+    }
+
+    return "redirect:/admin/candidates/new";
+}
+
+    @GetMapping("/admin/dashboard")
 	public String adminDashboard() {
 		return "admin-dashboard";
 	}
@@ -664,20 +1084,6 @@ System.out.println("=================================");
 				.orElse("Yet to Start");
 	}
 
-	@GetMapping("/bgv/documents")
-	public String bgvDocuments(Authentication auth, Model model) {
-
-		String username = auth.getName();
-
-		model.addAttribute("candidateName", displayName(username));
-
-		model.addAttribute("documents", documentRepository.findByUsernameOrderByUploadedAtDesc(username));
-
-		model.addAttribute("bgvDocuments", bgvDocumentRepository.findByUsernameOrderByCreatedAtDesc(username));
-
-		markInProgress(username, "BGV");
-
-		return "bgv-documents";
-	}
+	
 
 }

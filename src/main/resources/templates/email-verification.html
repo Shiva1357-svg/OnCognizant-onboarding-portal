@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Email Verification | OnboardOne</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f3f6fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .verification-card {
+            width: 430px;
+            max-width: 92%;
+            background: #fff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            color: #173b70;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .email {
+            font-weight: bold;
+            color: #173b70;
+            overflow-wrap: anywhere;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd3df;
+            border-radius: 6px;
+            font-size: 18px;
+            letter-spacing: 5px;
+            text-align: center;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 18px;
+            border: none;
+            border-radius: 6px;
+            background: #1769aa;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #10548b;
+        }
+
+        .secondary-button {
+            background: #eef3f9;
+            color: #1769aa;
+        }
+
+        .secondary-button:hover {
+            background: #dce8f5;
+        }
+
+        .message {
+            padding: 11px;
+            border-radius: 5px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .error {
+            background: #fdecec;
+            color: #b42318;
+        }
+
+        .success {
+            background: #e9f7ef;
+            color: #187443;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="verification-card">
+
+    <h2>Verify Your Email</h2>
+
+    <p class="description">
+        We need to verify your registered email address before
+        continuing with your OnboardOne onboarding.
+
+        <br><br>
+
+        Registered email:
+        <span class="email" th:text="${candidateEmail}"></span>
+    </p>
+
+    <div class="message error"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}">
+    </div>
+
+    <div class="message success"
+         th:if="${successMessage}"
+         th:text="${successMessage}">
+    </div>
+
+    <form th:action="@{/email-verification/send}" method="post">
+
+        <button type="submit" class="secondary-button">
+            Send Verification OTP
+        </button>
+
+    </form>
+
+    <form th:action="@{/email-verification/verify}" method="post">
+
+        <label for="otp">Enter 6-Digit OTP</label>
+
+        <input type="text"
+               id="otp"
+               name="otp"
+               maxlength="6"
+               minlength="6"
+               pattern="[0-9]{6}"
+               inputmode="numeric"
+               autocomplete="one-time-code"
+               placeholder="000000"
+               required>
+
+        <button type="submit">
+            Verify Email
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

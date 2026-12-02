@@ -6335,3 +6335,6788 @@ body {
 .candidate-profile-dropdown .candidate-logout-button:hover {
     background: #103675 !important;
 }
+.bgv-success-message {
+    background: #e8f5e9;
+    color: #1b5e20;
+    border: 1px solid #a5d6a7;
+    padding: 14px 18px;
+    margin: 15px 0;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.bgv-error-message {
+    background: #ffebee;
+    color: #b71c1c;
+    border: 1px solid #ef9a9a;
+    padding: 14px 18px;
+    margin: 15px 0;
+    border-radius: 5px;
+    font-weight: 600;
+}
+/* Locked onboarding stages */
+.journey-locked {
+    cursor: not-allowed;
+    opacity: 0.65;
+    pointer-events: none;
+    user-select: none;
+}
+.journey-locked {
+    pointer-events: none;
+    cursor: not-allowed;
+    opacity: 0.55;
+    text-decoration: none;
+}
+.brand-logo {
+    width: 300px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    margin-bottom: 28px;
+}
+.back-email a {
+    display: inline-block;
+    color: #555;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: 400;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.back-email a:hover {
+    color: #0067b8;
+}
+.back-email {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0 0 52px 0;
+    padding: 0;
+    line-height: 1;
+}
+
+/* Dashboard layout correction */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+    gap: 22px;
+    width: 100%;
+}
+
+.dashboard-grid > section {
+    min-width: 0;
+}
+
+.journey-row {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr) 110px;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.journey-icon {
+    width: 64px;
+    height: 64px;
+    display: block;
+    object-fit: contain;
+    margin: auto;
+}
+
+.journey-row b {
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.journey-row em {
+    min-width: 0;
+    font-size: 13px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.hero-reference-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.learn-card.image-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.learn-card-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+@media (max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+:root {
+
+	--navy: #082f78;
+
+	--blue: #123f91;
+
+	--teal: #176e79;
+
+	--green: #2d984f;
+
+	--red: #ad685c;
+
+	--pale: #eaf5f9;
+
+	--ink: #27384e
+
+}
+
+* {
+
+	box-sizing: border-box
+
+}
+
+body {
+
+	margin: 0;
+
+	background: #f1eff2;
+
+	color: var(--ink);
+
+	font-family: Arial, Helvetica, sans-serif;
+
+	font-size: 14px
+
+}
+
+.masthead {
+
+	height: 82px;
+
+	padding: 8px 4.5%;
+
+	display: flex;
+
+	align-items: center;
+
+	justify-content: space-between;
+
+	position: relative;
+
+	background: linear-gradient(105deg, #f7fbfd, #e6f4fa);
+
+	border-bottom: 1px solid #dcebf0
+
+}
+
+.demo-logo {
+
+	display: flex;
+
+	align-items: center;
+
+	gap: 9px;
+
+	text-decoration: none;
+
+	color: #163b70;
+
+	min-width: 270px
+
+}
+
+.demo-mark {
+
+	width: 57px;
+
+	height: 57px;
+
+	flex: none
+
+}
+
+.demo-logo-copy {
+
+	display: flex;
+
+	flex-direction: column;
+
+	gap: 4px
+
+}
+
+.demo-logo-copy strong {
+
+	font-family: Georgia, serif;
+
+	font-size: 25px;
+
+	line-height: 1;
+
+	color: #183b70;
+
+	letter-spacing: -.4px
+
+}
+
+.demo-logo-copy small {
+
+	font-size: 8px;
+
+	letter-spacing: 2.5px;
+
+	color: #74818b
+
+}
+
+.beta-tag {
+
+	align-self: flex-start;
+
+	margin: -1px 0 0 -5px;
+
+	padding: 3px 5px;
+
+	border-radius: 3px;
+
+	background: #e78b32;
+
+	color: white;
+
+	font-size: 8px;
+
+	font-weight: bold
+
+}
+
+.masthead-center {
+
+	position: absolute;
+
+	left: 50%;
+
+	transform: translateX(-50%);
+
+	font-weight: bold;
+
+	color: #263c61
+
+}
+
+.user-area {
+
+	display: flex;
+
+	align-items: center;
+
+	gap: 9px;
+
+	font-size: 12px;
+
+	color: #455b70
+
+}
+
+.user-area a {
+
+	color: #237b8b;
+
+	text-decoration: none
+
+}
+
+.avatar {
+
+	width: 39px;
+
+	height: 39px;
+
+	border-radius: 50%;
+
+	background: linear-gradient(135deg, #d5e8e8, #b6c9d7);
+
+	display: grid;
+
+	place-items: center;
+
+	color: #234a78;
+
+	font-weight: bold;
+
+	border: 2px solid white
+
+}
+
+.brand-line {
+
+	height: 91px;
+
+	padding: 12px 4.5%;
+
+	display: flex;
+
+	align-items: center;
+
+	gap: 25px;
+
+	background: linear-gradient(105deg, #f8fcfd, #edf7fa)
+
+}
+
+.brand-line strong {
+
+	font-size: 47px;
+
+	line-height: 1;
+
+	color: #123e80;
+
+	letter-spacing: -1.2px
+
+}
+
+.brand-line span {
+
+	font-size: 40px;
+
+	line-height: 1;
+
+	color: #27964d;
+
+	font-weight: 700;
+
+	letter-spacing: -1px
+
+}
+
+.social-icons {
+
+	margin-left: auto;
+
+	display: flex;
+
+	gap: 20px;
+
+	color: #17427e;
+
+	font-weight: bold;
+
+	font-size: 22px
+
+}
+
+.main-nav {
+
+	height: 57px;
+
+	background: linear-gradient(90deg, #07377f, #12469b 55%, #092f75);
+
+	margin: 0 2.2%;
+
+	display: flex;
+
+	align-items: center;
+
+	padding: 0 9%;
+
+	gap: 60px;
+
+	box-shadow: 0 3px 7px #001b4b30;
+
+	position: relative;
+
+	z-index: 3
+
+}
+
+.main-nav a, .nav-menu {
+
+	color: white;
+
+	text-decoration: none;
+
+	font-size: 16px;
+
+	cursor: pointer
+
+}
+
+.nav-menu {
+
+	position: relative
+
+}
+
+.dropdown {
+
+	display: none;
+
+	position: absolute;
+
+	top: 23px;
+
+	left: 0;
+
+	min-width: 190px;
+
+	background: white;
+
+	box-shadow: 0 5px 16px #001c4830;
+
+	padding: 8px
+
+}
+
+.dropdown a {
+
+	display: block;
+
+	color: #1d477b;
+
+	padding: 10px;
+
+	font-size: 13px
+
+}
+
+.nav-menu:hover .dropdown {
+
+	display: block
+
+}
+
+.nav-fill {
+
+	flex: 1
+
+}
+
+.page {
+
+	max-width: 1500px;
+
+	margin: 22px auto;
+
+	padding: 0 22px
+
+}
+
+.hero {
+
+	height: 285px;
+
+	display: grid;
+
+	grid-template-columns: 46% 54%;
+
+	border: 8px solid #17418d;
+
+	border-bottom-width: 13px;
+
+	background: #092f83;
+
+	overflow: hidden
+
+}
+
+.hero-photo {
+
+	background: linear-gradient(90deg, #122d5866, #122d5822),
+
+		linear-gradient(135deg, #d9e1e6 0%, #a7bac6 38%, #435e72 39%, #e2e8eb
+
+		65%, #8195a3 100%);
+
+	position: relative
+
+}
+
+.hero-photo:before {
+
+	content: "";
+
+	position: absolute;
+
+	inset: 0;
+
+	background: linear-gradient(120deg, transparent 30%, #fff6 31%, transparent 48%),
+
+		radial-gradient(ellipse at 68% 30%, #d7c5b8 0 12%, transparent 13%),
+
+		linear-gradient(90deg, #1a2a3c 0 22%, transparent 23%)
+
+}
+
+.photo-overlay {
+
+	position: absolute;
+
+	bottom: 24px;
+
+	left: 24px;
+
+	color: white;
+
+	font-weight: bold;
+
+	letter-spacing: 2px;
+
+	font-size: 17px;
+
+	text-shadow: 0 2px 5px #000
+
+}
+
+.hero-blue {
+
+	background: repeating-linear-gradient(0deg, #082c79, #082c79 23px, #1046a0 25px,
+
+		#082c79 47px);
+
+	display: flex;
+
+	flex-direction: column;
+
+	align-items: center;
+
+	justify-content: center;
+
+	color: white
+
+}
+
+.welcome-label {
+
+	background: #f8f8f5;
+
+	color: #252525;
+
+	padding: 8px 32px;
+
+	font-size: 28px;
+
+	margin-bottom: 8px
+
+}
+
+.welcome-word {
+
+	font-size: 42px;
+
+	letter-spacing: 2px;
+
+	font-weight: bold;
+
+	background: #082b70;
+
+	padding: 8px 26px
+
+}
+
+.hero-blue p {
+
+	font-size: 16px;
+
+	color: #dbe9ff
+
+}
+
+.dashboard-grid {
+
+	display: grid;
+
+	grid-template-columns: 44% 56%;
+
+	gap: 22px;
+
+	margin-top: 24px
+
+}
+
+.section-ribbon {
+
+	height: 54px;
+
+	background: #123c9b;
+
+	color: white;
+
+	display: flex;
+
+	align-items: center;
+
+	gap: 14px;
+
+	padding: 0 22px;
+
+	font-size: 17px;
+
+	font-weight: bold;
+
+	letter-spacing: .3px;
+
+	box-shadow: -8px 7px 0 #315ec0;
+
+	margin: 0 4px 18px 0;
+
+	transform: skew(-2deg)
+
+}
+
+.section-ribbon span {
+
+	font-size: 24px
+
+}
+
+.journey-panel {
+
+	background: #fff;
+
+	padding: 20px 24px 24px;
+
+	margin-bottom: 25px;
+
+	min-height: 400px
+
+}
+
+.joining-date {
+
+	color: #397e84;
+
+	font-weight: bold;
+
+	margin: 5px 0 18px;
+
+	font-size: 17px
+
+}
+
+.joining-date b {
+
+	color: #2a9c48
+
+}
+
+.journey-row {
+
+	min-height: 82px;
+
+	display: grid;
+
+	grid-template-columns: 74px 1fr 125px;
+
+	align-items: center;
+
+	gap: 10px;
+
+	text-decoration: none;
+
+	color: #25848b;
+
+	border-bottom: 1px solid #edf0f3
+
+}
+
+.journey-row:last-child {
+
+	border: 0
+
+}
+
+.journey-row b {
+
+	font-size: 15px
+
+}
+
+.journey-row em {
+
+	font-size: 14px;
+
+	font-style: normal;
+
+	color: #777;
+
+	text-align: left
+
+}
+
+.journey-row .status-red {
+
+	color: var(--red)
+
+}
+
+.journey-row .status-green {
+
+	color: #2b9d4d
+
+}
+
+.shield-icon {
+
+	height: 64px;
+
+	width: 64px;
+
+	display: grid;
+
+	place-items: center;
+
+	position: relative;
+
+	border-radius: 45% 55% 53% 47%/35% 35% 65% 65%;
+
+	background: linear-gradient(135deg, #078b79 0 48%, #0b477f 49% 100%);
+
+	padding: 5px;
+
+	filter: drop-shadow(2px 3px 1px #0003)
+
+}
+
+.shield-icon:before {
+
+	content: "";
+
+	position: absolute;
+
+	inset: 6px;
+
+	border-radius: inherit;
+
+	background: #e9f0ed
+
+}
+
+.shield-icon i {
+
+	position: relative;
+
+	font-size: 27px;
+
+	color: #677b7b;
+
+	font-style: normal
+
+}
+
+.poc-panel {
+
+	background: white;
+
+	padding: 25px;
+
+	margin-top: -7px;
+
+	color: #314d78;
+
+	min-height: 80px
+
+}
+
+.learn-grid {
+
+	display: grid;
+
+	grid-template-columns: 1fr 1fr;
+
+	gap: 22px
+
+}
+
+.learn-card {
+
+	height: 210px;
+
+	position: relative;
+
+	display: flex;
+
+	align-items: flex-end;
+
+	text-decoration: none;
+
+	color: #183d7d;
+
+	overflow: hidden;
+
+	box-shadow: 0 3px 6px #0003;
+
+	background: linear-gradient(135deg, #fdfdfd, #d9e7f4)
+
+}
+
+.learn-card small {
+
+	position: absolute;
+
+	top: 10px;
+
+	left: 13px;
+
+	font-size: 43px;
+
+	font-weight: bold;
+
+	color: #b9c8ec;
+
+	z-index: 1
+
+}
+
+.card-art {
+
+	position: absolute;
+
+	inset: 0 0 40px 0;
+
+	opacity: .9
+
+}
+
+.art-sign {
+
+	background: linear-gradient(120deg, transparent 35%, #f8f8f5 36% 40%, transparent
+
+		41%), linear-gradient(135deg, #27394a, #b6c8d4 48%, #e4e9ed 49%)
+
+}
+
+.art-policy {
+
+	background: radial-gradient(ellipse at 70% 35%, #d8bba9 0 12%, transparent 13%),
+
+		linear-gradient(90deg, #eef2f4 0 45%, #263a4b 46% 63%, #d8e0e7 64%)
+
+}
+
+.art-city {
+
+	background: linear-gradient(160deg, #b8d0e3, #4c789b 60%, #203e66);
+
+	background-image: repeating-linear-gradient(25deg, transparent 0 15px, #fff4 16px 18px),
+
+		linear-gradient(160deg, #b8d0e3, #4c789b 60%, #203e66)
+
+}
+
+.art-meeting {
+
+	background: linear-gradient(0deg, #d4e0e9 0 25%, transparent 26%),
+
+		radial-gradient(ellipse at 50% 35%, #526a7c 0 13%, transparent 14%),
+
+		linear-gradient(120deg, #b6c7d5, #e8edf1)
+
+}
+
+.art-todo {
+
+	background: linear-gradient(120deg, #d5dce2, #f7f4ee 50%, #b6c7d5)
+
+}
+
+.art-program {
+
+	background: repeating-linear-gradient(0deg, #dce4eb 0 18px, #b7c6d3 19px 21px)
+
+}
+
+.learn-card b {
+
+	position: relative;
+
+	background: #ffffffdf;
+
+	padding: 13px;
+
+	width: 100%;
+
+	font-size: 14px;
+
+	min-height: 66px;
+
+	z-index: 2
+
+}
+
+.content-page {
+
+	max-width: 1320px;
+
+	margin: 27px auto;
+
+	padding: 0 24px
+
+}
+
+.welcome-banner-small {
+
+	height: 210px;
+
+	background: linear-gradient(100deg, #eef4f5, #d8e8ef 55%, #204d82);
+
+	display: flex;
+
+	align-items: center;
+
+	justify-content: space-between;
+
+	padding: 30px 7%;
+
+	overflow: hidden
+
+}
+
+.welcome-banner-small h1 {
+
+	font-size: 34px;
+
+	color: #153d79;
+
+	margin: 0 0 8px
+
+}
+
+.welcome-banner-small p {
+
+	font-size: 16px;
+
+	color: #354b62;
+
+	max-width: 560px
+
+}
+
+.banner-person {
+
+	font-size: 140px;
+
+	color: #dce8ed
+
+}
+
+.offer-copy {
+
+	background: white;
+
+	padding: 25px 30px;
+
+	color: #333;
+
+	line-height: 1.8;
+
+	font-size: 14px
+
+}
+
+.download-row {
+
+	text-align: right;
+
+	background: #fff;
+
+	padding: 0 28px 20px
+
+}
+
+.outline-btn {
+
+	display: inline-block;
+
+	border: 1px solid #2b4569;
+
+	background: #fff;
+
+	color: #243e62;
+
+	padding: 11px 18px;
+
+	font-size: 12px;
+
+	font-weight: bold;
+
+	cursor: pointer;
+
+	text-decoration: none
+
+}
+
+.panel {
+
+	background: #fff;
+
+	padding: 25px 28px;
+
+	margin: 20px 0
+
+}
+
+.offer-panel h3 {
+
+	font-size: 15px;
+
+	margin: 0 0 17px
+
+}
+
+.radio-line {
+
+	display: flex;
+
+	gap: 28px;
+
+	margin: 15px 0 30px;
+
+	color: #222
+
+}
+
+.radio-line input {
+
+	accent-color: #2b8c4c
+
+}
+
+.form-grid {
+
+	display: grid;
+
+	grid-template-columns: repeat(4, 1fr);
+
+	gap: 18px
+
+}
+
+.form-grid label, .admin-create label {
+
+	font-size: 13px;
+
+	font-weight: bold;
+
+	color: #303b4b
+
+}
+
+.form-grid input, .form-grid select, .admin-create input {
+
+	display: block;
+
+	width: 100%;
+
+	height: 38px;
+
+	margin-top: 9px;
+
+	border: 1px solid #d5d9df;
+
+	padding: 7px;
+
+	color: #444;
+
+	background: white
+
+}
+
+.submit-row {
+
+	text-align: right;
+
+	margin-top: 28px
+
+}
+
+.green-btn {
+
+	display: inline-block;
+
+	background: #258d3e;
+
+	color: #fff;
+
+	border: 0;
+
+	padding: 12px 24px;
+
+	cursor: pointer;
+
+	text-decoration: none;
+
+	font-weight: bold
+
+}
+
+.recruiter textarea {
+
+	width: 100%;
+
+	height: 85px;
+
+	border: 1px solid #ccd3dc;
+
+	padding: 10px;
+
+	margin: 8px 0 14px
+
+}
+
+.alert {
+
+	padding: 13px 16px;
+
+	margin: 15px 0
+
+}
+
+.alert.info {
+
+	background: #fff7df;
+
+	color: #775c1b;
+
+	border-left: 4px solid #d5aa45
+
+}
+
+.alert.success {
+
+	background: #e4f4e6;
+
+	color: #246c36
+
+}
+
+.alert.error {
+
+	background: #f9e3e3;
+
+	color: #8b2828
+
+}
+
+.table-scroll {
+
+	overflow-x: auto;
+
+	background: white
+
+}
+
+.bgv-table {
+
+	border-collapse: collapse;
+
+	width: 100%;
+
+	min-width: 1000px;
+
+	font-size: 12px;
+
+	color: #333
+
+}
+
+.bgv-table th {
+
+	background: #272e87;
+
+	color: #fff;
+
+	padding: 13px 10px;
+
+	text-align: left
+
+}
+
+.bgv-table td {
+
+	border: 1px solid #d5d8df;
+
+	padding: 12px 10px;
+
+	vertical-align: middle
+
+}
+
+.bgv-table tr:nth-child(even) {
+
+	background: #fbfbfd
+
+}
+
+.upload-form {
+
+	display: flex;
+
+	align-items: center;
+
+	gap: 6px
+
+}
+
+.upload-form input {
+
+	max-width: 170px;
+
+	font-size: 11px
+
+}
+
+.upload-circle {
+
+	width: 34px;
+
+	height: 34px;
+
+	flex: none;
+
+	border: 0;
+
+	border-radius: 50%;
+
+	background: #39c8b6;
+
+	color: #063c75;
+
+	font-size: 22px;
+
+	cursor: pointer
+
+}
+
+.next-link {
+
+	display: inline-block;
+
+	margin: 22px 0;
+
+	color: #16448e;
+
+	font-weight: bold
+
+}
+
+.welcome-note {
+
+	background: #fff;
+
+	padding: 22px 26px;
+
+	line-height: 1.7;
+
+	color: #303b4b
+
+}
+
+.progress-track {
+
+	display: flex;
+
+	align-items: flex-start;
+
+	justify-content: center;
+
+	margin: 48px auto 42px;
+
+	max-width: 950px
+
+}
+
+.track-step {
+
+	width: 210px;
+
+	display: flex;
+
+	flex-direction: column;
+
+	align-items: center;
+
+	text-align: center;
+
+	color: #56677d;
+
+	gap: 9px
+
+}
+
+.track-step span {
+
+	height: 58px;
+
+	width: 58px;
+
+	border: 2px solid #cbd4dc;
+
+	border-radius: 50%;
+
+	display: grid;
+
+	place-items: center;
+
+	font-size: 25px;
+
+	background: #f7fafc
+
+}
+
+.track-step.active span {
+
+	border-color: #35a66c;
+
+	color: #27955d
+
+}
+
+.track-step.active b {
+
+	color: #329866
+
+}
+
+.track-step b {
+
+	font-size: 13px
+
+}
+
+.track-step small {
+
+	font-size: 10px;
+
+	max-width: 160px
+
+}
+
+.progress-track>i {
+
+	height: 2px;
+
+	background: #cbd3dd;
+
+	flex: 1;
+
+	margin-top: 28px
+
+}
+
+.prejoin-panel {
+
+	min-height: 210px;
+
+	line-height: 1.7;
+
+	color: #303b4b
+
+}
+
+.text-link {
+
+	color: #347ca3;
+
+	text-decoration: underline
+
+}
+
+.muted {
+
+	color: #8a929e;
+
+	font-size: 12px;
+
+	margin-top: 30px
+
+}
+
+.subheading {
+
+	margin-top: 30px;
+
+	color: #214779
+
+}
+
+.admin-create {
+
+	display: grid;
+
+	grid-template-columns: 1fr 1fr auto;
+
+	gap: 18px;
+
+	align-items: end
+
+}
+
+.login-page {
+
+	min-height: 100vh;
+
+	background: linear-gradient(135deg, #e9f4fa, #edf0f5);
+
+	display: grid;
+
+	place-items: center
+
+}
+
+.login-box {
+
+	background: #fff;
+
+	width: min(450px, 92vw);
+
+	padding: 36px;
+
+	box-shadow: 0 8px 28px #183b7022
+
+}
+
+.login-brand {
+
+	display: flex;
+
+	align-items: center;
+
+	gap: 12px;
+
+	margin-bottom: 25px;
+
+	color: #173c74
+
+}
+
+.login-brand b {
+
+	display: block;
+
+	font-family: Georgia, serif;
+
+	font-size: 27px
+
+}
+
+.login-brand small {
+
+	display: block;
+
+	color: #758895;
+
+	font-size: 9px;
+
+	letter-spacing: 1.4px;
+
+	margin-top: 4px
+
+}
+
+.login-mark {
+
+	width: 55px;
+
+	height: 55px;
+
+	border-radius: 50%;
+
+	display: grid;
+
+	place-items: center;
+
+	background: conic-gradient(#159d91, #56a83f, #176eaa, #159d91);
+
+	color: white;
+
+	font-size: 30px
+
+}
+
+.login-box h1 {
+
+	font-size: 25px;
+
+	color: #1d3e73
+
+}
+
+.login-box p {
+
+	color: #69788a
+
+}
+
+.login-box label {
+
+	display: block;
+
+	margin: 17px 0 6px;
+
+	font-weight: bold;
+
+	font-size: 13px
+
+}
+
+.login-box input {
+
+	width: 100%;
+
+	padding: 12px;
+
+	border: 1px solid #ccd5df
+
+}
+
+.submit-btn {
+
+	width: 100%;
+
+	margin-top: 23px;
+
+	padding: 13px;
+
+	border: 0;
+
+	background: #123e96;
+
+	color: white;
+
+	font-weight: bold;
+
+	cursor: pointer
+
+}
+
+.demo-creds {
+
+	background: #f3f6fa;
+
+	padding: 12px;
+
+	margin-top: 20px;
+
+	font-size: 12px;
+
+	line-height: 1.8;
+
+	color: #52647b
+
+}
+
+.demo-creds small {
+
+	color: #78889a
+
+}
+
+footer {
+
+	text-align: center;
+
+	padding: 24px;
+
+	color: #77869a;
+
+	font-size: 11px
+
+}
+
+@media ( max-width :900px) {
+
+	.dashboard-grid {
+
+		grid-template-columns: 1fr
+
+	}
+
+	.hero {
+
+		height: 230px
+
+	}
+
+	.form-grid {
+
+		grid-template-columns: repeat(2, 1fr)
+
+	}
+
+	.main-nav {
+
+		gap: 20px;
+
+		padding: 0 4%
+
+	}
+
+	.brand-line strong {
+
+		font-size: 36px
+
+	}
+
+	.brand-line span {
+
+		font-size: 30px
+
+	}
+
+}
+
+@media ( max-width :600px) {
+
+	.masthead {
+
+		height: 75px;
+
+		padding: 6px 12px
+
+	}
+
+	.demo-mark {
+
+		width: 45px;
+
+		height: 45px
+
+	}
+
+	.demo-logo {
+
+		min-width: 0
+
+	}
+
+	.demo-logo-copy strong {
+
+		font-size: 19px
+
+	}
+
+	.demo-logo-copy small {
+
+		font-size: 6px;
+
+		letter-spacing: 1px
+
+	}
+
+	.masthead-center {
+
+		display: none
+
+	}
+
+	.user-area {
+
+		font-size: 10px
+
+	}
+
+	.avatar {
+
+		width: 30px;
+
+		height: 30px
+
+	}
+
+	.brand-line {
+
+		height: 68px;
+
+		padding: 8px 14px;
+
+		gap: 10px
+
+	}
+
+	.brand-line strong {
+
+		font-size: 24px
+
+	}
+
+	.brand-line span {
+
+		font-size: 19px
+
+	}
+
+	.social-icons {
+
+		display: none
+
+	}
+
+	.main-nav {
+
+		height: 45px;
+
+		gap: 15px;
+
+		padding: 0 12px;
+
+		overflow: visible
+
+	}
+
+	.main-nav a, .nav-menu {
+
+		font-size: 11px
+
+	}
+
+	.page {
+
+		padding: 0 10px
+
+	}
+
+	.hero {
+
+		height: 175px;
+
+		grid-template-columns: 36% 64%;
+
+		border-width: 5px
+
+	}
+
+	.welcome-label {
+
+		font-size: 17px;
+
+		padding: 6px 15px
+
+	}
+
+	.welcome-word {
+
+		font-size: 22px;
+
+		padding: 6px 12px
+
+	}
+
+	.hero-blue p {
+
+		font-size: 11px
+
+	}
+
+	.photo-overlay {
+
+		font-size: 10px;
+
+		left: 8px;
+
+		bottom: 12px
+
+	}
+
+	.dashboard-grid {
+
+		gap: 15px
+
+	}
+
+	.section-ribbon {
+
+		font-size: 13px;
+
+		height: 46px;
+
+		padding: 0 12px
+
+	}
+
+	.journey-panel {
+
+		padding: 14px 10px
+
+	}
+
+	.joining-date {
+
+		font-size: 13px
+
+	}
+
+	.journey-row {
+
+		grid-template-columns: 52px 1fr 85px;
+
+		gap: 6px;
+
+		min-height: 72px
+
+	}
+
+	.journey-row b {
+
+		font-size: 10px
+
+	}
+
+	.journey-row em {
+
+		font-size: 10px
+
+	}
+
+	.shield-icon {
+
+		width: 47px;
+
+		height: 49px
+
+	}
+
+	.shield-icon i {
+
+		font-size: 20px
+
+	}
+
+	.learn-grid {
+
+		gap: 10px
+
+	}
+
+	.learn-card {
+
+		height: 145px
+
+	}
+
+	.learn-card small {
+
+		font-size: 30px
+
+	}
+
+	.learn-card b {
+
+		font-size: 10px;
+
+		padding: 8px;
+
+		min-height: 52px
+
+	}
+
+	.content-page {
+
+		padding: 0 10px
+
+	}
+
+	.form-grid, .admin-create {
+
+		grid-template-columns: 1fr
+
+	}
+
+	.welcome-banner-small {
+
+		height: 160px;
+
+		padding: 18px
+
+	}
+
+	.welcome-banner-small h1 {
+
+		font-size: 23px
+
+	}
+
+	.banner-person {
+
+		font-size: 70px
+
+	}
+
+	.progress-track {
+
+		margin: 25px auto
+
+	}
+
+	.track-step {
+
+		width: 95px
+
+	}
+
+	.track-step b {
+
+		font-size: 10px
+
+	}
+
+	.track-step small {
+
+		font-size: 8px
+
+	}
+
+	.progress-track>i {
+
+		margin-top: 23px
+
+	}
+
+	.panel {
+
+		padding: 17px
+
+	}
+
+	.offer-copy {
+
+		padding: 18px
+
+	}
+
+	.login-box {
+
+		padding: 25px
+
+	}
+
+}
+
+.review-actions {
+
+	display: flex;
+
+	gap: 5px
+
+}
+
+.review-actions button {
+
+	border: 0;
+
+	padding: 7px 9px;
+
+	background: #e8f3ea;
+
+	color: #246b38;
+
+	cursor: pointer
+
+}
+
+.review-actions button+button {
+
+	background: #f8e8e7;
+
+	color: #9b3933
+
+}
+
+.logout {
+
+	border: 0;
+
+	background: transparent;
+
+	color: #267d91;
+
+	cursor: pointer;
+
+	font-size: 12px
+
+}
+
+.avatar-photo {
+
+	width: 40px;
+
+	height: 40px;
+
+	border-radius: 50%;
+
+	object-fit: cover;
+
+	border: 2px solid white;
+
+	box-shadow: 0 1px 4px #1233
+
+}
+
+@media ( max-width :600px) {
+
+	.avatar-photo {
+
+		width: 31px;
+
+		height: 31px
+
+	}
+
+}
+
+/* =====================================
+
+   CHANGE 1 - COGNIZANT HOME PAGE BANNER
+
+   \===================================== */
+
+.hero {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1.1fr;
+
+    width: 100%;
+
+    min-height: 390px;
+
+    margin: 15px 0 25px;
+
+    overflow: hidden;
+
+    background: #003b78;
+
+    border: 5px solid #ffffff;
+
+    box-sizing: border-box;
+
+}
+
+/* Left side - Handshake photograph */
+
+.hero-photo {
+
+    position: relative;
+
+    min-height: 390px;
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+}
+
+/* Photo overlay */
+
+.photo-overlay {
+
+    position: absolute;
+
+    left: 0;
+
+    right: 0;
+
+    bottom: 0;
+
+    padding: 25px 30px;
+
+    color: #ffffff;
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    background: linear-gradient(
+
+        transparent,
+
+        rgba(0, 30, 75, 0.85)
+
+    );
+
+}
+
+/* Right side - Cognizant blue banner */
+
+.hero-copy {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 35px;
+
+    color: white;
+
+    background:
+
+        repeating-linear-gradient(
+
+            0deg,
+
+            #003477 0px,
+
+            #0050a5 30px,
+
+            #003477 55px
+
+        );
+
+    position: relative;
+
+}
+
+.hero-copy h1 {
+
+    color: #ffffff;
+
+    font-size: 43px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin: 15px 0;
+
+    padding: 8px 25px;
+
+    background: rgba(0, 30, 90, 0.65);
+
+}
+
+.hero-copy p {
+
+    color: #ffffff;
+
+    font-size: 17px;
+
+    margin-top: 12px;
+
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+
+    .hero {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .hero-photo {
+
+        min-height: 230px;
+
+    }
+
+    .hero-copy {
+
+        min-height: 230px;
+
+    }
+
+    .hero-copy h1 {
+
+        font-size: 30px;
+
+    }
+
+}
+
+.brand-line {
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 12px 25px;
+
+    background: #fff;
+
+}
+
+.one-cognizant-logo {
+
+    width: 360px;
+
+    height: auto;
+
+    object-fit: contain;
+
+}
+
+/* One Cognizant Header Branding */
+
+.demo-logo {
+
+    display: flex;
+
+    align-items: center;
+
+    text-decoration: none;
+
+    background: #ffffff;
+
+}
+
+.one-cognizant-logo {
+
+    display: block;
+
+    width: 360px;
+
+    height: auto;
+
+    max-height: 100px;
+
+    object-fit: contain;
+
+}
+
+/* Cognizant header logo */
+
+.one-cognizant-logo {
+
+    width: 360px;
+
+    height: 95px;
+
+    object-fit: contain;
+
+    display: block;
+
+}
+
+.masthead {
+
+    min-height: 110px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 10px 45px;
+
+    background: #fff;
+
+}
+
+.masthead-center {
+
+    margin-left: auto;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+}
+
+/* Cognizant Global Onboarding heading */
+
+.brand-line {
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 15px 45px 20px;
+
+    background: #fff;
+
+    gap: 20px;
+
+}
+
+.brand-line h1 {
+
+    margin: 0;
+
+    font-size: 42px;
+
+    font-weight: 700;
+
+}
+
+.brand-cognizant {
+
+    color: #082f68;
+
+}
+
+.brand-global {
+
+    color: #269653;
+
+    margin-left: 18px;
+
+}
+
+/* Cognizant Global Onboarding heading */
+
+.brand-line {
+
+    display: flex;
+
+    align-items: center;
+
+    min-height: 100px;
+
+    padding: 15px 45px;
+
+    background: #ffffff;
+
+    gap: 20px;
+
+}
+
+.brand-line h1 {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 0;
+
+    font-size: 42px;
+
+    font-weight: 700;
+
+}
+
+.brand-cognizant {
+
+    color: #082f68;
+
+}
+
+.brand-global {
+
+    color: #269653;
+
+}
+
+/* Final Cognizant heading correction */
+
+.brand-line h1 .brand-cognizant {
+
+    font-size: 42px !important;
+
+    color: #082f68 !important;
+
+    font-weight: 700;
+
+}
+
+.brand-line h1 .brand-global {
+
+    font-size: 30px !important;
+
+    color: #269653 !important;
+
+    font-weight: 700;
+
+}
+
+.user-area {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 15px;
+
+}
+
+.welcome-user {
+
+    font-size: 14px;
+
+    color: #333;
+
+}
+
+.avatar-photo {
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+}
+
+.logout {
+
+    border: none;
+
+    background: transparent;
+
+    color: #173f70;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+/* =================================
+
+   PORTAL NOTIFICATION AND SOCIAL BAR
+
+\================================= */
+
+.portal-tools {
+
+    width: 100%;
+
+    min-height: 105px;
+
+    background: #ffffff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-sizing: border-box;
+
+}
+
+.portal-social-links {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 65px;
+
+}
+
+.social-link {
+
+    color: #123b7a;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-decoration: none;
+
+    width: 48px;
+
+    height: 55px;
+
+    transition: transform 0.2s ease;
+
+}
+
+.social-link:hover {
+
+    transform: scale(1.12);
+
+}
+
+.tool-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    fill: none;
+
+    stroke: #123b7a;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+}
+
+.yahoo-icon {
+
+    font-size: 55px;
+
+    font-weight: 700;
+
+    font-family: Arial, sans-serif;
+
+    letter-spacing: -5px;
+
+}
+
+.help-icon {
+
+    font-size: 65px;
+
+    font-weight: 400;
+
+    font-family: Arial, sans-serif;
+
+}
+
+/* Notification */
+
+.notification-wrapper {
+
+    position: relative;
+
+}
+
+.notification-button {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    cursor: pointer;
+
+    list-style: none;
+
+}
+
+.notification-button::-webkit-details-marker {
+
+    display: none;
+
+}
+
+.notification-dot {
+
+    position: absolute;
+
+    width: 13px;
+
+    height: 13px;
+
+    background: #ed5555;
+
+    border-radius: 50%;
+
+    top: 0;
+
+    left: -10px;
+
+}
+
+.notification-dropdown {
+
+    position: absolute;
+
+    top: 65px;
+
+    left: 0;
+
+    width: 280px;
+
+    background: #ffffff;
+
+    border-radius: 6px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.18);
+
+    z-index: 1000;
+
+    color: #26364d;
+
+    padding: 15px;
+
+}
+
+.notification-dropdown h3 {
+
+    color: #123b7a;
+
+    margin: 0 0 12px;
+
+    font-size: 18px;
+
+}
+
+.notification-item {
+
+    padding: 12px 5px;
+
+    border-bottom: 1px solid #e5e8ed;
+
+}
+
+.notification-item p {
+
+    font-size: 13px;
+
+    margin: 5px 0 0;
+
+    color: #666;
+
+}
+
+.notification-footer {
+
+    padding-top: 12px;
+
+    color: #123b7a;
+
+    font-size: 13px;
+
+    text-align: center;
+
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+
+    .portal-tools {
+
+        min-height: 75px;
+
+    }
+
+    .portal-social-links {
+
+        gap: 22px;
+
+    }
+
+    .tool-icon {
+
+        width: 32px;
+
+        height: 32px;
+
+    }
+
+    .social-link {
+
+        width: 35px;
+
+        height: 40px;
+
+    }
+
+    .yahoo-icon {
+
+        font-size: 38px;
+
+    }
+
+    .help-icon {
+
+        font-size: 43px;
+
+    }
+
+}
+
+/* Brand heading alignment */
+
+.brand-line {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 15px 45px;
+
+    margin: 0;
+
+    overflow: visible;
+
+}
+
+.brand-line h1 {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    gap: 25px;
+
+    margin: 0;
+
+    padding: 0;
+
+    flex-wrap: wrap;
+
+}
+
+.brand-line h1 .brand-cognizant {
+
+    font-size: 42px !important;
+
+    color: #082f68 !important;
+
+    font-weight: 700;
+
+}
+
+.brand-line h1 .brand-global {
+
+    font-size: 30px !important;
+
+    color: #269653 !important;
+
+    font-weight: 700;
+
+}
+
+.portal-social-links .tool-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    min-width: 48px;
+
+    stroke: #123b7a;
+
+    stroke-width: 1.8;
+
+}
+
+.portal-social-links .social-link {
+
+    width: 55px;
+
+    height: 60px;
+
+    flex-shrink: 0;
+
+}
+
+/* Social media toolbar */
+
+.portal-social-links {
+
+    display: flex !important;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 42px;
+
+    width: 100%;
+
+    padding: 20px 0;
+
+    flex-wrap: nowrap;
+
+}
+
+.portal-social-links .social-link {
+
+    display: inline-flex !important;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 48px !important;
+
+    height: 48px !important;
+
+    min-width: 48px;
+
+    text-decoration: none;
+
+    color: #123b7a !important;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 43px;
+
+    font-weight: 700;
+
+    line-height: 1;
+
+    flex-shrink: 0;
+
+}
+
+.portal-social-links .social-link svg {
+
+    width: 48px;
+
+    height: 48px;
+
+    fill: #123b7a;
+
+}
+
+.portal-social-links .yahoo-icon {
+
+    font-size: 39px;
+
+}
+
+.portal-social-links .facebook-icon {
+
+    font-family: Arial, sans-serif;
+
+    font-size: 54px;
+
+}
+
+.portal-social-links .linkedin-icon {
+
+    font-size: 39px;
+
+    font-weight: 700;
+
+}
+
+.portal-social-links .help-icon {
+
+    font-size: 50px;
+
+    font-weight: 400;
+
+}
+
+/* Align all six portal icons in one row */
+
+.portal-social-links {
+
+    display: grid !important;
+
+    grid-template-columns: repeat(6, 48px) !important;
+
+    justify-content: center !important;
+
+    align-items: center !important;
+
+    column-gap: 35px !important;
+
+    width: 100% !important;
+
+}
+
+/* Notification bell */
+
+.portal-social-links > .notification-wrapper {
+
+    position: static !important;
+
+    left: auto !important;
+
+    right: auto !important;
+
+    margin: 0 !important;
+
+    transform: none !important;
+
+    width: 48px !important;
+
+    height: 48px !important;
+
+    flex-shrink: 0;
+
+}
+
+/* FINAL FIX - Notification and social icon order */
+
+.portal-social-links {
+
+    display: flex !important;
+
+    flex-direction: row !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    gap: 35px !important;
+
+    width: 100% !important;
+
+}
+
+/* Notification bell - FIRST */
+
+.portal-social-links .notification-wrapper {
+
+    order: 1 !important;
+
+}
+
+/* Yahoo - SECOND */
+
+.portal-social-links .yahoo-icon {
+
+    order: 2 !important;
+
+}
+
+/* X - THIRD */
+
+.portal-social-links a[href*="x.com"] {
+
+    order: 3 !important;
+
+}
+
+/* Facebook - FOURTH */
+
+.portal-social-links a[href*="facebook.com"] {
+
+    order: 4 !important;
+
+}
+
+/* LinkedIn - FIFTH */
+
+.portal-social-links a[href*="linkedin.com"] {
+
+    order: 5 !important;
+
+}
+
+/* Help - SIXTH */
+
+.portal-social-links .help-icon {
+
+    order: 6 !important;
+
+}
+
+/* Position icons above navigation bar */
+
+.portal-tools {
+
+    position: absolute !important;
+
+    top: 110px !important;
+
+    right: 5% !important;
+
+    width: auto !important;
+
+    min-height: 0 !important;
+
+    background: transparent !important;
+
+    padding: 0 !important;
+
+    z-index: 1000;
+
+}
+
+/* Horizontal alignment */
+
+.portal-social-links {
+
+    display: flex !important;
+
+    flex-direction: row !important;
+
+    align-items: center !important;
+
+    justify-content: flex-end !important;
+
+    gap: 16px !important;
+
+    width: auto !important;
+
+    background: transparent !important;
+
+}
+
+/* Bell */
+
+.portal-social-links .notification-wrapper {
+
+    width: 25px !important;
+
+    height: 28px !important;
+
+}
+
+/* Bell SVG */
+
+.portal-social-links .tool-icon {
+
+    width: 22px !important;
+
+    height: 22px !important;
+
+}
+
+/* Social icons */
+
+.portal-social-links .social-link {
+
+    width: 24px !important;
+
+    height: 28px !important;
+
+    font-size: 22px !important;
+
+    flex-shrink: 0;
+
+}
+
+/* Notification bell size */
+
+.portal-social-links .notification-wrapper {
+
+    width: 30px !important;
+
+    height: 30px !important;
+
+    flex-shrink: 0;
+
+}
+
+.portal-social-links .tool-icon {
+
+    width: 25px !important;
+
+    height: 25px !important;
+
+}
+
+/* Social icon size */
+
+.portal-social-links .social-link {
+
+    width: 28px !important;
+
+    height: 30px !important;
+
+    font-size: 25px !important;
+
+    flex-shrink: 0;
+
+}
+
+.portal-social-links .yahoo-icon {
+
+    font-size: 27px !important;
+
+}
+
+.portal-social-links .help-icon {
+
+    font-size: 28px !important;
+
+}
+
+/* Final social icon size correction */
+
+.portal-social-links {
+
+    gap: 15px !important;
+
+    align-items: center !important;
+
+}
+
+.portal-social-links .social-link {
+
+    width: 24px !important;
+
+    height: 24px !important;
+
+    min-width: 24px !important;
+
+    font-size: 18px !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+}
+
+.portal-social-links .social-link svg {
+
+    width: 21px !important;
+
+    height: 21px !important;
+
+    max-width: 21px !important;
+
+    max-height: 21px !important;
+
+}
+
+.portal-social-links .tool-icon {
+
+    width: 21px !important;
+
+    height: 21px !important;
+
+}
+
+.portal-social-links .notification-wrapper {
+
+    width: 24px !important;
+
+    height: 24px !important;
+
+}
+
+/* ===== Cognizant Original-Style Welcome Banner ===== */
+
+.hero {
+
+    display: grid !important;
+
+    grid-template-columns: 52% 48%;
+
+    width: 100%;
+
+    min-height: 340px;
+
+    margin: 25px auto;
+
+    overflow: hidden;
+
+    border-radius: 2px;
+
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+
+}
+
+/* Left side - Grey geometric background */
+
+.hero-photo {
+
+    position: relative;
+
+    min-height: 340px;
+
+    background:
+
+        radial-gradient(ellipse at 48% 48%,
+
+            #f3e5d9 0%,
+
+            #f3e5d9 17%,
+
+            transparent 17.5%),
+
+        linear-gradient(125deg,
+
+            #343b42 0%,
+
+            #343b42 18%,
+
+            #aab6c0 18.5%,
+
+            #dce2e6 43%,
+
+            #8c9da9 44%,
+
+            #d8e0e5 100%);
+
+}
+
+.photo-overlay {
+
+    display: none !important;
+
+}
+
+/* Right side - Cognizant blue welcome background */
+
+.hero-blue {
+
+    min-height: 340px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    color: white;
+
+    background:
+
+        repeating-linear-gradient(
+
+            0deg,
+
+            transparent 0px,
+
+            transparent 38px,
+
+            rgba(40, 110, 190, 0.22) 39px,
+
+            rgba(40, 110, 190, 0.22) 58px
+
+        ),
+
+        linear-gradient(120deg, #002b64, #06458c, #001c49);
+
+}
+
+.welcome-label {
+
+    background: #f4f4f4;
+
+    color: #222;
+
+    padding: 12px 30px;
+
+    font-size: 25px;
+
+    margin-bottom: 12px;
+
+}
+
+.welcome-word {
+
+    color: #ffffff;
+
+    font-size: 43px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+.hero-blue p {
+
+    color: #ffffff;
+
+    font-size: 17px;
+
+    margin-top: 18px;
+
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .hero {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .hero-photo,
+
+    .hero-blue {
+
+        min-height: 240px;
+
+    }
+
+    .welcome-word {
+
+        font-size: 30px;
+
+    }
+
+}
+
+/* ===== ORIGINAL ONE COGNIZANT PAGE THEME ===== */
+
+html, body {
+
+    min-height: 100%;
+
+}
+
+body {
+
+    background: linear-gradient(
+
+        180deg,
+
+        #d9efff 0%,
+
+        #eef7fc 45%,
+
+        #d9efff 100%
+
+    ) !important;
+
+    background-attachment: fixed;
+
+}
+
+/* Main page surface */
+
+.page {
+
+    background: #ffffff;
+
+}
+
+/* Brand heading */
+
+.brand-line {
+
+    background: #f5f6f8;
+
+}
+
+/* Navigation bar */
+
+nav {
+
+    background: #073ba5 !important;
+
+}
+
+/* Main section backgrounds */
+
+.dashboard-grid {
+
+    background: #ffffff;
+
+}
+
+/* Footer */
+
+footer {
+
+    background: #07316e;
+
+    color: #ffffff;
+
+}
+
+/* Original One Cognizant Theme */
+
+body {
+
+    background: linear-gradient(
+
+        180deg,
+
+        #d9effc 0%,
+
+        #eaf6fc 50%,
+
+        #d9effc 100%
+
+    ) !important;
+
+}
+
+/* Original welcome banner */
+
+.hero {
+
+    width: 100%;
+
+    margin: 12px auto 25px;
+
+    padding: 0;
+
+    background: white;
+
+    overflow: hidden;
+
+}
+
+.hero-reference-image {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    object-fit: contain;
+
+}
+
+/* Main content */
+
+.page {
+
+    background: #ffffff;
+
+}
+
+/* FIX: Full-width Cognizant welcome banner */
+
+.hero {
+
+    display: block !important;
+
+    grid-template-columns: none !important;
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    height: auto !important;
+
+    margin: 12px auto 25px !important;
+
+    padding: 0 !important;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+}
+
+.hero-reference-image {
+
+    display: block !important;
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    height: auto !important;
+
+    object-fit: cover;
+
+}
+
+/* Cognizant original portal background theme */
+
+body {
+
+    background: #e5f4fc !important;
+
+}
+
+/* Main brand heading */
+
+.brand-line {
+
+    background: #f3f5f7 !important;
+
+}
+
+/* Navigation */
+
+nav {
+
+    background: #073da5 !important;
+
+}
+
+/* Main page background */
+
+.page {
+
+    background: #e5f4fc !important;
+
+    padding: 10px 2% !important;
+
+}
+
+/* Welcome banner */
+
+.hero {
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    margin: 10px auto 25px !important;
+
+    overflow: hidden;
+
+}
+
+/* ===== COGNIZANT TOP HEADER BACKGROUND ===== */
+
+.masthead {
+
+    background: linear-gradient(
+
+        90deg,
+
+        #eaf7ff 0%,
+
+        #d9efff 50%,
+
+        #cce8fa 100%
+
+    ) !important;
+
+    width: 100% !important;
+
+    min-height: 150px;
+
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #c5e2f3;
+
+}
+
+/* Keep logo size and position */
+
+.demo-logo {
+
+    display: flex;
+
+    align-items: center;
+
+}
+
+.one-cognizant-logo {
+
+    object-fit: contain;
+
+}
+
+/* Onboarding heading */
+
+.masthead-center {
+
+    color: #073574 !important;
+
+    font-weight: 700;
+
+}
+
+/* Welcome user */
+
+.welcome-user {
+
+    color: #073574 !important;
+
+}
+
+/* Logout button */
+
+.logout {
+
+    color: #073574 !important;
+
+}
+
+/* =====================================
+
+   FINAL ORIGINAL COGNIZANT LAYOUT FIX
+
+   \===================================== */
+
+/* Top header */
+
+.masthead {
+
+    height: 65px !important;
+
+    min-height: 65px !important;
+
+    padding: 5px 5% !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: space-between !important;
+
+    box-sizing: border-box !important;
+
+    background: linear-gradient(
+
+        90deg, #eaf7ff, #cce8fa
+
+    ) !important;
+
+}
+
+/* Logo */
+
+.one-cognizant-logo {
+
+    width: 170px !important;
+
+    height: 48px !important;
+
+    object-fit: contain !important;
+
+}
+
+.demo-logo {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+}
+
+/* Onboarding title */
+
+.masthead-center {
+
+    position: absolute !important;
+
+    left: 50% !important;
+
+    transform: translateX(-50%) !important;
+
+    font-size: 17px !important;
+
+    font-weight: 700 !important;
+
+}
+
+/* User details */
+
+.user-area {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 15px !important;
+
+}
+
+/* Brand heading */
+
+.brand-line {
+
+    min-height: 70px !important;
+
+    height: 70px !important;
+
+    padding: 0 5% !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: space-between !important;
+
+    box-sizing: border-box !important;
+
+    background: #f1f3f5 !important;
+
+}
+
+.brand-line h1 {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 40px !important;
+
+    margin: 0 !important;
+
+}
+
+.brand-cognizant {
+
+    font-size: 36px !important;
+
+    color: #073574 !important;
+
+}
+
+.brand-global {
+
+    font-size: 28px !important;
+
+    color: #229b54 !important;
+
+}
+
+/* Notification and social icons */
+
+.portal-tools {
+
+    margin-left: auto !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+}
+
+.portal-social-links {
+
+    display: flex !important;
+
+    flex-direction: row !important;
+
+    align-items: center !important;
+
+    justify-content: flex-end !important;
+
+    gap: 18px !important;
+
+    width: auto !important;
+
+}
+
+/* Navigation */
+
+.main-nav {
+
+    width: 94% !important;
+
+    height: 46px !important;
+
+    min-height: 46px !important;
+
+    margin: 0 auto !important;
+
+    padding: 0 8% !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    background: #073da5 !important;
+
+    box-sizing: border-box !important;
+
+}
+
+/* Page background */
+
+body {
+
+    background: #e3f3fc !important;
+
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+
+    .masthead {
+
+        padding: 5px 12px !important;
+
+    }
+
+    .brand-line {
+
+        padding: 10px !important;
+
+        height: auto !important;
+
+        flex-wrap: wrap !important;
+
+        gap: 10px !important;
+
+    }
+
+    .brand-line h1 {
+
+        flex-wrap: wrap !important;
+
+        gap: 10px !important;
+
+    }
+
+    .brand-cognizant {
+
+        font-size: 25px !important;
+
+    }
+
+    .brand-global {
+
+        font-size: 20px !important;
+
+    }
+
+}
+
+/* FINAL FIX: SOCIAL ICON POSITION */
+
+.brand-line {
+
+    position: relative !important;
+
+    overflow: visible !important;
+
+    z-index: 5 !important;
+
+}
+
+.brand-line .portal-tools {
+
+    position: static !important;
+
+    display: flex !important;
+
+    margin-left: auto !important;
+
+    align-items: center !important;
+
+    width: auto !important;
+
+    height: 100% !important;
+
+}
+
+.brand-line .portal-social-links {
+
+    position: static !important;
+
+    display: flex !important;
+
+    flex-direction: row !important;
+
+    align-items: center !important;
+
+    justify-content: flex-end !important;
+
+    gap: 18px !important;
+
+    width: auto !important;
+
+    margin: 0 !important;
+
+}
+
+.brand-line .tool-icon,
+
+.brand-line .social-link {
+
+    color: #073574 !important;
+
+    fill: none;
+
+}
+
+.brand-line .social-link svg {
+
+    width: 22px !important;
+
+    height: 22px !important;
+
+    fill: currentColor;
+
+}
+
+.main-nav {
+
+    position: relative !important;
+
+    z-index: 2 !important;
+
+    margin-top: 0 !important;
+
+}
+
+/* Final banner spacing adjustment */
+
+.page {
+
+    padding-top: 12px !important;
+
+}
+
+.hero {
+
+    margin: 12px auto 25px !important;
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+}
+
+/* =========================================
+
+   FINAL COGNIZANT HEADER DESIGN
+
+   \========================================= */
+
+/* Top header */
+
+.masthead {
+
+    height: 65px !important;
+
+    min-height: 65px !important;
+
+    padding: 5px 5% !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: space-between !important;
+
+    background: linear-gradient(90deg, #eaf7ff, #cce8fa) !important;
+
+    position: relative !important;
+
+    box-sizing: border-box;
+
+}
+
+/* Logo */
+
+.demo-logo {
+
+    min-width: 0 !important;
+
+    background: transparent !important;
+
+}
+
+.one-cognizant-logo {
+
+    width: 210px !important;
+
+    height: 55px !important;
+
+    max-height: 55px !important;
+
+    object-fit: contain !important;
+
+}
+
+/* Onboarding title */
+
+.masthead-center {
+
+    position: absolute !important;
+
+    left: 50% !important;
+
+    transform: translateX(-50%) !important;
+
+    color: #073574 !important;
+
+    font-size: 17px !important;
+
+    font-weight: 700 !important;
+
+}
+
+/* User section */
+
+.user-area {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 15px !important;
+
+}
+
+.welcome-user,
+
+.logout {
+
+    color: #073574 !important;
+
+    font-size: 14px !important;
+
+}
+
+/* Brand heading */
+
+.brand-line {
+
+    height: 80px !important;
+
+    min-height: 80px !important;
+
+    padding: 0 4.5% !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: space-between !important;
+
+    background: #f1f3f5 !important;
+
+    position: relative !important;
+
+    box-sizing: border-box !important;
+
+}
+
+.brand-line h1 {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 40px !important;
+
+    margin: 0 !important;
+
+    flex-wrap: nowrap !important;
+
+}
+
+.brand-cognizant {
+
+    font-size: 42px !important;
+
+    color: #082f68 !important;
+
+}
+
+.brand-global {
+
+    font-size: 30px !important;
+
+    color: #269653 !important;
+
+}
+
+/* Social icons */
+
+.portal-tools {
+
+    width: auto !important;
+
+    min-height: 0 !important;
+
+    height: auto !important;
+
+    margin-left: auto !important;
+
+    background: transparent !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: flex-end !important;
+
+}
+
+.portal-social-links {
+
+    display: flex !important;
+
+    flex-direction: row !important;
+
+    align-items: center !important;
+
+    justify-content: flex-end !important;
+
+    gap: 18px !important;
+
+    width: auto !important;
+
+}
+
+.social-link {
+
+    width: 30px !important;
+
+    height: 35px !important;
+
+    color: #073574 !important;
+
+}
+
+.tool-icon {
+
+    width: 24px !important;
+
+    height: 24px !important;
+
+    stroke: #073574 !important;
+
+}
+
+/* Navigation */
+
+.main-nav {
+
+    width: 94% !important;
+
+    height: 46px !important;
+
+    min-height: 46px !important;
+
+    margin: 0 auto !important;
+
+    padding: 0 8% !important;
+
+    background: #073da5 !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    position: relative !important;
+
+    z-index: 3 !important;
+
+}
+
+/* Page background */
+
+body {
+
+    background: #e5f4fc !important;
+
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .masthead {
+
+        padding: 5px 12px !important;
+
+    }
+
+    .one-cognizant-logo {
+
+        width: 140px !important;
+
+        height: 45px !important;
+
+    }
+
+    .masthead-center {
+
+        display: none !important;
+
+    }
+
+    .brand-line {
+
+        height: auto !important;
+
+        min-height: 70px !important;
+
+        padding: 10px !important;
+
+        flex-wrap: wrap !important;
+
+    }
+
+    .brand-line h1 {
+
+        flex-wrap: wrap !important;
+
+        gap: 10px !important;
+
+    }
+
+    .brand-cognizant {
+
+        font-size: 25px !important;
+
+    }
+
+    .brand-global {
+
+        font-size: 20px !important;
+
+    }
+
+}
+
+/* Complete header background */
+
+.masthead {
+
+    width: 100%;
+
+    min-height: 90px;
+
+    background: linear-gradient(
+
+        100deg,
+
+        #ffffff 0%,
+
+        #f4faff 20%,
+
+        #d9efff 50%,
+
+        #eaf6ff 75%,
+
+        #ffffff 100%
+
+    );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    box-sizing: border-box;
+
+}
+
+/* Keep all header sections transparent */
+
+.masthead-center,
+
+.user-area,
+
+.demo-logo {
+
+    background: transparent !important;
+
+}
+
+/* Full header white-to-blue gradient */
+
+header.masthead {
+
+    background: linear-gradient(
+
+        to right,
+
+        #ffffff 0%,
+
+        #ffffff 20%,
+
+        #eaf6ff 45%,
+
+        #c5e5fa 100%
+
+    ) !important;
+
+    background-color: #ffffff !important;
+
+}
+
+/* Keep inner sections transparent */
+
+header.masthead .demo-logo,
+
+header.masthead .masthead-center,
+
+header.masthead .user-area {
+
+    background: transparent !important;
+
+}
+
+/* Uploaded original onboarding images */
+
+.journey-row .journey-icon {
+
+    width: 100px !important;
+
+    height: 100px !important;
+
+    min-width: 100px;
+
+    max-width: 100px;
+
+    object-fit: contain;
+
+    display: block;
+
+    flex-shrink: 0;
+
+    border: none;
+
+    border-radius: 0;
+
+    background: transparent;
+
+}
+
+/* Fix onboarding journey row alignment */
+
+.journey-panel a.journey-row {
+
+    display: grid !important;
+
+    grid-template-columns: 100px minmax(0, 1fr) 125px;
+
+    align-items: center;
+
+    column-gap: 25px;
+
+    width: 100%;
+
+    min-height: 115px;
+
+    padding: 8px 12px;
+
+    box-sizing: border-box;
+
+}
+
+/* Original uploaded images */
+
+.journey-panel a.journey-row img.journey-icon {
+
+    width: 100px !important;
+
+    height: 100px !important;
+
+    max-width: 100px !important;
+
+    object-fit: contain;
+
+    display: block;
+
+    margin: 0;
+
+}
+
+/* Journey titles */
+
+.journey-panel a.journey-row b {
+
+    position: static !important;
+
+    margin: 0;
+
+    font-size: 17px;
+
+    white-space: normal;
+
+}
+
+/* Status labels */
+
+.journey-panel a.journey-row em {
+
+    position: static !important;
+
+    margin: 0;
+
+    text-align: left;
+
+    white-space: nowrap;
+
+}
+
+/* Dynamic onboarding status colors */
+
+/* Completed */
+
+.journey-row.status-completed b,
+
+.journey-row.status-completed em {
+
+    color: #159447 !important;
+
+}
+
+/* Yet to Start */
+
+.journey-row.status-pending b {
+
+    color: #16799e !important;
+
+}
+
+.journey-row.status-pending em {
+
+    color: #777777 !important;
+
+}
+
+/* In Progress */
+
+.journey-row.status-progress b {
+
+    color: #16799e !important;
+
+}
+
+.journey-row.status-progress em {
+
+    color: #c46b4c !important;
+
+}
+
+/* Dynamic onboarding status colors */
+
+/* Completed - Green */
+
+.journey-row.status-completed b,
+
+.journey-row.status-completed em {
+
+    color: #159447 !important;
+
+}
+
+/* In Progress - Red */
+
+.journey-row.status-progress b {
+
+    color: #16799e !important;
+
+}
+
+.journey-row.status-progress em {
+
+    color: #d45b4c !important;
+
+}
+
+/* Yet to Start - Black */
+
+.journey-row.status-pending b {
+
+    color: #16799e !important;
+
+}
+
+.journey-row.status-pending em {
+
+    color: #000000 !important;
+
+}
+
+/* =====================================
+
+   BGV - Reference layout
+
+   \===================================== */
+
+.bgv-overview {
+
+    background: #f5f5f5 !important;
+
+    color: #333;
+
+    font-family: Arial, sans-serif;
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 12px 0 30px;
+
+    box-sizing: border-box;
+
+}
+
+.bgv-instructions {
+
+    background: #f5f5f5;
+
+    padding: 8px 0 15px;
+
+    font-size: 11px;
+
+    line-height: 1.25;
+
+    color: #333;
+
+}
+
+.bgv-instructions h2,
+
+.bgv-instructions h3 {
+
+    font-size: 13px;
+
+    margin: 0 0 5px;
+
+}
+
+/* Horizontal progress tracker */
+
+.progress-tracker {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-around;
+
+    width: 100%;
+
+    padding: 30px 8%;
+
+    margin: 0 auto;
+
+    background: #f5f5f5;
+
+    box-sizing: border-box;
+
+}
+
+.progress-tracker .tracker-step {
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    text-align: center;
+
+    position: relative;
+
+    text-decoration: none;
+
+    color: #666;
+
+    font-size: 10px;
+
+    min-width: 0;
+
+}
+
+/* Small circular milestones */
+
+.progress-tracker .tracker-icon {
+
+    width: 42px !important;
+
+    height: 42px !important;
+
+    min-width: 42px;
+
+    margin-bottom: 8px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+.progress-tracker .tracker-icon svg {
+
+    width: 42px !important;
+
+    height: 42px !important;
+
+    max-width: 42px;
+
+    max-height: 42px;
+
+    display: block;
+
+    overflow: visible;
+
+}
+
+.progress-tracker .tracker-icon svg circle {
+
+    fill: none;
+
+    stroke: #d5d5d5;
+
+    stroke-width: 1.5;
+
+}
+
+.progress-tracker .tracker-icon svg path {
+
+    fill: none;
+
+    stroke: #d5d5d5;
+
+    stroke-width: 1.5;
+
+}
+
+.progress-tracker .tracker-step.active {
+
+    color: #555;
+
+}
+
+/* Mobile adjustment */
+
+@media (max-width: 600px) {
+
+    .progress-tracker {
+
+        padding: 20px 2%;
+
+    }
+
+    .progress-tracker .tracker-step {
+
+        font-size: 8px;
+
+    }
+
+    .progress-tracker .tracker-icon,
+
+    .progress-tracker .tracker-icon svg {
+
+        width: 32px !important;
+
+        height: 32px !important;
+
+        min-width: 32px;
+
+    }
+
+}
+/* BGV milestone layout refinements */
+.milestone-container {
+    max-width: 1400px;
+    width: 100%;
+    margin: 35px auto 0;
+    gap: 0;
+    align-items: stretch;
+}
+
+.milestone {
+    min-height: 360px;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+}
+
+.milestone-icon {
+    width: 160px;
+    height: 160px;
+    margin: 15px auto 20px;
+}
+
+.milestone-icon svg {
+    width: 90px;
+    height: 90px;
+}
+
+@media (max-width: 850px) {
+    .milestone-container {
+        grid-template-columns: 1fr;
+    }
+
+    .milestone {
+        min-height: 300px;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+}
+/* Compact BGV milestone layout */
+.milestone-container {
+    margin-top: 10px !important;
+}
+
+.milestone-container .milestone {
+    min-height: 320px !important;
+    padding: 15px 12px !important;
+}
+
+.milestone-container .milestone-icon {
+    width: 140px !important;
+    height: 140px !important;
+    margin: 10px auto 15px !important;
+}
+
+.milestone-container .milestone-icon svg {
+    width: 80px !important;
+    height: 80px !important;
+}
+
+.milestone-container .milestone h2 {
+    font-size: 25px;
+}
+
+/* Cognizant-style compact BGV progress tracker */
+
+.milestone-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 850px;
+    width: 100%;
+    margin: 35px auto 20px;
+    padding: 0 20px;
+    position: relative;
+    gap: 0;
+}
+
+/* Remove vertical separators */
+.milestone-container .milestone {
+    min-height: 115px;
+    padding: 0 10px;
+    border: none !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    position: relative;
+    background: transparent;
+}
+
+/* Connecting line */
+.milestone-container .milestone:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background: #c9c9c9;
+    z-index: 0;
+}
+
+/* Small milestone circles */
+.milestone-container .milestone-icon {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px;
+    min-height: 42px;
+    margin: 0 auto 10px !important;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    background: #f5f5f5;
+    border: 1.5px solid #c9c9c9;
+}
+
+/* Small SVG icons */
+.milestone-container .milestone-icon svg {
+    width: 23px !important;
+    height: 23px !important;
+}
+
+/* First active milestone */
+.milestone-container .milestone:nth-child(1) .milestone-icon {
+    background: #00ad50;
+    border: 1.5px solid #00ad50;
+}
+
+.milestone-container .milestone:nth-child(1) .milestone-icon svg {
+    stroke: #ffffff !important;
+}
+
+/* Second milestone */
+.milestone-container .milestone:nth-child(2) .milestone-icon {
+    background: #ffffff;
+    border: 1.5px solid #35a66b;
+}
+
+/* Third milestone */
+.milestone-container .milestone:nth-child(3) .milestone-icon {
+    background: #f5f5f5;
+    border: 1.5px solid #d0d0d0;
+}
+
+/* Milestone titles */
+.milestone-container .milestone h2 {
+    font-size: 11px !important;
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.4;
+    color: #555;
+}
+
+/* Active title */
+.milestone-container .milestone:nth-child(1) h2 {
+    color: #35a66b;
+    font-weight: 600;
+}
+
+/* Third milestone description */
+.milestone-container .milestone p {
+    font-size: 10px !important;
+    line-height: 1.3;
+    margin: 2px 0 0;
+    max-width: 230px;
+}
+
+/* Compact joining instructions */
+.bgv-overview {
+    padding-top: 15px;
+}
+
+@media (max-width: 600px) {
+    .milestone-container {
+        padding: 0 5px;
+    }
+
+    .milestone-container .milestone h2 {
+        font-size: 10px !important;
+    }
+}
+
+/* Welcome message below BGV progress tracker */
+.welcome-message {
+    width: 100%;
+    margin: 20px 0 0;
+    padding: 15px 20px;
+    background-color: #f0eef0;
+    color: #333;
+    font-size: 12px;
+    line-height: 1.4;
+    box-sizing: border-box;
+}
+
+.welcome-message p {
+    margin: 0 0 10px;
+}
+
+.welcome-message p:last-child {
+    margin-bottom: 0;
+}
+
+.welcome-message a {
+    color: #1683c5;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.welcome-message a:hover {
+    color: #005a9c;
+}
+
+/* =========================================
+   COGNIZANT TWO-ROW HEADER
+   ========================================= */
+
+.cognizant-header {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Top navy strip */
+.cognizant-topbar {
+    height: 53px;
+    width: 100%;
+    background: #05064d;
+    display: flex;
+    align-items: center;
+    padding: 0 9%;
+}
+
+.topbar-brand {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Main light-grey header */
+.cognizant-mainbar {
+    height: 72px;
+    width: 100%;
+    background: #f0eff2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+}
+
+/* Cognizant brand */
+.cognizant-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cognizant-symbol {
+    width: 27px;
+    height: 27px;
+    background: #1684bd;
+    transform: rotate(45deg) skew(-8deg, -8deg);
+    margin: 0 5px;
+    position: relative;
+}
+
+.cognizant-symbol span {
+    position: absolute;
+    inset: 5px;
+    background: #f0eff2;
+}
+
+.cognizant-wordmark {
+    font-size: 25px;
+    font-weight: 500;
+    color: #11134d;
+    letter-spacing: -1px;
+}
+
+.global-onboarding {
+    color: #70a6d5;
+    font-size: 20px;
+    font-weight: 600;
+    margin-left: 12px;
+}
+
+/* Right side */
+.cognizant-header-right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.header-notification {
+    margin-right: 230px;
+}
+
+.notification-button {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.tool-icon {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #174b9a;
+    stroke-width: 2;
+}
+
+.notification-dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #e34b36;
+    border-radius: 50%;
+    top: -3px;
+    left: -5px;
+}
+
+.notification-dropdown {
+    position: absolute;
+    right: 0;
+    top: 30px;
+    width: 250px;
+    background: white;
+    padding: 15px;
+    border: 1px solid #ddd;
+    box-shadow: 0 3px 10px #0002;
+    z-index: 1000;
+}
+
+.header-social-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.social-link {
+    color: #5676a5;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 25px;
+}
+
+.social-link svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.header-profile {
+    margin-left: 10px;
+}
+
+.profile-button {
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: #e5e5e5;
+    padding: 3px;
+    cursor: pointer;
+    box-shadow: 0 1px 5px #0003;
+}
+
+.avatar-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Responsive header */
+@media (max-width: 900px) {
+    .cognizant-mainbar {
+        padding: 0 12px;
+    }
+
+    .global-onboarding {
+        font-size: 15px;
+    }
+
+    .cognizant-wordmark {
+        font-size: 20px;
+    }
+
+    .header-notification {
+        margin-right: 15px;
+    }
+
+    .cognizant-header-right {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    .cognizant-topbar {
+        height: 42px;
+        padding-left: 20px;
+    }
+
+    .cognizant-mainbar {
+        height: auto;
+        min-height: 65px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .header-social-links {
+        display: none;
+    }
+
+    .global-onboarding {
+        font-size: 13px;
+    }
+}
+
+.cognizant-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.cognizant-logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.cognizant-logo {
+    display: block;
+    width: 220px;
+    height: auto;
+    object-fit: contain;
+}
+
+.global-onboarding {
+    color: #70a6d5;
+    font-size: 20px;
+    font-weight: 600;
+    margin-left: 0;
+}
+
+/* ==========================================
+   COMPACT COGNIZANT PAGE SIZE
+   ========================================== */
+
+/* Top header */
+.cognizant-topbar {
+    height: 45px !important;
+    padding: 0 9% !important;
+}
+
+.topbar-brand {
+    font-size: 14px !important;
+}
+
+/* Second header row */
+.cognizant-mainbar {
+    height: 58px !important;
+    padding: 0 20px !important;
+}
+
+.cognizant-logo {
+    width: 145px !important;
+    height: auto !important;
+}
+
+.global-onboarding {
+    font-size: 16px !important;
+}
+
+/* Notification and profile */
+.cognizant-header-right {
+    gap: 18px !important;
+}
+
+.header-notification {
+    margin-right: 180px !important;
+}
+
+.profile-button {
+    width: 38px !important;
+    height: 38px !important;
+}
+
+/* Navigation */
+.main-nav {
+    min-height: 43px !important;
+    height: 43px !important;
+    padding: 0 55px !important;
+}
+
+.main-nav > a,
+.main-nav .nav-menu {
+    font-size: 13px !important;
+    padding: 12px 20px !important;
+}
+
+/* Main page */
+.bgv-overview {
+    padding-top: 5px !important;
+}
+
+/* Joining date */
+.bgv-instructions {
+    max-width: 1400px !important;
+    padding: 10px 20px 12px !important;
+}
+
+.joining-date {
+    font-size: 18px !important;
+    margin: 5px 0 10px !important;
+}
+
+/* Instructions */
+.instruction-text {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    margin: 7px 0 !important;
+}
+
+/* Progress tracker */
+.milestone-page {
+    min-height: 0 !important;
+    padding: 15px 0 10px !important;
+}
+
+.milestone-container {
+    max-width: 720px !important;
+}
+
+.milestone {
+    min-height: 90px !important;
+    padding: 0 8px !important;
+}
+
+.milestone-icon {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    margin-bottom: 6px !important;
+}
+
+.milestone-icon svg {
+    width: 21px !important;
+    height: 21px !important;
+}
+
+.milestone-title {
+    font-size: 10px !important;
+}
+
+.milestone-description {
+    font-size: 9px !important;
+    line-height: 1.25 !important;
+    max-width: 200px !important;
+}
+
+/* Welcome message */
+.welcome-message {
+    margin-top: 8px !important;
+    padding: 10px 20px !important;
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+}
+
+.welcome-message p {
+    margin-bottom: 6px !important;
+}
+
+/* Footer */
+footer {
+    font-size: 10px !important;
+    padding: 8px !important;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .header-notification {
+        margin-right: 10px !important;
+    }
+
+    .cognizant-header-right {
+        gap: 10px !important;
+    }
+
+    .main-nav {
+        padding: 0 10px !important;
+    }
+}
+
+/* Move welcome message upward */
+.bgv-overview .milestone-page {
+    padding-bottom: 0 !important;
+}
+/* =====================================
+   FINAL DASHBOARD HEADER CORRECTION
+===================================== */
+
+.dashboard-header {
+    display: block !important;
+    width: 100% !important;
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+.dashboard-topbar {
+    width: 100% !important;
+    min-height: 75px !important;
+    padding: 8px 4.5% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    background: #e5f4fc !important;
+    box-sizing: border-box !important;
+}
+
+.dashboard-topbar > a img {
+    width: 210px !important;
+    max-height: 55px !important;
+    object-fit: contain !important;
+}
+
+.dashboard-topbar > strong {
+    font-size: 18px !important;
+    color: #073574 !important;
+}
+
+.dashboard-user-area {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 15px !important;
+}
+
+/* Dashboard branding row */
+.brand-line {
+    width: 100% !important;
+    min-height: 80px !important;
+    height: 80px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 4.5% !important;
+    box-sizing: border-box !important;
+}
+
+/* Keep icons in the same branding row */
+.brand-line .portal-tools {
+    width: auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin-left: auto !important;
+    background: transparent !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Correct Dashboard banner size */
+.hero {
+    display: block !important;
+    width: 100% !important;
+    height: 285px !important;
+    min-height: 285px !important;
+    overflow: hidden !important;
+}
+
+.hero-reference-image {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    object-fit: cover !important;
+}
+/* Dashboard profile avatar correction */
+.dashboard-user-area .avatar-photo {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    flex: 0 0 42px !important;
+}
+
+.bgv-overview .milestone-container {
+    margin-bottom: 0 !important;
+}
+
+.bgv-overview .welcome-message {
+    margin-top: -35px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+}
+/* Dashboard header layout */
+.dashboard-header {
+    width: 100%;
+    height: 75px;
+}
+
+.dashboard-topbar {
+    width: 100%;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4.5%;
+    background: #e5f4fc;
+}
+
+.dashboard-user-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.dashboard-user-area .avatar-photo {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+    flex: 0 0 42px !important;
+}
+
+.dashboard-user-area form {
+    margin: 0;
+}
+
+/* Reduce unnecessary page height */
+.bgv-overview {
+    padding-bottom: 0 !important;
+}
+
+/* =========================================
+   OFFER PAGE - COGNIZANT REFERENCE DESIGN
+========================================= */
+
+.offer-reference-page {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 0 35px;
+    box-sizing: border-box;
+}
+
+/* Welcome banner */
+.offer-reference-banner {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+}
+
+.offer-reference-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Welcome message */
+.offer-reference-copy {
+    width: 100%;
+    padding: 8px 14px 0;
+    box-sizing: border-box;
+    background: #fff;
+    color: #555;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.offer-reference-copy p {
+    margin: 8px 0;
+}
+
+/* Download button */
+.offer-reference-download {
+    display: flex;
+    justify-content: flex-end;
+    padding: 15px 30px 25px;
+    background: #fff;
+}
+
+.offer-reference-download .outline-btn {
+    min-width: 250px;
+    min-height: 55px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Existing forms remain below the welcome section */
+.offer-reference-page .offer-panel,
+.offer-reference-page .recruiter {
+    margin: 20px;
+}
+
+/* =================================
+   OFFER ACCEPTANCE - REFERENCE STYLE
+================================= */
+
+.offer-reference-actions {
+    background: #fff;
+    padding: 18px 26px 10px;
+    margin: 0;
+    color: #153d78;
+    box-sizing: border-box;
+}
+
+.offer-reference-actions h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: #153d78;
+}
+
+.offer-reference-radio {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.offer-reference-radio label {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 13px;
+    color: #333;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.offer-reference-radio input[type="radio"] {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: #fff;
+}
+
+.offer-reference-recruiter {
+    margin-top: 28px;
+}
+
+.offer-reference-recruiter-btn {
+    background: #fff;
+    color: #153d78;
+    border: 1px solid #153d78;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* =================================
+   OFFER ACCEPTANCE - REFERENCE STYLE
+================================= */
+
+.offer-reference-actions {
+    background: #fff;
+    padding: 18px 26px 10px;
+    margin: 0;
+    color: #153d78;
+    box-sizing: border-box;
+}
+
+.offer-reference-actions h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: #153d78;
+}
+
+.offer-reference-radio {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.offer-reference-radio label {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 13px;
+    color: #333;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.offer-reference-radio input[type="radio"] {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: #fff;
+}
+
+.offer-reference-recruiter {
+    margin-top: 28px;
+}
+
+.offer-reference-recruiter-btn {
+    background: #fff;
+    color: #153d78;
+    border: 1px solid #153d78;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.offer-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+}
+
+.offer-modal-content {
+    width: 455px;
+    max-width: 90%;
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.offer-modal-content p {
+    padding: 25px 15px;
+    color: #123b70;
+    font-weight: 600;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.offer-modal-footer {
+    border-top: 1px solid #ddd;
+    padding: 15px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.offer-modal-footer button {
+    background: #269b43;
+    color: white;
+    border: none;
+    padding: 9px 35px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.offer-submit-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+}
+
+.green-btn {
+    background: #269b43;
+    color: white;
+    border: none;
+    padding: 14px 35px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Offer page - slightly compact layout */
+
+.offer-reference-page {
+    font-size: 14px;
+}
+
+.offer-reference-banner img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.offer-reference-copy {
+    padding: 12px 20px;
+}
+
+.offer-reference-copy p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 8px 0;
+}
+
+.offer-reference-download {
+    padding: 15px 25px;
+}
+
+.offer-reference-download .outline-btn {
+    min-height: 48px;
+    padding: 12px 28px;
+    font-size: 14px;
+}
+
+.offer-reference-actions {
+    padding: 22px 28px;
+}
+
+.offer-reference-actions h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.offer-reference-radio {
+    font-size: 14px;
+    gap: 25px;
+}
+
+.offer-reference-radio label {
+    font-size: 14px;
+}
+
+.offer-reference-recruiter {
+    margin-top: 22px;
+}
+
+.offer-reference-recruiter-btn {
+    padding: 10px 18px;
+    font-size: 13px;
+}
+
+.offer-submit-row {
+    margin-top: 18px;
+}
+
+.green-btn {
+    padding: 11px 28px;
+    font-size: 14px;
+}
+
+/* Offer acceptance details */
+
+.acceptance-details {
+    margin-top: 65px;
+    padding: 18px 16px 25px;
+    background: #f5f5f5;
+    color: #444;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.acceptance-greeting {
+    color: #123b70;
+    font-weight: bold;
+}
+
+.acceptance-details p {
+    margin: 8px 0;
+}
+
+.acceptance-form-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 20px;
+}
+
+.acceptance-form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.acceptance-form-grid input,
+.acceptance-form-grid select {
+    width: 100%;
+    height: 36px;
+    padding: 7px;
+    border: 1px solid #ccc;
+    background: white;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.acceptance-submit-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 55px;
+}
+
+.acceptance-submit-row .green-btn {
+    background: #20a34a;
+    color: white;
+    border: none;
+    padding: 13px 32px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .acceptance-form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+.acceptance-details {
+    margin-top: 35px;
+    padding: 20px 18px 25px;
+    background: #f5f5f5;
+    color: #444;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.acceptance-details p {
+    margin: 8px 0;
+}
+
+.acceptance-form-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 20px;
+}
+
+.acceptance-form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-weight: bold;
+}
+
+.acceptance-form-grid input,
+.acceptance-form-grid select {
+    width: 100%;
+    height: 36px;
+    padding: 7px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    background: white;
+}
+
+.acceptance-submit-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 55px;
+}
+
+.acceptance-submit-row button {
+    background: #20a34a;
+    color: white;
+    border: none;
+    padding: 13px 32px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .acceptance-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ===== Cognizant-style BGV page design ===== */
+
+body {
+    background: #ffffff !important;
+    margin: 0;
+    color: #333333;
+    font-family: Arial, sans-serif;
+}
+
+.bgv-doc-page {
+    max-width: 1180px;
+    margin: 25px auto 40px;
+    padding: 0 15px;
+    background: #ffffff;
+}
+
+/* Progress tracker */
+
+.bgv-progress {
+    max-width: 650px;
+    margin: 35px auto 45px;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.bgv-progress:before {
+    top: 19px;
+    height: 1px;
+    background: #777777;
+}
+
+.bgv-progress-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #c7c7c7;
+    color: #555555;
+    font-size: 18px;
+}
+
+.bgv-progress-step.active .bgv-progress-icon {
+    background: #ffffff;
+    border: 1px solid #16479e;
+    color: #16479e;
+}
+
+.bgv-progress-step.active {
+    color: #16479e;
+}
+
+/* Main heading */
+
+.bgv-doc-page > h2 {
+    font-size: 17px !important;
+    color: #16479e !important;
+    margin: 20px 0 !important;
+    font-weight: 700;
+}
+
+/* Information notes */
+
+.bgv-note {
+    background: #ffffff;
+    border: none;
+    border-bottom: 1px solid #dddddd;
+    padding: 12px;
+    color: #333333;
+    font-size: 12px;
+}
+
+.bgv-privacy-note {
+    color: #555555;
+    font-size: 11px;
+    margin: 10px 0 20px;
+}
+
+/* Accordion sections */
+
+.bgv-section {
+    border: 1px solid #dedede;
+    background: #ffffff;
+    margin: 12px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.10);
+}
+
+.bgv-section summary {
+    background: #ffffff;
+    color: #16479e;
+    padding: 17px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 22px;
+}
+
+.bgv-section summary:after {
+    color: #16479e;
+}
+
+.bgv-section[open] summary {
+    border-bottom: 1px solid #eeeeee;
+}
+
+.bgv-section summary span {
+    color: #b34848;
+    font-weight: 600;
+}
+
+.bgv-section-body {
+    padding: 20px;
+    background: #ffffff;
+}
+
+/* Form controls */
+
+.bgv-field label {
+    font-size: 12px;
+    color: #333333;
+}
+
+.bgv-field input,
+.bgv-field select,
+.bgv-field textarea {
+    min-height: 36px;
+    border: 1px solid #cccccc;
+    border-radius: 2px;
+    font-size: 12px;
+}
+
+/* Education rows */
+
+.bgv-education-row {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+.bgv-education-row h4 {
+    color: #16479e;
+    font-size: 13px;
+}
+
+/* Buttons */
+
+.bgv-btn-primary {
+    background: #00c8c8;
+    color: #ffffff;
+}
+
+.bgv-btn-secondary {
+    background: #00c8c8;
+    color: #ffffff;
+}
+
+.bgv-btn-submit {
+    background: #159b58;
+    color: #ffffff;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    .bgv-doc-page {
+        padding: 0 10px;
+    }
+
+    .bgv-progress {
+        margin: 25px auto;
+    }
+
+    .bgv-section summary {
+        padding: 14px;
+    }
+}
+
+/* Final BGV accordion overrides */
+
+.bgv-doc-page .bgv-section > summary {
+    background: #ffffff !important;
+    color: #16479e !important;
+    border: 1px solid #dedede !important;
+    min-height: 24px;
+    padding: 17px 22px !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.10);
+}
+
+.bgv-doc-page .bgv-section > summary span {
+    color: #b34848 !important;
+}
+
+.bgv-doc-page .bgv-section > summary::after {
+    color: #16479e !important;
+}
+
+.bgv-doc-page .bgv-section[open] > summary {
+    border-bottom: 1px solid #dedede !important;
+}
+
+.bgv-doc-page .bgv-section-body {
+    background: #ffffff !important;
+}
+
+/* BGV Document specific header */
+
+.bgv-document-header {
+    width: 100%;
+    background: #ffffff;
+    margin: 0;
+}
+
+.bgv-document-topbar {
+    height: 54px;
+    background: #08083f;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+}
+
+.bgv-document-brand {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.bgv-document-title {
+    min-height: 34px;
+    background: #08083f;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    padding: 0 7%;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.bgv-header-icon {
+    color: #b5d63b;
+    margin-right: 5px;
+}
+.bgv-document-header {
+    display: block;
+    height: 88px;
+    overflow: hidden;
+}
+
+.bgv-document-topbar {
+    height: 52px !important;
+    padding-left: 7% !important;
+}
+
+.bgv-document-title {
+    height: 36px;
+    min-height: 36px !important;
+    padding-left: 7% !important;
+    box-sizing: border-box;
+}
+
+/* Compact BGV progress tracker */
+
+.bgv-progress {
+    max-width: 600px !important;
+    margin: 20px auto 28px !important;
+}
+
+.bgv-progress-icon {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 14px !important;
+}
+
+.bgv-progress:before {
+    top: 15px !important;
+}
+
+.bgv-progress-step {
+    font-size: 11px !important;
+}
+
+.bgv-doc-page > h2 {
+    margin-top: 15px !important;
+    margin-bottom: 16px !important;
+}
+.bgv-document-header {
+    display: block !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 88px;
+    overflow: visible !important;
+}
+
+.bgv-document-topbar {
+    display: flex !important;
+    height: 52px !important;
+    align-items: center;
+    padding-left: 7%;
+    background: #08083f;
+}
+
+.bgv-document-title {
+    display: flex !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    align-items: center;
+    padding-left: 7%;
+    background: #08083f;
+    color: white;
+}
+.bgv-doc-table .employer-name {
+    width: 90%;
+    min-width: 180px;
+    box-sizing: border-box;
+    margin-top: 5px;
+}
+
+.bgv-doc-table .previous-employer-row td {
+    vertical-align: middle;
+}
+/* Cognizant-style document upload action */
+
+.bgv-upload-action {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #32bdb8;
+    cursor: pointer;
+    overflow: hidden;
+    border: none;
+    transition: background 0.2s ease;
+}
+
+.bgv-upload-action:hover {
+    background: #20aaa5;
+}
+
+.bgv-upload-action input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.bgv-upload-action .upload-icon {
+    color: #073b48;
+    font-size: 20px;
+    pointer-events: none;
+}
+
+.bgv-download-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #32bdb8;
+    color: #073b48;
+    text-decoration: none;
+}
+
+.bgv-download-action:hover {
+    background: #20aaa5;
+}
+
+.bgv-file-name {
+    display: block;
+    font-size: 10px;
+    margin-top: 4px;
+    color: #16479e;
+    max-width: 150px;
+    overflow-wrap: anywhere;
+}
+/* Align all joining journey rows consistently */
+.journey-row {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr) 150px;
+    align-items: center;
+    column-gap: 25px;
+    padding: 16px 18px;
+    box-sizing: border-box;
+}
+
+.journey-row .journey-icon {
+    width: 150px;
+    height: 120px;
+    object-fit: contain;
+    margin: 0;
+}
+
+.journey-row b {
+    display: block;
+    margin: 0;
+    text-align: left;
+    line-height: 1.25;
+}
+
+.journey-row em {
+    margin: 0;
+    text-align: left;
+    font-style: normal;
+    white-space: nowrap;
+}
+.profile-photo {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #e5eaf0;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-candidate-name {
+    color: #082b57;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.header-profile .profile-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.candidate-profile-menu {
+    position: relative;
+}
+
+.candidate-profile-trigger {
+    display: flex;
+    cursor: pointer;
+    list-style: none;
+}
+
+.candidate-profile-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.candidate-profile-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 170px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.15);
+    z-index: 9999;
+}
+
+.candidate-profile-dropdown-name {
+    display: block;
+    padding: 5px 8px 12px;
+    color: #16479e;
+    font-weight: 600;
+}
+
+.candidate-logout-button {
+    width: 100%;
+    padding: 9px;
+    border: 0;
+    border-radius: 4px;
+    background: #16479e;
+    color: white;
+    cursor: pointer;
+    text-align: left;
+}
+
+.candidate-logout-button:hover {
+    background: #103675;
+}
+
+/* =========================================================
+   FINAL FIX: Candidate profile photo and Logout dropdown
+   Keep these rules at the VERY END of portal.css
+========================================================= */
+
+.header-profile {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    position: relative !important;
+    flex: 0 0 auto !important;
+}
+
+.candidate-profile-menu {
+    position: relative !important;
+    display: block !important;
+    width: 42px !important;
+    height: 42px !important;
+    flex: 0 0 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.candidate-profile-trigger {
+    display: block !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    max-width: 42px !important;
+    max-height: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border: 2px solid #ffffff !important;
+    border-radius: 50% !important;
+    background: #e5e5e5 !important;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.18) !important;
+    cursor: pointer !important;
+    list-style: none !important;
+    line-height: 0 !important;
+}
+
+.candidate-profile-trigger::marker {
+    content: "" !important;
+}
+
+.candidate-profile-trigger::-webkit-details-marker {
+    display: none !important;
+}
+
+.candidate-profile-trigger img.avatar-photo {
+    display: block !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    max-width: 38px !important;
+    max-height: 38px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+}
+
+.candidate-profile-dropdown {
+    display: none;
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    right: 0 !important;
+    left: auto !important;
+    width: 180px !important;
+    min-width: 180px !important;
+    padding: 12px !important;
+    background: #ffffff !important;
+    border: 1px solid #d9dfe8 !important;
+    border-radius: 6px !important;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18) !important;
+    z-index: 99999 !important;
+    line-height: normal !important;
+}
+
+.candidate-profile-menu[open] .candidate-profile-dropdown {
+    display: block !important;
+}
+
+.candidate-profile-dropdown-name {
+    display: block !important;
+    padding: 5px 8px 12px !important;
+    color: #16479e !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+}
+
+.candidate-profile-dropdown form {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+.candidate-profile-dropdown .candidate-logout-button {
+    display: block !important;
+    width: 100% !important;
+    min-height: 36px !important;
+    padding: 9px 12px !important;
+    border: 0 !important;
+    border-radius: 4px !important;
+    background: #16479e !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    text-align: left !important;
+    cursor: pointer !important;
+}
+
+.candidate-profile-dropdown .candidate-logout-button:hover {
+    background: #103675 !important;
+}
+.bgv-success-message {
+    background: #e8f5e9;
+    color: #1b5e20;
+    border: 1px solid #a5d6a7;
+    padding: 14px 18px;
+    margin: 15px 0;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.bgv-error-message {
+    background: #ffebee;
+    color: #b71c1c;
+    border: 1px solid #ef9a9a;
+    padding: 14px 18px;
+    margin: 15px 0;
+    border-radius: 5px;
+    font-weight: 600;
+}
+/* Locked onboarding stages */
+.journey-locked {
+    cursor: not-allowed;
+    opacity: 0.65;
+    pointer-events: none;
+    user-select: none;
+}
+.journey-locked {
+    pointer-events: none;
+    cursor: not-allowed;
+    opacity: 0.55;
+    text-decoration: none;
+}
+.brand-logo {
+    width: 300px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    margin-bottom: 28px;
+}
+.back-email a {
+    display: inline-block;
+    color: #555;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: 400;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.back-email a:hover {
+    color: #0067b8;
+}
+.back-email {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0 0 52px 0;
+    padding: 0;
+    line-height: 1;
+}
+
+/* Dashboard layout correction */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+    gap: 22px;
+    width: 100%;
+}
+
+.dashboard-grid > section {
+    min-width: 0;
+}
+
+.journey-row {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr) 110px;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.journey-icon {
+    width: 64px;
+    height: 64px;
+    display: block;
+    object-fit: contain;
+    margin: auto;
+}
+
+.journey-row b {
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.journey-row em {
+    min-width: 0;
+    font-size: 13px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.hero-reference-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.learn-card.image-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.learn-card-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+@media (max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.back-email a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 28px;
+    flex-shrink: 0;
+    color: #555;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.back-email span {
+    display: block;
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    color: #555;
+}
+
+.panel {
+    width: 100%;
+    max-width: 400px;
+    background: #fff;
+    padding: 28px 32px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.16);
+    border-radius: 4px;
+}
+/* Removed the global login-page layout override.
+   .page is also used by the dashboard and must remain a normal block container. */
+
+.back-email a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 28px;
+    flex-shrink: 0;
+    color: #555;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.back-email span {
+    display: block;
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    color: #555;
+}
+
+.panel {
+    width: 100%;
+    max-width: 400px;
+    background: #fff;
+    padding: 28px 32px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.16);
+    border-radius: 4px;
+}
+.page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 16px;
+}
+
+/* =========================================================
+   DASHBOARD LAYOUT FIX
+   Keep .page as a normal block container.
+   This prevents the hero banner and dashboard columns
+   from being positioned side-by-side by a global flex rule.
+   ========================================================= */
+
+.page {
+    display: block !important;
+    width: 100%;
+    max-width: 1500px;
+    min-height: 0;
+    margin: 22px auto;
+    padding: 10px 2%;
+    box-sizing: border-box;
+}
+
+/* Full-width welcome banner above the dashboard columns */
+.hero {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 12px auto 25px !important;
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+.hero-reference-image {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain;
+}
+
+/* Joining journey on the left and Learn More on the right */
+.dashboard-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr) !important;
+    align-items: start;
+    gap: 22px;
+    width: 100%;
+    margin-top: 24px;
+}
+
+.dashboard-grid > section {
+    min-width: 0;
+}
+
+.journey-row {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr) 110px;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.journey-icon {
+    width: 64px;
+    height: 64px;
+    display: block;
+    object-fit: contain;
+    margin: auto;
+}
+
+.journey-row b,
+.journey-row em {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.journey-row b {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.journey-row em {
+    font-size: 13px;
+    white-space: normal;
+}
+
+.learn-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.learn-card.image-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.learn-card-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding: 0 10px;
+    }
+
+    .journey-row {
+        grid-template-columns: 52px minmax(0, 1fr) 85px;
+        gap: 6px;
+    }
+
+    .learn-grid {
+        gap: 10px;
+    }
+}

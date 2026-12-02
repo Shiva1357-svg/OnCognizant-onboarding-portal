@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create account | Global Onboarding</title>
+    <link rel="stylesheet" th:href="@{/css/portal.css}">
+    <style>
+        * { box-sizing: border-box; }
+        html, body { min-height: 100%; margin: 0; }
+        body { background: #e6f4fc; color: #1b1b1b; font-family: "Segoe UI", Arial, sans-serif; }
+        body > main.page {
+            width: 100% !important; min-height: 100vh !important; margin: 0 !important;
+            padding: 24px 16px !important; display: flex !important;
+            justify-content: center !important; align-items: center !important;
+        }
+        body > main.page > section.panel {
+            display: block !important; float: none !important; position: static !important;
+            flex: 0 1 560px !important; width: 560px !important; max-width: 560px !important;
+            min-width: 0 !important; margin: 0 auto !important;
+            padding: 44px 48px !important; background: #fff !important;
+            border-radius: 5px !important; box-shadow: 0 2px 12px rgba(0,0,0,.14) !important;
+        }
+        .brand { margin: 0 0 30px; }
+        .brand-logo { display: block; width: 300px; max-width: 100%; height: auto; object-fit: contain; }
+        h1 { font-size: 30px; font-weight: 600; margin: 0 0 20px; }
+        .description { color: #555; line-height: 1.5; margin: 0 0 24px; font-size: 17px; }
+        .email { font-weight: 600; overflow-wrap: anywhere; }
+        .error { background: #fdecec; color: #a4262c; padding: 11px 13px; margin-bottom: 18px; font-size: 14px; }
+        .next { width: 140px; min-height: 48px; display: block; margin: 28px 0 0 auto; border: 0; background: #0877bd; color: #fff; font-size: 17px; cursor: pointer; }
+        .next:hover { background: #075f98; }
+        .footer { margin-top: 30px; font-size: 15px; color: #666; }
+        .footer a { color: #0067b8; }
+        @media(max-width:600px) {
+            body > main.page { padding: 16px 12px !important; }
+            body > main.page > section.panel { flex-basis: 100% !important; width: 100% !important; max-width: 100% !important; padding: 30px 24px !important; }
+            h1 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+<main class="page">
+    <section class="panel">
+        <div class="brand">
+            <img class="brand-logo" th:src="@{/images/cognizant-logo.png}"
+                 src="/images/cognizant-logo.png" alt="Cognizant">
+        </div>
+        <div th:if="${errorMessage}" class="error" th:text="${errorMessage}"></div>
+        <div th:if="${token != null}">
+            <h1>Create account</h1>
+            <p class="description">
+                Let's get your onboarding account ready. We'll create an account for you using
+                <br><span class="email" th:text="${candidateEmail}"></span>.
+            </p>
+            <form th:action="@{/register/continue}" method="post">
+                <input type="hidden" name="token" th:value="${token}">
+                <button class="next" type="submit">Next</button>
+            </form>
+        </div>
+        <div class="footer">
+            Already have an account? <a th:href="@{/login}">Sign in</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

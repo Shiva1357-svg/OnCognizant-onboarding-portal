@@ -1,159 +1,367 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BGV Documents</title>
-<link rel="stylesheet" th:href="@{/css/portal.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>BGV Documents</title>
+
+    <link rel="stylesheet" th:href="@{/css/portal.css}">
+
+    <style>
+        /* Locked Pre-Joining */
+        .next-link-locked {
+            display: inline-block;
+            padding: 12px 22px;
+            background: #cccccc;
+            color: #666666;
+            border-radius: 4px;
+            cursor: not-allowed;
+            pointer-events: none;
+            text-decoration: none;
+            opacity: 0.7;
+        }
+
+        .bgv-pending-message {
+            margin-top: 20px;
+            padding: 14px;
+            background: #fff3cd;
+            border-left: 4px solid #e0a800;
+            color: #856404;
+        }
+    </style>
 </head>
+
 <body>
-	<div th:replace="~{fragments :: bgvHeader}"></div>
-	<div class="brand-line">
-	</div>
-	<div th:replace="~{fragments :: nav}"></div>
-	<main class="content-page">
-		<div class="section-ribbon">BACKGROUND VERIFICATION – DOCUMENT
-			SUBMISSION</div>
-		<div class="alert info">
-    Please ensure that all uploaded documents are clear and readable.
-    Supported formats: PDF, JPG and PNG.
-</div>
-		<div th:if="${successMessage}" class="alert success"
-			th:text="${successMessage}"></div>
-		<div th:if="${errorMessage}" class="alert error"
-			th:text="${errorMessage}"></div>
-		<div class="table-scroll">
-			<table class="bgv-table">
-				<thead>
-					<tr>
-						<th>Type</th>
-						<th>Component Description</th>
-						<th>Document Name</th>
-						<th>Action</th>
-						<th>Status</th>
-						<th>Uploaded On</th>
-						<th>Remarks</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr>
-						<td rowspan="2">Employment</td>
-						<td rowspan="2">Current Employment</td>
-						<td>Latest 3 months payslips</td>
-						<td><form class="upload-form" th:action="@{/bgv/upload}"
-								method="post" enctype="multipart/form-data">
-								<input type="hidden" name="documentType"
-									value="Latest 3 months payslips"><input type="file"
-									name="file" accept=".pdf,.png,.jpg,.jpeg" required>
-								<button class="upload-circle" title="Upload">↑</button>
-							</form></td>
-						<td>Requested</td>
-						<td>—</td>
-						<td>Sample file only</td>
-					</tr>
-					<tr>
-						<td>Appointment / Offer Letter</td>
-						<td><form class="upload-form" th:action="@{/bgv/upload}"
-								method="post" enctype="multipart/form-data">
-								<input type="hidden" name="documentType"
-									value="Appointment / Offer Letter"><input type="file"
-									name="file" accept=".pdf,.png,.jpg,.jpeg" required>
-								<button class="upload-circle">↑</button>
-							</form></td>
-						<td>Requested</td>
-						<td>—</td>
-						<td>Sample file only</td>
-					</tr>
-					<tr>
-						<td rowspan="2">Employment</td>
-						<td rowspan="2">Previous Employment</td>
-						<td>Relieving Letter</td>
-						<td><form class="upload-form" th:action="@{/bgv/upload}"
-								method="post" enctype="multipart/form-data">
-								<input type="hidden" name="documentType"
-									value="Relieving Letter"><input type="file" name="file"
-									accept=".pdf,.png,.jpg,.jpeg" required>
-								<button class="upload-circle">↑</button>
-							</form></td>
-						<td>Requested</td>
-						<td>—</td>
-						<td>Sample file only</td>
-					</tr>
-					<tr>
-						<td>Experience Letter</td>
-						<td><form class="upload-form" th:action="@{/bgv/upload}"
-								method="post" enctype="multipart/form-data">
-								<input type="hidden" name="documentType"
-									value="Experience Letter"><input type="file"
-									name="file" accept=".pdf,.png,.jpg,.jpeg" required>
-								<button class="upload-circle">↑</button>
-							</form></td>
-						<td>Requested</td>
-						<td>—</td>
-						<td>Sample file only</td>
-					</tr>
-					<tr>
-						<td>Education</td>
-						<td>Graduation</td>
-						<td>Degree Certificate</td>
-						<td><form class="upload-form" th:action="@{/bgv/upload}"
-								method="post" enctype="multipart/form-data">
-								<input type="hidden" name="documentType"
-									value="Degree Certificate"><input type="file"
-									name="file" accept=".pdf,.png,.jpg,.jpeg" required>
-								<button class="upload-circle">↑</button>
-							</form></td>
-						<td>Requested</td>
-						<td>—</td>
-						<td>Sample file only</td>
-					</tr>
-					<tr>
-						<td>Identity</td>
-						<td>Demo identity placeholder</td>
-						<td>Sample Identity Document</td>
-						<td><form class="upload-form" th:action="@{/bgv/upload}"
-								method="post" enctype="multipart/form-data">
-								<input type="hidden" name="documentType"
-									value="Sample Identity Document"><input type="file"
-									name="file" accept=".pdf,.png,.jpg,.jpeg" required>
-								<button class="upload-circle">↑</button>
-							</form></td>
-						<td>Requested</td>
-						<td>—</td>
-						<td>Never use real ID</td>
-					</tr>
-				</tbody>
-			</table>
-		</div>
-		<h2 class="subheading">Your uploaded demo documents</h2>
-		<div class="table-scroll">
-			<table class="bgv-table">
-				<thead>
-					<tr>
-						<th>Document Type</th>
-						<th>File Name</th>
-						<th>Status</th>
-						<th>Uploaded At</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr th:each="doc : ${documents}">
-						<td th:text="${doc.documentType}"></td>
-						<td th:text="${doc.originalFilename}"></td>
-						<td th:text="${doc.status}"></td>
-						<td
-							th:text="${#temporals.format(doc.uploadedAt,'dd MMM yyyy HH:mm')}"></td>
-					</tr>
-					<tr th:if="${#lists.isEmpty(documents)}">
-						<td colspan="4">No demo documents uploaded yet.</td>
-					</tr>
-				</tbody>
-			</table>
-		</div>
-		<a class="next-link" th:href="@{/prejoining}">Continue to
-			Pre-Joining →</a>
-	</main>
-	<footer>OnboardOne educational demonstration portal • Sample
-		uploads only</footer>
+
+    <!-- Header -->
+    <div th:replace="~{fragments :: bgvHeader}"></div>
+
+    <div class="brand-line">
+    </div>
+
+    <!-- Navigation -->
+    <div th:replace="~{fragments :: nav}"></div>
+
+    <main class="content-page">
+
+        <div class="section-ribbon">
+            BACKGROUND VERIFICATION – DOCUMENT SUBMISSION
+        </div>
+
+        <!-- Information Alert -->
+        <div class="alert info">
+            Please ensure that all uploaded documents are clear and readable.
+            Supported formats: PDF, JPG and PNG.
+        </div>
+
+        <!-- Success Message -->
+        <div th:if="${successMessage}"
+             class="alert success"
+             th:text="${successMessage}">
+        </div>
+
+        <!-- Error Message -->
+        <div th:if="${errorMessage}"
+             class="alert error"
+             th:text="${errorMessage}">
+        </div>
+
+
+        <!-- BGV Document Upload Table -->
+        <div class="table-scroll">
+
+            <table class="bgv-table">
+
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Component Description</th>
+                        <th>Document Name</th>
+                        <th>Action</th>
+                        <th>Status</th>
+                        <th>Uploaded On</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <!-- Latest 3 Months Payslips -->
+                    <tr>
+                        <td rowspan="2">Employment</td>
+                        <td rowspan="2">Current Employment</td>
+                        <td>Latest 3 months payslips</td>
+
+                        <td>
+                            <form class="upload-form"
+                                  th:action="@{/bgv/upload}"
+                                  method="post"
+                                  enctype="multipart/form-data">
+
+                                <input type="hidden"
+                                       name="documentType"
+                                       value="Latest 3 months payslips">
+
+                                <input type="file"
+                                       name="file"
+                                       accept=".pdf,.png,.jpg,.jpeg"
+                                       required>
+
+                                <button class="upload-circle"
+                                        title="Upload">↑</button>
+                            </form>
+                        </td>
+
+                        <td>Requested</td>
+                        <td>—</td>
+                        <td>Sample file only</td>
+                    </tr>
+
+
+                    <!-- Appointment / Offer Letter -->
+                    <tr>
+                        <td>Appointment / Offer Letter</td>
+
+                        <td>
+                            <form class="upload-form"
+                                  th:action="@{/bgv/upload}"
+                                  method="post"
+                                  enctype="multipart/form-data">
+
+                                <input type="hidden"
+                                       name="documentType"
+                                       value="Appointment / Offer Letter">
+
+                                <input type="file"
+                                       name="file"
+                                       accept=".pdf,.png,.jpg,.jpeg"
+                                       required>
+
+                                <button class="upload-circle">↑</button>
+                            </form>
+                        </td>
+
+                        <td>Requested</td>
+                        <td>—</td>
+                        <td>Sample file only</td>
+                    </tr>
+
+
+                    <!-- Relieving Letter -->
+                    <tr>
+                        <td rowspan="2">Employment</td>
+                        <td rowspan="2">Previous Employment</td>
+                        <td>Relieving Letter</td>
+
+                        <td>
+                            <form class="upload-form"
+                                  th:action="@{/bgv/upload}"
+                                  method="post"
+                                  enctype="multipart/form-data">
+
+                                <input type="hidden"
+                                       name="documentType"
+                                       value="Relieving Letter">
+
+                                <input type="file"
+                                       name="file"
+                                       accept=".pdf,.png,.jpg,.jpeg"
+                                       required>
+
+                                <button class="upload-circle">↑</button>
+                            </form>
+                        </td>
+
+                        <td>Requested</td>
+                        <td>—</td>
+                        <td>Sample file only</td>
+                    </tr>
+
+
+                    <!-- Experience Letter -->
+                    <tr>
+                        <td>Experience Letter</td>
+
+                        <td>
+                            <form class="upload-form"
+                                  th:action="@{/bgv/upload}"
+                                  method="post"
+                                  enctype="multipart/form-data">
+
+                                <input type="hidden"
+                                       name="documentType"
+                                       value="Experience Letter">
+
+                                <input type="file"
+                                       name="file"
+                                       accept=".pdf,.png,.jpg,.jpeg"
+                                       required>
+
+                                <button class="upload-circle">↑</button>
+                            </form>
+                        </td>
+
+                        <td>Requested</td>
+                        <td>—</td>
+                        <td>Sample file only</td>
+                    </tr>
+
+
+                    <!-- Degree Certificate -->
+                    <tr>
+                        <td>Education</td>
+                        <td>Graduation</td>
+                        <td>Degree Certificate</td>
+
+                        <td>
+                            <form class="upload-form"
+                                  th:action="@{/bgv/upload}"
+                                  method="post"
+                                  enctype="multipart/form-data">
+
+                                <input type="hidden"
+                                       name="documentType"
+                                       value="Degree Certificate">
+
+                                <input type="file"
+                                       name="file"
+                                       accept=".pdf,.png,.jpg,.jpeg"
+                                       required>
+
+                                <button class="upload-circle">↑</button>
+                            </form>
+                        </td>
+
+                        <td>Requested</td>
+                        <td>—</td>
+                        <td>Sample file only</td>
+                    </tr>
+
+
+                    <!-- Sample Identity Document -->
+                    <tr>
+                        <td>Identity</td>
+                        <td>Demo identity placeholder</td>
+                        <td>Sample Identity Document</td>
+
+                        <td>
+                            <form class="upload-form"
+                                  th:action="@{/bgv/upload}"
+                                  method="post"
+                                  enctype="multipart/form-data">
+
+                                <input type="hidden"
+                                       name="documentType"
+                                       value="Sample Identity Document">
+
+                                <input type="file"
+                                       name="file"
+                                       accept=".pdf,.png,.jpg,.jpeg"
+                                       required>
+
+                                <button class="upload-circle">↑</button>
+                            </form>
+                        </td>
+
+                        <td>Requested</td>
+                        <td>—</td>
+                        <td>Never use real ID</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Uploaded Demo Documents -->
+        <h2 class="subheading">
+            Your uploaded demo documents
+        </h2>
+
+        <div class="table-scroll">
+
+            <table class="bgv-table">
+
+                <thead>
+                    <tr>
+                        <th>Document Type</th>
+                        <th>File Name</th>
+                        <th>Status</th>
+                        <th>Uploaded At</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="doc : ${documents}">
+
+                        <td th:text="${doc.documentType}"></td>
+
+                        <td th:text="${doc.originalFilename}"></td>
+
+                        <td th:text="${doc.status}"></td>
+
+                        <td th:text="${#temporals.format(doc.uploadedAt,'dd MMM yyyy HH:mm')}">
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(documents)}">
+
+                        <td colspan="4">
+                            No demo documents uploaded yet.
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- PRE-JOINING ACCESS CONTROL -->
+
+        <!-- Show Continue link only when BGV is completed -->
+        <div th:if="${bgvStatus == 'Completed'}">
+
+            <a class="next-link"
+               th:href="@{/prejoining}">
+                Continue to Pre-Joining →
+            </a>
+
+        </div>
+
+
+        <!-- Show locked message when BGV is incomplete -->
+        <div th:unless="${bgvStatus == 'Completed'}">
+
+            <div class="bgv-pending-message">
+
+                <strong>Pre-Joining Locked</strong>
+
+                <p>
+                    Please complete all Background Verification
+                    document submissions before proceeding to
+                    Pre-Joining Formalities.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+    </footer>
+
 </body>
 </html>
