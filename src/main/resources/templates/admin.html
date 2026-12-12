@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Admin Console | OnboardOne</title>
+    <link rel="stylesheet" th:href="@{/css/portal.css}">
+</head>
+
+<body>
+
+    <div th:replace="~{fragments :: header}"></div>
+
+    <div class="brand-line">
+        <strong>OnboardOne</strong>
+        <span>Global Onboarding</span>
+    </div>
+
+    <div th:replace="~{fragments :: nav}"></div>
+
+    <main class="content-page">
+
+        <div class="section-ribbon">
+            ADMIN CONSOLE – EDUCATIONAL DEMO
+        </div>
+
+        <div th:if="${successMessage}"
+             class="alert success"
+             th:text="${successMessage}"></div>
+
+        <div th:if="${errorMessage}"
+             class="alert error"
+             th:text="${errorMessage}"></div>
+
+
+        <!-- CREATE CANDIDATE -->
+        <section class="panel">
+
+            <h2>Create Candidate Login</h2>
+
+            <p>
+                Create a local demo account and upload the candidate's
+                profile photograph.
+            </p>
+
+            <form class="admin-create"
+                  th:action="@{/admin/candidates}"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <label>
+                    Username / Email
+
+                    <input name="username"
+                           type="text"
+                           placeholder="candidate@example.test"
+                           required>
+                </label>
+
+                <label>
+                    Temporary Password
+
+                    <input name="password"
+                           type="password"
+                           minlength="10"
+                           placeholder="At least 10 characters"
+                           required>
+                </label>
+
+                <label>
+                    Candidate Profile Photo
+
+                    <input type="file"
+                           name="profilePhoto"
+                           accept=".jpg,.jpeg,.png"
+                           required>
+
+                    <small>
+                        Allowed formats: JPG, JPEG and PNG.
+                        Maximum size: 2 MB.
+                    </small>
+                </label>
+
+                <button class="green-btn" type="submit">
+                    CREATE CANDIDATE
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- CANDIDATE ACCOUNTS -->
+        <section class="panel">
+
+            <h2>Local Demo Accounts</h2>
+
+            <div class="table-scroll">
+
+                <table class="bgv-table">
+
+                    <thead>
+                        <tr>
+                            <th>Profile Photo</th>
+                            <th>Username</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="u : ${candidates}">
+
+                            <td>
+                                <img th:if="${u.photoFileName != null}"
+                                     th:src="@{/candidate-photos/{filename}(filename=${u.photoFileName})}"
+                                     alt="Candidate Photo"
+                                     class="admin-candidate-photo">
+
+                                <span th:if="${u.photoFileName == null}">
+                                    No Photo
+                                </span>
+                            </td>
+
+                            <td th:text="${u.username}"></td>
+
+                            <td>ROLE_CANDIDATE</td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(candidates)}">
+                            <td colspan="3">
+                                No candidate accounts created yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- OFFER RESPONSES -->
+        <section class="panel">
+
+            <h2>Offer Responses</h2>
+
+            <div class="table-scroll">
+
+                <table class="bgv-table">
+
+                    <thead>
+                        <tr>
+                            <th>Candidate</th>
+                            <th>Decision</th>
+                            <th>Joining Date</th>
+                            <th>Contact Time</th>
+                            <th>Phone</th>
+                            <th>Work Location</th>
+                            <th>Submitted</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="o : ${offers}">
+                            <td th:text="${o.username}"></td>
+                            <td th:text="${o.decision}"></td>
+                            <td th:text="${o.joiningDate}"></td>
+                            <td th:text="${o.contactTime}"></td>
+                            <td th:text="${o.phone}"></td>
+                            <td th:text="${o.workLocation}"></td>
+                            <td th:text="${#temporals.format(o.submittedAt,'dd MMM yyyy HH:mm')}"></td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(offers)}">
+                            <td colspan="7">
+                                No offer responses yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- UPLOADED DOCUMENTS -->
+        <section class="panel">
+
+            <h2>Uploaded Demo Documents</h2>
+
+            <div class="table-scroll">
+
+                <table class="bgv-table">
+
+                    <thead>
+                        <tr>
+                            <th>Candidate</th>
+                            <th>Document Type</th>
+                            <th>File</th>
+                            <th>Status</th>
+                            <th>Uploaded</th>
+                            <th>Review Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="d : ${documents}">
+
+                            <td th:text="${d.username}"></td>
+                            <td th:text="${d.documentType}"></td>
+                            <td th:text="${d.originalFilename}"></td>
+                            <td th:text="${d.status}"></td>
+
+                            <td th:text="${#temporals.format(d.uploadedAt,'dd MMM yyyy HH:mm')}"></td>
+
+                            <td>
+                                <form class="review-actions"
+                                      th:action="@{/admin/documents/{id}/status(id=${d.id})}"
+                                      method="post">
+
+                                    <button name="status"
+                                            value="Approved">
+                                        Approve
+                                    </button>
+
+                                    <button name="status"
+                                            value="Rejected">
+                                        Reject
+                                    </button>
+
+                                </form>
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(documents)}">
+                            <td colspan="6">
+                                No uploads yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+       
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Candidate</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/portal.css}">
+    <style>
+        .share-link-panel {
+            margin: 18px 0;
+            padding: 18px;
+            border: 1px solid #b7d7ef;
+            border-radius: 8px;
+            background: #f2f8fc;
+        }
+        .share-link-panel input {
+            width: min(100%, 720px);
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        .share-link-panel button {
+            margin-top: 10px;
+            padding: 9px 16px;
+            cursor: pointer;
+        }
+        .success-message { color: #176b35; }
+        .error-message { color: #b42318; }
+    </style>
+</head>
+<body>
+    <h2>OnboardOne - Create Candidate</h2>
+    <hr>
+
+    <div th:if="${successMessage}" class="success-message" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="error-message" th:text="${errorMessage}"></div>
+
+    <section th:if="${registrationLink}" class="share-link-panel">
+        <h3>Candidate Registration Link</h3>
+        <p>Copy this unique link and share it with the candidate. It expires in 24 hours.</p>
+        <input id="registrationLink" type="text" th:value="${registrationLink}" readonly>
+        <br>
+        <button type="button" onclick="copyRegistrationLink()">Copy Registration Link</button>
+        <span id="copyStatus" role="status" aria-live="polite"></span>
+    </section>
+
+    <p>Create a candidate account. After creation, copy the generated registration link and share it with the candidate.</p>
+
+    <form id="candidateForm" method="post"
+          th:action="@{/admin/candidates/new}" enctype="multipart/form-data">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+        <label>Candidate Name:</label><br>
+        <input type="text" name="candidateName" maxlength="150" required><br><br>
+
+        <label>Candidate Email ID:</label><br>
+        <input type="email" name="username" maxlength="80"
+               placeholder="Enter candidate email" required><br><br>
+
+        <label>Candidate Type:</label><br>
+        <select name="candidateType" required>
+            <option value="EXPERIENCED" selected>Experienced</option>
+            <option value="FRESHER">Fresher</option>
+        </select><br><br>
+
+        <label>Candidate Photo:</label><br>
+        <input type="file" name="profilePhoto" accept=".jpg,.jpeg,.png" required><br><br>
+
+        <label>Offer Letter (PDF):</label><br>
+        <input type="file" name="offerLetter" accept=".pdf,application/pdf" required><br><br>
+
+        <label>Date of Joining:</label><br>
+        <input type="date" name="joiningDate" required><br><br>
+
+        <label>Joining Location:</label><br>
+        <input type="text" name="joiningLocation" maxlength="150" required><br><br>
+
+        <button type="submit">Create Candidate &amp; Generate Registration Link</button>
+    </form>
+
+    <br>
+    <a th:href="@{/admin/dashboard}">Back to Admin Dashboard</a>
+
+    <script>
+        function copyRegistrationLink() {
+            const field = document.getElementById('registrationLink');
+            const status = document.getElementById('copyStatus');
+
+            if (!field) return;
+
+            field.select();
+            field.setSelectionRange(0, field.value.length);
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(field.value)
+                    .then(() => status.textContent = ' Link copied.')
+                    .catch(() => status.textContent = ' Select and copy the link manually.');
+            } else {
+                const copied = document.execCommand('copy');
+                status.textContent = copied
+                    ? ' Link copied.'
+                    : ' Select and copy the link manually.';
+            }
+        }
+    </script>
+</body>
+</html>

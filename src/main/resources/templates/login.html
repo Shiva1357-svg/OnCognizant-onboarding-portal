@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in | Global Onboarding</title>
+    <link rel="stylesheet" th:href="@{/css/portal.css}">
+    <style>
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f7fa;
+            padding: 24px;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+        .login-box {
+            width: 100%;
+            max-width: 440px;
+            background: #fff;
+            padding: 42px 40px;
+            border-radius: 4px;
+            box-shadow: 0 4px 24px rgba(0,0,0,.09);
+            box-sizing: border-box;
+        }
+        .login-brand {
+            display: flex;
+            align-items: center;
+            margin-bottom: 42px;
+        }
+        .login-brand img {
+            display: block;
+            width: 190px;
+            height: auto;
+            object-fit: contain;
+        }
+        .login-box h1 {
+            color: #242424;
+            font-size: 27px;
+            font-weight: 600;
+            margin: 0 0 12px;
+        }
+        .login-box .intro {
+            color: #555;
+            font-size: 15px;
+            margin: 0 0 28px;
+        }
+        .login-box label {
+            display: block;
+            color: #333;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 0 8px;
+        }
+        .login-box input[type=text] {
+            width: 100%;
+            box-sizing: border-box;
+            height: 48px;
+            padding: 0 12px;
+            border: 0;
+            border-bottom: 2px solid #777;
+            outline: none;
+            font-size: 16px;
+            margin-bottom: 28px;
+            background: transparent;
+        }
+        .login-box input[type=text]:focus {
+            border-bottom-color: #0067b8;
+        }
+        .login-box .next-btn {
+            width: 120px;
+            height: 42px;
+            background: #0067b8;
+            color: #fff;
+            border: 0;
+            border-radius: 2px;
+            font-weight: 600;
+            cursor: pointer;
+            float: right;
+        }
+        .login-box .next-btn:hover { background: #005a9e; }
+        .login-box .alert {
+            padding: 11px 13px;
+            margin: 0 0 18px;
+            font-size: 14px;
+        }
+        .login-box .error { background: #fde7e9; color: #a4262c; }
+        .login-box .success { background: #e6f4ea; color: #137333; }
+        .login-footer {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            margin-top: 56px;
+            letter-spacing: .5px;
+        }
+        .clearfix::after { content: ""; display: block; clear: both; }
+        @media(max-width:520px) {
+            .login-box { padding: 30px 24px; }
+            .login-brand img { width: 165px; }
+        }
+    </style>
+</head>
+<body class="login-page">
+<section class="login-box">
+    <div class="login-brand">
+        <img th:src="@{/images/cognizant-logo.png}"
+             src="/images/cognizant-logo.png"
+             alt="Cognizant">
+    </div>
+
+    <h1>Sign in</h1>
+    <p class="intro">Enter your email address to continue.</p>
+
+    <div th:if="${param.error}" class="alert error">
+        Invalid email address or password. Please try again.
+    </div>
+    <div th:if="${param.logout}" class="alert success">
+        You have signed out successfully.
+    </div>
+
+    <form th:action="@{/login/continue}" method="post">
+        <label for="username">Email address</label>
+        <input type="text"
+               id="username"
+               name="username"
+               autocomplete="username"
+               placeholder="Email, phone, or Skype"
+               required
+               autofocus>
+
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <div class="clearfix">
+            <button class="next-btn" type="submit">Next</button>
+        </div>
+    </form>
+
+    <div class="login-footer">Cognizant</div>
+</section>
+</body>
+</html>

@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Background Verification - Document Submission |
+	OnboardOne</title>
+
+<link rel="stylesheet" th:href="@{/css/portal.css}">
+
+<style>
+.bgv-doc-page {
+	max-width: 1320px;
+	margin: 18px auto 35px;
+	padding: 0 22px;
+	color: #263238;
+	font-family: Arial, sans-serif;
+}
+
+.bgv-progress {
+	max-width: 760px;
+	margin: 12px auto 22px;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	text-align: center;
+	position: relative;
+}
+
+.bgv-progress:before {
+	content: "";
+	position: absolute;
+	top: 27px;
+	left: 16.5%;
+	right: 16.5%;
+	height: 2px;
+	background: #c8c8c8;
+}
+
+.bgv-progress-step {
+	position: relative;
+	z-index: 1;
+	font-size: 12px;
+}
+
+.bgv-progress-icon {
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	margin: 0 auto 8px;
+	display: grid;
+	place-items: center;
+	background: #fff;
+	border: 1px solid #aeb6bf;
+	color: #92999f;
+}
+
+.bgv-step-svg {
+	width: 27px;
+	height: 27px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.bgv-progress-step.active .bgv-progress-icon {
+	background: #00ad50;
+	border-color: #00ad50;
+	color: white;
+}
+
+.bgv-progress-step.active {
+	color: #22985a;
+	font-weight: 700;
+}
+
+.bgv-note {
+	background: #e8f3f8;
+	border: 1px solid #d1e5ef;
+	padding: 11px 14px;
+	margin: 12px 0 8px;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.bgv-privacy-note {
+	font-size: 11px;
+	margin: 8px 0 16px;
+	color: #555;
+}
+
+.bgv-section {
+	border: 1px solid #d4d4d4;
+	background: #fff;
+	margin: 12px 0;
+	box-shadow: 0 1px 3px #00000012;
+}
+
+.bgv-section summary {
+	list-style: none;
+	cursor: pointer;
+	background: #16479e;
+	color: white;
+	padding: 10px 14px;
+	font-size: 14px;
+	font-weight: 600;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.bgv-section summary::-webkit-details-marker {
+	display: none;
+}
+
+.bgv-section summary:after {
+	content: "⌄";
+	font-size: 18px;
+}
+
+.bgv-section[open] summary:after {
+	content: "⌃";
+}
+
+.bgv-section-body {
+	padding: 15px;
+}
+
+.bgv-form-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 13px 16px;
+}
+
+.bgv-field {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	min-width: 0;
+}
+
+.bgv-field label {
+	font-size: 11px;
+	font-weight: 600;
+	color: #40484f;
+}
+
+.bgv-field input, .bgv-field select, .bgv-field textarea {
+	width: 100%;
+	min-height: 34px;
+	padding: 7px 9px;
+	border: 1px solid #c8cdd2;
+	border-radius: 2px;
+	background: #fff;
+	color: #333;
+	font-size: 12px;
+}
+
+.bgv-field textarea {
+	min-height: 55px;
+	resize: vertical;
+}
+
+.required {
+	color: #c62828;
+}
+
+.bgv-inline-check {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 12px;
+}
+
+.bgv-inline-check input {
+	width: auto;
+	min-height: 0;
+}
+
+.bgv-section-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 9px;
+	margin-top: 14px;
+}
+
+.bgv-btn {
+	border: 0;
+	border-radius: 3px;
+	padding: 8px 18px;
+	cursor: pointer;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.bgv-btn-primary {
+	background: #00b8b0;
+	color: #fff;
+}
+
+.bgv-btn-secondary {
+	background: #e5e7e9;
+	color: #333;
+}
+
+.bgv-doc-info {
+	background: #e5f1f7;
+	color: #9b3d36;
+	padding: 12px;
+	font-size: 11px;
+	line-height: 1.5;
+	margin-bottom: 12px;
+}
+
+.bgv-warning {
+	background: #fff5d9;
+	color: #8a5b16;
+	padding: 10px 12px;
+	font-size: 11px;
+	margin: 10px 0 14px;
+}
+
+.bgv-table-wrap {
+	overflow-x: auto;
+}
+
+.bgv-doc-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 11px;
+	min-width: 850px;
+}
+
+.bgv-doc-table th {
+	background: #16479e;
+	color: white;
+	text-align: left;
+	padding: 9px 8px;
+	font-weight: 600;
+	border: 1px solid #d5dce6;
+}
+
+.bgv-doc-table td {
+	padding: 8px;
+	border: 1px solid #d4d8dd;
+	vertical-align: middle;
+}
+
+.bgv-doc-table tbody tr:nth-child(even) {
+	background: #f5f6f7;
+}
+
+.bgv-file-input {
+	max-width: 230px;
+	font-size: 10px;
+}
+
+.bgv-file-input {
+	display: none !important;
+}
+
+.bgv-upload-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 2px;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	cursor: pointer;
+	vertical-align: middle;
+}
+
+.bgv-upload-button img {
+	display: block;
+	width: 46px;
+	height: 46px;
+	object-fit: contain;
+}
+
+.bgv-upload-button:hover {
+	transform: scale(1.06);
+}
+
+.bgv-upload-button:focus {
+	outline: 2px solid #8bb8ff;
+	outline-offset: 3px;
+}
+
+.bgv-status {
+	color: #b36b24;
+	font-weight: 600;
+}
+
+.bgv-unavailable {
+	text-align: center;
+}
+
+.bgv-remarks {
+	width: 130px;
+	padding: 6px;
+	border: 1px solid #ccd1d5;
+	font-size: 11px;
+}
+
+.previous-employer-description {
+	vertical-align: middle !important;
+	min-width: 170px;
+}
+
+.previous-employer-description .employer-name {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+	margin-top: 6px;
+}
+
+.bgv-submit-row {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 12px;
+	margin: 18px 0;
+}
+
+.bgv-submit-hint {
+	color: #a04b37;
+	font-size: 11px;
+}
+
+.bgv-btn-submit {
+	background: #159b58;
+	color: white;
+	padding: 10px 25px;
+}
+
+.bgv-btn-submit:disabled {
+	background: #aeb6bf;
+	cursor: not-allowed;
+}
+
+.bgv-education-row {
+	border: 1px solid #e0e3e6;
+	padding: 12px;
+	margin-bottom: 10px;
+}
+
+.bgv-education-row h4 {
+	margin: 0 0 10px;
+	font-size: 12px;
+	color: #16479e;
+}
+
+.bgv-upload-modal[hidden] {
+	display: none !important;
+}
+
+.bgv-upload-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 18px;
+	background: rgba(0, 0, 0, .55);
+}
+
+.bgv-upload-dialog {
+	width: min(620px, 100%);
+	max-height: 90vh;
+	overflow-y: auto;
+	background: #fff;
+	border-radius: 8px;
+	padding: 20px;
+	box-shadow: 0 12px 40px rgba(0, 0, 0, .28);
+}
+
+.bgv-upload-dialog h3 {
+	margin: 0 0 16px;
+	color: #16479e;
+}
+
+.bgv-upload-dialog label {
+	display: block;
+	margin: 12px 0 6px;
+	font-weight: 600;
+	font-size: 13px;
+}
+
+.bgv-upload-dialog select, .bgv-upload-dialog input[type=file] {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 9px;
+	border: 1px solid #c8cdd2;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.bgv-upload-preview {
+	margin-top: 14px;
+	min-height: 90px;
+	border: 1px dashed #c8cdd2;
+	padding: 10px;
+	border-radius: 4px;
+	color: #59636d;
+}
+
+.bgv-upload-preview iframe {
+	width: 100%;
+	height: 360px;
+	border: 0;
+}
+
+.bgv-upload-preview img {
+	display: block;
+	max-width: 100%;
+	max-height: 360px;
+	margin: auto;
+}
+
+.bgv-upload-modal-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 9px;
+	margin-top: 16px;
+}
+
+@media ( max-width : 900px) {
+	.bgv-form-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media ( max-width : 560px) {
+	.bgv-doc-page {
+		padding: 0 10px;
+	}
+	.bgv-form-grid {
+		grid-template-columns: 1fr;
+	}
+	.bgv-progress-step {
+		font-size: 10px;
+	}
+}
+</style>
+
+</head>
+
+<body>
+
+
+
+	<div th:replace="~{fragments :: bgvHeader}"></div>
+
+	<div th:replace="~{fragments :: nav}"></div>
+
+
+
+	<main class="bgv-doc-page">
+
+
+
+		<div class="bgv-progress" aria-label="Onboarding progress">
+
+			<div class="bgv-progress-step active">
+				<div class="bgv-progress-icon" aria-hidden="true">
+					<!-- Background Verification: person with verified check -->
+					<svg viewBox="0 0 32 32" class="bgv-step-svg" role="img">
+                       <circle cx="13" cy="9" r="5"></circle>
+                       <path
+							d="M4.5 25v-3.2c0-4.2 3.8-7.3 8.5-7.3 2.1 0 4 .6 5.5 1.7"></path>
+                       <circle cx="23" cy="22" r="6"></circle>
+                       <path d="m20.3 22 1.8 1.8 3.5-3.7"></path>
+                   </svg>
+				</div>
+				<span>Background Verification</span>
+			</div>
+
+			<div class="bgv-progress-step">
+				<div class="bgv-progress-icon" aria-hidden="true">
+					<!-- Pre Joining: checklist -->
+					<svg viewBox="0 0 32 32" class="bgv-step-svg" role="img">
+                       <path
+							d="M10 5.5h12a2 2 0 0 1 2 2v20H8v-20a2 2 0 0 1 2-2Z"></path>
+                       <path d="M12 4h8v4h-8z"></path>
+                       <path
+							d="m11.5 14 1.8 1.8 3-3.4M19 14h3.5M11.5 21 13.3 23l3-3.4M19 21h3.5"></path>
+                   </svg>
+				</div>
+				<span>Pre Joining</span>
+			</div>
+
+			<div class="bgv-progress-step">
+				<div class="bgv-progress-icon" aria-hidden="true">
+					<!-- Onboarding Pass: handshake -->
+					<svg viewBox="0 0 32 32" class="bgv-step-svg" role="img">
+                       <path
+							d="m3.5 12 5-5 5 2.2 3-1.2 4 2 3-1 5 5-4 4-3-1-5.5 5.2a2 2 0 0 1-2.8-2.8l-1.2 1.1a2 2 0 0 1-2.8-2.8l-1 1a2 2 0 0 1-2.8-2.8L3.5 12Z"></path>
+                       <path
+							d="m8.5 9 4.5 4.2a2 2 0 0 0 2.8 0l1.2-1.1 3.5 2.8M5.5 14l3.2 3M8 17l2.8 2.6M11 19.5l2.5 2"></path>
+                   </svg>
+				</div>
+				<span>Onboarding Pass</span>
+			</div>
+
+		</div>
+
+
+
+		<h2 style="font-size: 17px; color: #16479e; margin: 12px 0;">BACKGROUND
+			VERIFICATION – DOCUMENT SUBMISSION</h2>
+		<div th:if="${successMessage}" class="bgv-note"
+			style="background: #e8f5e9; color: #216e39;"
+			th:text="${successMessage}"></div>
+		<div th:if="${errorMessage}" class="bgv-warning"
+			th:text="${errorMessage}"></div>
+
+
+
+		<div class="bgv-note">
+
+			<strong>Note:</strong> Kindly ensure all the sections are completed
+			and provide justifications for any gap, mismatch or overlap
+			identified between components. Please provide accurate information
+			and upload clear, readable documents.
+
+		</div>
+
+		<div th:if="${isFresher}" class="bgv-note">
+            <strong>Candidate type: Fresher.</strong> Employment details and experience documents are not applicable to your profile.
+        </div>
+
+        <p class="bgv-privacy-note">
+
+			<strong>Privacy note:</strong> Your personal information and uploaded
+			documents should only be accessed by authorized personnel for
+			verification.
+
+		</p>
+
+
+
+		<!-- Personal Information -->
+
+		<details class="bgv-section" open>
+
+			<summary>
+				Personal Information <span th:text="${personalStatus}">Pending</span>
+			</summary>
+
+			<div class="bgv-section-body">
+
+				<div class="bgv-form-grid">
+
+					<div class="bgv-field">
+
+						<label>First Name <span class="required">*</span></label> <input
+							name="firstName" form="bgvPersonalForm" required
+							th:value="${bgvDetails.firstName}">
+
+					</div>
+
+					<div class="bgv-field">
+
+						<label>Middle Name</label> <input name="middleName"
+							form="bgvPersonalForm" th:value="${bgvDetails.middleName}">
+
+					</div>
+
+					<div class="bgv-field">
+
+						<label>Last Name <span class="required">*</span></label> <input
+							name="lastName" form="bgvPersonalForm" required
+							th:value="${bgvDetails.lastName}">
+
+					</div>
+
+					<div class="bgv-field">
+
+						<label>Date of Birth <span class="required">*</span></label> <input
+							type="date" name="dateOfBirth" form="bgvPersonalForm" required
+							th:value="${bgvDetails.dateOfBirth}">
+
+					</div>
+
+					<div class="bgv-field">
+
+						<label>Gender <span class="required">*</span></label> <select
+							name="gender" form="bgvPersonalForm" required>
+							<option value="">--Select--</option>
+							<option value="Male" th:selected="${bgvDetails.gender == 'Male'}">Male</option>
+							<option value="Female"
+								th:selected="${bgvDetails.gender == 'Female'}">Female</option>
+							<option value="Other"
+								th:selected="${bgvDetails.gender == 'Other'}">Other</option>
+							<option value="Prefer not to say"
+								th:selected="${bgvDetails.gender == 'Prefer not to say'}">Prefer
+								not to say</option>
+						</select>
+
+					</div>
+
+					<div class="bgv-field">
+
+						<label>Email Address <span class="required">*</span></label> <input
+							type="email" name="email" form="bgvPersonalForm" required
+							th:value="${bgvDetails.email}">
+
+					</div>
+
+					<div class="bgv-field">
+
+						<label>Mobile Number <span class="required">*</span></label> <input
+							type="tel" name="mobileNumber" form="bgvPersonalForm" required
+							th:value="${bgvDetails.mobileNumber}">
+
+					</div>
+
+					<div class="bgv-field">
+
+						<label>Alternate Mobile Number</label> <input type="tel"
+							name="alternateMobile" form="bgvPersonalForm"
+							th:value="${bgvDetails.alternateMobile}">
+
+					</div>
+
+				</div>
+
+				<div class="bgv-section-actions">
+
+					<button class="bgv-btn bgv-btn-primary" type="submit"
+						form="bgvPersonalForm">Save Personal Information</button>
+
+				</div>
+
+			</div>
+
+		</details>
+
+
+
+		<!-- Education -->
+
+		<details class="bgv-section">
+
+			<summary>
+				Education Details <span th:text="${educationStatus}">Pending</span>
+			</summary>
+
+			<div class="bgv-section-body">
+
+				<div id="educationRows">
+					<div class="bgv-education-row"
+						th:each="edu, stat : ${educationDetails}">
+						<h4 th:text="|Education ${stat.count}|">Education 1</h4>
+						<div class="bgv-form-grid">
+							<div class="bgv-field">
+								<label>Qualification <span class="required">*</span></label> <select
+									name="qualification" form="bgvEducationForm" required>
+									<option value="">--Select--</option>
+									<option value="10th Standard"
+										th:selected="${edu.qualification == '10th Standard'}">10th
+										Standard</option>
+									<option value="12th Standard"
+										th:selected="${edu.qualification == '12th Standard'}">12th
+										Standard</option>
+									<option value="Diploma"
+										th:selected="${edu.qualification == 'Diploma'}">Diploma</option>
+									<option value="UG" th:selected="${edu.qualification == 'UG'}">UG</option>
+									<option value="PG" th:selected="${edu.qualification == 'PG'}">PG</option>
+									<option value="Doctorate"
+										th:selected="${edu.qualification == 'Doctorate'}">Doctorate</option>
+								</select>
+							</div>
+							<div class="bgv-field">
+								<label>Institution / University</label> <input
+									name="institution" form="bgvEducationForm"
+									th:value="${edu.institution}" required>
+							</div>
+							<div class="bgv-field">
+								<label>Year of Passing</label> <input type="number" min="1950"
+									max="2100" name="yearOfPassing" form="bgvEducationForm"
+									th:value="${edu.yearOfPassing}" required>
+							</div>
+							<div class="bgv-field">
+								<label>Percentage / CGPA</label> <input type="number"
+									step="0.01" min="0" max="100" name="percentage"
+									form="bgvEducationForm" th:value="${edu.percentage}" required>
+							</div>
+						</div>
+					</div>
+					<div class="bgv-education-row"
+						th:if="${#lists.isEmpty(educationDetails)}">
+						<h4>Education 1</h4>
+						<div class="bgv-form-grid">
+							<div class="bgv-field">
+								<label>Qualification <span class="required">*</span></label> <select
+									name="qualification" form="bgvEducationForm" required>
+									<option value="">--Select--</option>
+									<option>10th Standard</option>
+									<option>12th Standard</option>
+									<option>Diploma</option>
+									<option>UG</option>
+									<option>PG</option>
+									<option>Doctorate</option>
+								</select>
+							</div>
+							<div class="bgv-field">
+								<label>Institution / University</label><input name="institution"
+									form="bgvEducationForm" required>
+							</div>
+							<div class="bgv-field">
+								<label>Year of Passing</label><input type="number" min="1950"
+									max="2100" name="yearOfPassing" form="bgvEducationForm"
+									required>
+							</div>
+							<div class="bgv-field">
+								<label>Percentage / CGPA</label><input type="number" step="0.01"
+									min="0" max="100" name="percentage" form="bgvEducationForm"
+									required>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<button type="button" class="bgv-btn bgv-btn-secondary"
+					id="addEducation">+ Add Education</button>
+
+				<div class="bgv-section-actions">
+					<button class="bgv-btn bgv-btn-primary" type="submit"
+						form="bgvEducationForm">Save Education Details</button>
+				</div>
+
+			</div>
+
+		</details>
+
+
+
+		<!-- PAN Card -->
+
+		<details class="bgv-section">
+
+			<summary>
+				PAN Card Details <span th:text="${panStatus}">Pending</span>
+			</summary>
+
+			<div class="bgv-section-body">
+
+				<div class="bgv-form-grid">
+
+					<div class="bgv-field">
+
+						<label>PAN Card Number <span class="required">*</span></label> <input
+							name="panNumber" form="bgvPanForm" maxlength="10"
+							placeholder="ABCDE1234F" th:value="${bgvDetails.panNumber}"
+							required>
+
+					</div>
+
+					<div class="bgv-field">
+
+						<label>Name as per PAN Card <span class="required">*</span></label>
+
+						<input name="panName" form="bgvPanForm"
+							th:value="${bgvDetails.panName}" required>
+
+					</div>
+
+				</div>
+
+				<div class="bgv-section-actions">
+					<button class="bgv-btn bgv-btn-primary" type="submit"
+						form="bgvPanForm">Save PAN Card Details</button>
+				</div>
+
+			</div>
+
+		</details>
+
+
+
+		<!-- Current Address -->
+
+		<details class="bgv-section" open>
+
+			<summary>
+				Current and Permanent Address <span th:text="${addressStatus}">Pending</span>
+			</summary>
+
+			<div class="bgv-section-body">
+
+				<div class="bgv-form-grid">
+
+					<div class="bgv-field">
+						<label>Address Line 1 <span class="required">*</span></label><input
+							name="currentAddressLine1" form="bgvAddressForm" required
+							th:value="${bgvDetails.currentAddressLine1}">
+					</div>
+
+					<div class="bgv-field">
+						<label>Address Line 2</label><input name="currentAddressLine2"
+							form="bgvAddressForm"
+							th:value="${bgvDetails.currentAddressLine2}">
+					</div>
+
+					<div class="bgv-field">
+						<label>Address Line 3</label><input name="currentAddressLine3"
+							form="bgvAddressForm"
+							th:value="${bgvDetails.currentAddressLine3}">
+					</div>
+
+					<div class="bgv-field">
+						<label>Land Mark</label><input name="currentLandmark"
+							form="bgvAddressForm" th:value="${bgvDetails.currentLandmark}">
+					</div>
+
+					<div class="bgv-field">
+						<label>City <span class="required">*</span></label><input
+							name="currentCity" form="bgvAddressForm" required
+							th:value="${bgvDetails.currentCity}">
+					</div>
+
+					<div class="bgv-field">
+						<label>Country <span class="required">*</span></label><input
+							name="currentCountry" form="bgvAddressForm" required
+							th:value="${bgvDetails.currentCountry}">
+					</div>
+
+					<div class="bgv-field">
+						<label>State <span class="required">*</span></label><input
+							name="currentState" form="bgvAddressForm" required
+							th:value="${bgvDetails.currentState}">
+					</div>
+
+					<div class="bgv-field">
+						<label>Pin Code <span class="required">*</span></label><input
+							name="currentPinCode" form="bgvAddressForm" required
+							th:value="${bgvDetails.currentPinCode}">
+					</div>
+
+					<div class="bgv-field">
+						<label>Duration of Stay From <span class="required">*</span></label><input
+							type="date" name="currentStayFrom" form="bgvAddressForm" required
+							th:value="${bgvDetails.currentStayFrom}">
+					</div>
+
+					<div class="bgv-field">
+						<label>Duration of Stay To <span class="required">*</span></label><input
+							type="date" name="currentStayTo" form="bgvAddressForm" required
+							th:value="${bgvDetails.currentStayTo}">
+					</div>
+
+					<div class="bgv-field">
+
+						<label>Nature of Location <span class="required">*</span></label>
+
+						<select name="currentLocationType" form="bgvAddressForm" required>
+
+							<option value="">--Select--</option>
+
+							<option value="Owned"
+								th:selected="${bgvDetails.currentLocationType == 'Owned'}">Owned</option>
+							<option value="Rented"
+								th:selected="${bgvDetails.currentLocationType == 'Rented'}">Rented</option>
+							<option value="Family Owned"
+								th:selected="${bgvDetails.currentLocationType == 'Family Owned'}">Family
+								Owned</option>
+							<option value="Hostel"
+								th:selected="${bgvDetails.currentLocationType == 'Hostel'}">Hostel</option>
+							<option value="Other"
+								th:selected="${bgvDetails.currentLocationType == 'Other'}">Other</option>
+
+						</select>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</details>
+
+
+
+		<!-- Permanent Address -->
+
+		<details class="bgv-section" open>
+
+			<summary>
+				Permanent Address <small>(Click here to copy current address
+					as permanent address)</small>
+			</summary>
+
+			<div class="bgv-section-body">
+
+				<label class="bgv-inline-check"> <input type="checkbox"
+					id="sameAsCurrent"> Same as Current Address
+
+				</label>
+
+				<div class="bgv-form-grid" style="margin-top: 13px;">
+
+					<div class="bgv-field">
+						<label>Address Line 1 <span class="required">*</span></label><input
+							id="permAddressLine1" name="permanentAddressLine1"
+							form="bgvAddressForm"
+							th:value="${bgvDetails.permanentAddressLine1}" required>
+					</div>
+
+					<div class="bgv-field">
+						<label>Address Line 2</label><input id="permAddressLine2"
+							name="permanentAddressLine2" form="bgvAddressForm"
+							th:value="${bgvDetails.permanentAddressLine2}">
+					</div>
+
+					<div class="bgv-field">
+						<label>Address Line 3</label><input id="permAddressLine3"
+							name="permanentAddressLine3" form="bgvAddressForm"
+							th:value="${bgvDetails.permanentAddressLine3}">
+					</div>
+
+					<div class="bgv-field">
+						<label>Land Mark</label><input id="permLandmark"
+							name="permanentLandmark" form="bgvAddressForm"
+							th:value="${bgvDetails.permanentLandmark}">
+					</div>
+
+					<div class="bgv-field">
+						<label>City <span class="required">*</span></label><input
+							id="permCity" name="permanentCity" form="bgvAddressForm"
+							th:value="${bgvDetails.permanentCity}" required>
+					</div>
+
+					<div class="bgv-field">
+						<label>Country <span class="required">*</span></label><input
+							id="permCountry" name="permanentCountry" form="bgvAddressForm"
+							th:value="${bgvDetails.permanentCountry}" required>
+					</div>
+
+					<div class="bgv-field">
+						<label>State <span class="required">*</span></label><input
+							id="permState" name="permanentState" form="bgvAddressForm"
+							th:value="${bgvDetails.permanentState}" required>
+					</div>
+
+					<div class="bgv-field">
+						<label>Pin Code <span class="required">*</span></label><input
+							id="permPinCode" name="permanentPinCode" form="bgvAddressForm"
+							th:value="${bgvDetails.permanentPinCode}" required>
+					</div>
+
+					<div class="bgv-field">
+						<label>Duration of Stay From</label><input id="permStayFrom"
+							type="date" name="permanentStayFrom" form="bgvAddressForm"
+							th:value="${bgvDetails.permanentStayFrom}">
+					</div>
+
+					<div class="bgv-field">
+						<label>Duration of Stay To</label><input id="permStayTo"
+							type="date" name="permanentStayTo" form="bgvAddressForm"
+							th:value="${bgvDetails.permanentStayTo}">
+					</div>
+
+					<div class="bgv-field">
+
+						<label>Nature of Location</label> <select id="permLocationType"
+							name="permanentLocationType" form="bgvAddressForm">
+
+							<option value="">--Select--</option>
+
+							<option value="Owned"
+								th:selected="${bgvDetails.permanentLocationType == 'Owned'}">Owned</option>
+							<option value="Rented"
+								th:selected="${bgvDetails.permanentLocationType == 'Rented'}">Rented</option>
+							<option value="Family Owned"
+								th:selected="${bgvDetails.permanentLocationType == 'Family Owned'}">Family
+								Owned</option>
+							<option value="Hostel"
+								th:selected="${bgvDetails.permanentLocationType == 'Hostel'}">Hostel</option>
+							<option value="Other"
+								th:selected="${bgvDetails.permanentLocationType == 'Other'}">Other</option>
+
+						</select>
+
+					</div>
+
+				</div>
+
+				<div class="bgv-section-actions">
+
+					<button class="bgv-btn bgv-btn-primary" type="submit"
+						form="bgvAddressForm">Save Address Details</button>
+
+				</div>
+
+			</div>
+
+		</details>
+
+
+
+		<!-- Independent forms for each BGV section -->
+		<form id="bgvPersonalForm" th:action="@{/bgv/personal/save}"
+			method="post">
+			<input type="hidden" th:name="${_csrf.parameterName}"
+				th:value="${_csrf.token}">
+		</form>
+		<form id="bgvEducationForm" th:action="@{/bgv/education/save}"
+			method="post">
+			<input type="hidden" th:name="${_csrf.parameterName}"
+				th:value="${_csrf.token}">
+		</form>
+		<form id="bgvPanForm" th:action="@{/bgv/pan/save}" method="post">
+			<input type="hidden" th:name="${_csrf.parameterName}"
+				th:value="${_csrf.token}">
+		</form>
+		<form id="bgvAddressForm" th:action="@{/bgv/address/save}"
+			method="post">
+			<input type="hidden" th:name="${_csrf.parameterName}"
+				th:value="${_csrf.token}">
+		</form>
+
+
+
+		<div th:if="${successMessage}" class="bgv-success-message"
+			th:text="${successMessage}"></div>
+
+		<div th:if="${errorMessage}" class="bgv-error-message"
+			th:text="${errorMessage}"></div>
+
+		<!-- Document Upload -->
+
+		<details class="bgv-section" open>
+
+			<summary>
+				Document Upload (Certificates, MarkSheets, Documents etc.) <span
+					class="bgv-status">Pending</span>
+			</summary>
+
+			<div class="bgv-section-body">
+
+
+
+				<div class="bgv-doc-info">
+
+					<strong>Important:</strong> The SUBMIT button will be enabled only
+					after all mandatory documents are uploaded or marked as Document
+					Unavailable. Please upload clear and readable documents. If a
+					document is unavailable, select the checkbox and provide a reason
+					in Remarks.
+
+				</div>
+
+
+
+				<div class="bgv-warning">
+
+					<strong>Reminder:</strong> Please verify that the uploaded file
+					belongs to the selected document type before submitting.
+
+				</div>
+
+
+
+				<form id="documentUploadForm" th:action="@{/bgv/upload}"
+					method="post" enctype="multipart/form-data">
+
+					<input type="hidden" th:name="${_csrf.parameterName}"
+						th:value="${_csrf.token}">
+
+
+
+					<div class="bgv-table-wrap">
+
+						<table class="bgv-doc-table">
+
+							<thead>
+
+								<tr>
+
+									<th>Type</th>
+
+									<th>Component Description</th>
+
+									<th>Name</th>
+
+									<th>Action / Choose File</th>
+
+									<th>Status</th>
+
+									<th>Uploaded On</th>
+
+									<th>Document Unavailable</th>
+
+									<th>Remarks</th>
+
+								</tr>
+
+							</thead>
+
+							<tbody id="educationDocumentRows"></tbody>
+
+							<tbody id="employmentDocumentRows" th:if="${!isFresher}">
+
+								<!-- CURRENT EMPLOYMENT -->
+
+								<tr>
+
+									<td rowspan="5">Employment</td>
+
+									<td class="component-description"
+										data-base-description="Current Employment">Current
+										Employment</td>
+
+									<td>Form 16 - (Non-Availability of UAN number)<span
+										class="required">*</span></td>
+
+									<td><input type="hidden" name="docTypes" value="Form 16">
+
+										<input type="hidden" name="employerTypes" value="CURRENT">
+
+										<input type="hidden" name="employerIndexes" value="0">
+
+										<label class="bgv-upload-action" title="Upload Document">
+
+
+											<input type="file" name="files" class="bgv-file-input"
+											accept=".pdf,.jpg,.jpeg,.png">
+									</label> <span class="bgv-file-name"></span></td>
+
+									<td class="bgv-status">Requested</td>
+									<td>—</td>
+
+									<td class="bgv-unavailable"><input type="checkbox"
+										name="unavailableDocs" value="0"></td>
+
+									<td><input class="bgv-remarks" name="remarks_0"
+										placeholder="Remarks"></td>
+
+								</tr>
+
+
+								<tr>
+									<!-- Type -->
+
+									<!-- Component Description -->
+									<td>Current Employment</td>
+
+									<!-- Name -->
+									<td>HR Email Confirmation - (HR Confirmation on
+										Non-Availability of Form 16 &amp; UAN Number) <span
+										class="required">*</span>
+									</td>
+
+									<!-- Action / Choose File -->
+									<td><input type="hidden" name="docTypes"
+										value="HR Email Confirmation"> <input type="hidden"
+										name="employerTypes" value="CURRENT"> <input
+										type="hidden" name="employerIndexes" value="0"> <label
+										class="bgv-upload-action" title="Upload Document"> <input
+											type="file" name="files" class="bgv-file-input"
+											accept=".pdf,.jpg,.jpeg,.png">
+									</label> <span class="bgv-file-name"></span></td>
+
+									<!-- Status -->
+									<td class="bgv-status">Requested</td>
+
+									<!-- Uploaded On -->
+									<td>—</td>
+
+									<!-- Document Unavailable -->
+									<td class="bgv-unavailable"><input type="checkbox"
+										name="unavailableDocs" value="1"></td>
+
+									<!-- Remarks -->
+									<td><input class="bgv-remarks" name="remarks_1"
+										placeholder="Remarks"></td>
+								</tr>
+
+
+								<tr>
+
+									<td class="component-description"
+										data-base-description="Current Employment">Current
+										Employment</td>
+
+									<td>Offer/Appointment Letter with Correct DOJ<span
+										class="required">*</span></td>
+
+									<td><input type="hidden" name="docTypes"
+										value="Offer/Appointment Letter"> <input type="hidden"
+										name="employerTypes" value="CURRENT"> <input
+										type="hidden" name="employerIndexes" value="0"> <input
+										type="file" name="files" class="bgv-file-input"
+										accept=".pdf,.jpg,.jpeg,.png"></td>
+
+									<td class="bgv-status">Requested</td>
+									<td>—</td>
+
+									<td class="bgv-unavailable"><input type="checkbox"
+										name="unavailableDocs" value="2"></td>
+
+									<td><input class="bgv-remarks" name="remarks_2"
+										placeholder="Remarks"></td>
+
+								</tr>
+
+								<tr>
+
+									<td class="component-description"
+										data-base-description="Current Employment">Current
+										Employment</td>
+
+									<td>Service or Experience Letter</td>
+
+									<td><input type="hidden" name="docTypes"
+										value="Service or Experience Letter"> <input
+										type="hidden" name="employerTypes" value="CURRENT"> <input
+										type="hidden" name="employerIndexes" value="0"> <input
+										type="file" name="files" class="bgv-file-input"
+										accept=".pdf,.jpg,.jpeg,.png"></td>
+
+									<td class="bgv-status">Requested</td>
+									<td>—</td>
+
+									<td class="bgv-unavailable"><input type="checkbox"
+										name="unavailableDocs" value="3"></td>
+
+									<td><input class="bgv-remarks" name="remarks_3"
+										placeholder="Remarks"></td>
+
+								</tr>
+
+								<tr>
+
+									<td class="component-description"
+										data-base-description="Current Employment">Current
+										Employment</td>
+
+									<td>UAN Number<span class="required">*</span></td>
+
+									<td><input type="hidden" name="docTypes"
+										value="UAN Number"> <input type="hidden"
+										name="employerTypes" value="CURRENT"> <input
+										type="hidden" name="employerIndexes" value="0"> <input
+										type="file" name="files" class="bgv-file-input"
+										accept=".pdf,.jpg,.jpeg,.png"></td>
+
+									<td class="bgv-status">Requested</td>
+									<td>—</td>
+
+									<td class="bgv-unavailable"><input type="checkbox"
+										name="unavailableDocs" value="4"></td>
+
+									<td><input class="bgv-remarks" name="remarks_4"
+										placeholder="Remarks"></td>
+
+								</tr>
+
+							</tbody>
+
+							<tbody id="databaseDocumentRows">
+								<tr>
+									<td rowspan="3">Database Checks</td>
+									<td rowspan="3">Database</td>
+									<td>PAN Card <span class="required">*</span></td>
+									<td><input type="hidden" name="docTypes" value="PAN Card">
+										<input type="hidden" name="employerTypes" value="DATABASE">
+										<input type="hidden" name="employerIndexes" value="0">
+										<input type="file" name="files" class="bgv-file-input"
+										accept=".pdf,.jpg,.jpeg,.png"></td>
+									<td class="bgv-status">Requested</td>
+									<td>—</td>
+									<td class="bgv-unavailable"><input type="checkbox"
+										name="unavailableDocs" value="database_0"></td>
+									<td><input class="bgv-remarks" name="remarks_database_0"
+										placeholder="Remarks"></td>
+								</tr>
+								<tr>
+									<td>Passport (First Page and Last Page) <span
+										class="required">*</span></td>
+									<td><input type="hidden" name="docTypes" value="Passport">
+										<input type="hidden" name="employerTypes" value="DATABASE">
+										<input type="hidden" name="employerIndexes" value="1">
+										<input type="file" name="files" class="bgv-file-input"
+										accept=".pdf,.jpg,.jpeg,.png" multiple></td>
+									<td class="bgv-status">Requested</td>
+									<td>—</td>
+									<td class="bgv-unavailable"><input type="checkbox"
+										name="unavailableDocs" value="database_1"></td>
+									<td><input class="bgv-remarks" name="remarks_database_1"
+										placeholder="Remarks"></td>
+								</tr>
+								<tr>
+									<td>Aadhaar Card <span class="required">*</span></td>
+									<td><input type="hidden" name="docTypes"
+										value="Aadhaar Card"> <input type="hidden"
+										name="employerTypes" value="DATABASE"> <input
+										type="hidden" name="employerIndexes" value="2"> <input
+										type="file" name="files" class="bgv-file-input"
+										accept=".pdf,.jpg,.jpeg,.png" multiple></td>
+									<td class="bgv-status">Requested</td>
+									<td>—</td>
+									<td class="bgv-unavailable"><input type="checkbox"
+										name="unavailableDocs" value="database_2"></td>
+									<td><input class="bgv-remarks" name="remarks_database_2"
+										placeholder="Remarks"></td>
+								</tr>
+							</tbody>
+
+							<tbody id="otherDocumentRows">
+								<tr>
+									<td>Other Checks</td>
+									<td>Background Verification</td>
+									<td>Letter of Authorization - Background Verification <span
+										class="required">*</span></td>
+									<td>
+										<a href="/documents/letter-of-authorization.pdf"
+										   download="letter-of-authorization.pdf"
+										   style="display:inline-block; margin-bottom:8px; color:#16479e; font-weight:600;">
+											Download Letter of Authorization (PDF)
+										</a>
+										<br>
+										<input type="hidden" name="docTypes"
+											value="Letter of Authorization"> <input type="hidden"
+											name="employerTypes" value="OTHER"> <input
+											type="hidden" name="employerIndexes" value="0"> <input
+											type="file" name="files" class="bgv-file-input"
+											accept=".pdf,.jpg,.jpeg,.png">
+									</td>
+									<td class="bgv-status">Requested</td>
+									<td>—</td>
+									<td class="bgv-unavailable"><input type="checkbox"
+										name="unavailableDocs" value="other_0"></td>
+									<td><input class="bgv-remarks" name="remarks_other_0"
+										placeholder="Remarks"></td>
+								</tr>
+							</tbody>
+
+						</table>
+
+					</div>
+
+
+
+					<div style="margin-top: 15px;">
+
+						<button type="button" class="bgv-btn bgv-btn-secondary"
+							id="addPreviousEmployer" th:if="${!isFresher}">+ Add Previous Employer</button>
+
+					</div>
+
+
+
+					<div class="bgv-submit-row">
+
+						<span class="bgv-submit-hint" id="submitHint">Upload or
+							mark every listed document unavailable to enable Submit.</span>
+
+						<button type="submit" class="bgv-btn bgv-btn-submit"
+							id="submitBgv" disabled>SUBMIT</button>
+
+					</div>
+
+				</form>
+
+
+				<!-- Upload selection and preview modal -->
+				<div id="bgvUploadModal" class="bgv-upload-modal" hidden>
+					<div class="bgv-upload-dialog" role="dialog" aria-modal="true"
+						aria-labelledby="bgvUploadModalTitle">
+						<h3 id="bgvUploadModalTitle">Select Document</h3>
+						<label for="bgvDocumentTypeSelect">Document Type</label> <select
+							id="bgvDocumentTypeSelect"></select> <label
+							for="bgvModalFileInput">Choose Document (you can add more
+							files)</label> <input type="file" id="bgvModalFileInput"
+							accept=".pdf,.jpg,.jpeg,.png" multiple>
+						<div id="bgvUploadPreview" class="bgv-upload-preview">Choose
+							a document to preview it here.</div>
+						<div class="bgv-upload-modal-actions">
+							<button type="button" class="bgv-btn bgv-btn-secondary"
+								id="bgvUploadCancel">Cancel</button>
+							<button type="button" class="bgv-btn bgv-btn-primary"
+								id="bgvUploadApply" disabled>Use This Document</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- Template: three document rows for each previous employer -->
+
+				<template id="previousEmployerTemplate">
+
+					<tr class="previous-employer-row">
+
+						<td rowspan="3">Employment</td>
+
+						<td class="component-description previous-employer-description"
+							rowspan="3" data-base-description="Previous Employment"><span>Previous
+								Employment - </span><input type="text"
+							class="bgv-remarks employer-name" placeholder="Employer Name"
+							required></td>
+
+						<td>Offer/Appointment Letter with Correct DOJ<span
+							class="required">*</span></td>
+
+						<td><input type="hidden" name="docTypes"
+							value="Offer/Appointment Letter"> <input type="hidden"
+							name="employerTypes" value="PREVIOUS"> <input
+							type="hidden" name="employerIndexes" class="employer-index">
+
+							<input type="file" name="files" class="bgv-file-input"
+							accept=".pdf,.jpg,.jpeg,.png"></td>
+
+						<td class="bgv-status">Requested</td>
+						<td>—</td>
+
+						<td class="bgv-unavailable"><input type="checkbox"
+							name="unavailableDocs"></td>
+
+						<td><input class="bgv-remarks remarks-field"
+							placeholder="Remarks"></td>
+
+					</tr>
+
+					<tr class="previous-employer-row">
+
+
+
+						<td>Pay slips - Last Two Months<span class="required">*</span></td>
+
+						<td><input type="hidden" name="docTypes"
+							value="Pay slips - Last Two Months"> <input type="hidden"
+							name="employerTypes" value="PREVIOUS"> <input
+							type="hidden" name="employerIndexes" class="employer-index">
+
+							<input type="file" name="files" class="bgv-file-input"
+							accept=".pdf,.jpg,.jpeg,.png" multiple></td>
+
+						<td class="bgv-status">Requested</td>
+						<td>—</td>
+
+						<td class="bgv-unavailable"><input type="checkbox"
+							name="unavailableDocs"></td>
+
+						<td><input class="bgv-remarks remarks-field"
+							placeholder="Remarks"></td>
+
+					</tr>
+
+					<tr class="previous-employer-row">
+
+
+
+						<td>Service or Experience Letter</td>
+
+						<td><input type="hidden" name="docTypes"
+							value="Service or Experience Letter"> <input
+							type="hidden" name="employerTypes" value="PREVIOUS"> <input
+							type="hidden" name="employerIndexes" class="employer-index">
+
+							<input type="file" name="files" class="bgv-file-input"
+							accept=".pdf,.jpg,.jpeg,.png"></td>
+
+						<td class="bgv-status">Requested</td>
+						<td>—</td>
+
+						<td class="bgv-unavailable"><input type="checkbox"
+							name="unavailableDocs"></td>
+
+						<td><input class="bgv-remarks remarks-field"
+							placeholder="Remarks"></td>
+
+					</tr>
+
+				</template>
+
+			</div>
+
+		</details>
+
+
+
+	</main>
+
+
+
+
+
+
+	<footer> </footer>
+
+
+
+	<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+       // Copy current address into permanent address
+
+       const addressPairs = [
+
+           ["currentAddressLine1", "permAddressLine1"],
+
+           ["currentAddressLine2", "permAddressLine2"],
+
+           ["currentAddressLine3", "permAddressLine3"],
+
+           ["currentLandmark", "permLandmark"],
+
+           ["currentCity", "permCity"],
+
+           ["currentCountry", "permCountry"],
+
+           ["currentState", "permState"],
+
+           ["currentPinCode", "permPinCode"],
+
+           ["currentStayFrom", "permStayFrom"],
+
+           ["currentStayTo", "permStayTo"],
+
+           ["currentLocationType", "permLocationType"]
+
+       ];
+
+
+
+       const sameAddressCheckbox = document.getElementById("sameAsCurrent");
+
+       if (sameAddressCheckbox) {
+
+           sameAddressCheckbox.addEventListener("change", function () {
+
+               if (!this.checked) return;
+
+               addressPairs.forEach(([source, target]) => {
+
+                   const from = document.querySelector(`[name="${source}"]`);
+
+                   const to = document.getElementById(target);
+
+                   if (from && to) to.value = from.value;
+
+               });
+
+           });
+
+       }
+
+
+
+       // Add another education entry (original qualification-based form)
+       const addEducationButton = document.getElementById("addEducation");
+       const educationContainer = document.getElementById("educationRows");
+       const educationDocumentRows = document.getElementById("educationDocumentRows");
+
+       function escapeHtml(value) {
+           return value.replace(/[&<>"']/g, character => ({
+               "&": "&amp;", "<": "&lt;", ">": "&gt;",
+               '"': "&quot;", "'": "&#39;"
+           })[character]);
+       }
+
+       function generateEducationDocumentRows() {
+           if (!educationDocumentRows || !educationContainer) return;
+
+           educationDocumentRows.innerHTML = "";
+
+           const entries = educationContainer.querySelectorAll(".bgv-education-row");
+           entries.forEach((entry, index) => {
+               const qualification = entry.querySelector('select[name="qualification"]')?.value.trim() || "";
+               const institution = entry.querySelector('input[name="institution"]')?.value.trim() || "";
+               const description = [qualification || `Education ${index + 1}`, institution]
+                   .filter(Boolean).join(" - ");
+               const isHigherEducation = /^(UG|PG|Doctorate)$/i.test(qualification);
+               const documentName = isHigherEducation
+                   ? "Semester Marksheets (Total Semesters - 2)"
+                   : "Marksheet";
+
+               const row = document.createElement("tr");
+               row.dataset.educationGroup = String(index + 1);
+               row.innerHTML = `
+                   <td>Education</td>
+                   <td class="component-description" data-base-description="${escapeHtml(description)}">${escapeHtml(description)}</td>
+                   <td>${documentName} <span class="required">*</span></td>
+                   <td>
+                       <input type="hidden" name="docTypes" value="${isHigherEducation ? "Semester Marksheets" : "Marksheet"}">
+                       <input type="hidden" name="employerTypes" value="EDUCATION">
+                       <input type="hidden" name="employerIndexes" value="${index + 1}">
+                       <input type="file" name="files" class="bgv-file-input"
+                              accept="${isHigherEducation ? ".pdf" : ".pdf,.jpg,.jpeg,.png"}">
+                   </td>
+                   <td class="bgv-status">Requested</td>
+                   <td>—</td>
+                   <td class="bgv-unavailable">
+                       <input type="checkbox" name="unavailableDocs" value="education_${index + 1}">
+                   </td>
+                   <td>
+                       <input class="bgv-remarks" name="remarks_education_${index + 1}" placeholder="Remarks">
+                   </td>`;
+               educationDocumentRows.appendChild(row);
+           });
+
+           validateDocuments();
+       }
+
+       function educationEntryMarkup(count) {
+           return `
+               <h4>Education ${count}</h4>
+               <div class="bgv-form-grid">
+                   <div class="bgv-field">
+                       <label>Qualification <span class="required">*</span></label>
+                       <select name="qualification" form="bgvEducationForm" required>
+                           <option value="">--Select--</option>
+                           <option>10th Standard</option>
+                           <option>12th Standard</option>
+                           <option>Diploma</option>
+                           <option>UG</option>
+                           <option>PG</option>
+                           <option>Doctorate</option>
+                       </select>
+                   </div>
+                   <div class="bgv-field">
+                       <label>Institution / University</label>
+                       <input name="institution" form="bgvEducationForm" required>
+                   </div>
+                   <div class="bgv-field">
+                       <label>Year of Passing</label>
+                       <input type="number" min="1950" max="2100" name="yearOfPassing" form="bgvEducationForm" required>
+                   </div>
+                   <div class="bgv-field">
+                       <label>Percentage / CGPA</label>
+                       <input type="number" step="0.01" min="0" max="100" name="percentage" form="bgvEducationForm" required>
+                   </div>
+               </div>`;
+       }
+
+       if (addEducationButton && educationContainer) {
+           addEducationButton.addEventListener("click", function () {
+               const count = educationContainer.querySelectorAll(".bgv-education-row").length + 1;
+               const row = document.createElement("div");
+               row.className = "bgv-education-row";
+               row.innerHTML = educationEntryMarkup(count);
+               educationContainer.appendChild(row);
+               generateEducationDocumentRows();
+           });
+
+           educationContainer.addEventListener("input", function (event) {
+               if (event.target.matches('input[name="institution"]')) {
+                   generateEducationDocumentRows();
+               }
+           });
+           educationContainer.addEventListener("change", function (event) {
+               if (event.target.matches('select[name="qualification"]')) {
+                   generateEducationDocumentRows();
+               }
+           });
+       }
+
+       // Document upload elements
+
+       const docForm = document.getElementById("documentUploadForm");
+
+       const submitButton = document.getElementById("submitBgv");
+
+       const submitHint = document.getElementById("submitHint");
+
+       const docTableBody = document.getElementById("employmentDocumentRows");
+       const docTable = document.querySelector(".bgv-doc-table");
+
+       const addEmployerButton = document.getElementById("addPreviousEmployer");
+
+       const employerTemplate = document.getElementById("previousEmployerTemplate");
+
+       let previousEmployerCount = 0;
+
+       // Give every document row its own multipart field name immediately before submit.
+       // This keeps multiple selected files grouped with the correct document row.
+       if (docForm && docTable) {
+           docForm.addEventListener("submit", function () {
+               const uploadRows = Array.from(docTable.querySelectorAll("tbody tr"));
+               uploadRows.forEach((row, index) => {
+                   const fileInput = row.querySelector('input[type="file"].bgv-file-input');
+                   if (fileInput) {
+                       fileInput.disabled = false;
+                       fileInput.name = "upload_" + index;
+                   }
+                   const category = row.querySelector('input[name="employerTypes"]')?.value;
+                   if (category === "EDUCATION") {
+                       const group = row.querySelector('input[name="employerIndexes"]')?.value || "1";
+                       const type = row.querySelector('input[name="docTypes"]')?.value || "Marksheet";
+                       const suffix = type.replace(/[^a-z0-9]+/gi, "_");
+                       const unavailable = row.querySelector('input[type="checkbox"][name="unavailableDocs"]');
+                       const remarks = row.querySelector('.bgv-remarks');
+                       if (unavailable) unavailable.value = "education_" + group + "_" + suffix;
+                       if (remarks) remarks.name = "remarks_education_" + group + "_" + suffix;
+                   }
+               });
+           });
+       }
+
+
+
+
+       function validateDocuments() {
+           if (!docForm || !docTable || !submitButton || !submitHint) return;
+
+           let complete = true;
+
+           const rows = Array.from(docTable.querySelectorAll("tbody tr"));
+
+           rows.forEach(row => {
+               const file = row.querySelector('input[type="file"]');
+               const unavailable = row.querySelector('input[type="checkbox"]');
+               const remarks = row.querySelector(".bgv-remarks");
+               const status = row.querySelector(".bgv-status");
+               const uploadedOnCell = status ? status.nextElementSibling : null;
+
+               if (!file || !unavailable) {
+                   complete = false;
+                   return;
+               }
+
+               const hasFile = file.files && file.files.length > 0;
+               const isUnavailable = unavailable.checked;
+
+               if (hasFile && isUnavailable) {
+                   complete = false;
+               } else if (!hasFile && !isUnavailable) {
+                   complete = false;
+               }
+
+               if (isUnavailable && (!remarks || !remarks.value.trim())) {
+                   complete = false;
+               }
+
+               // Keep file inputs enabled so multipart rows stay aligned.
+               file.disabled = false;
+
+               // Prevent marking a document unavailable when a file is selected.
+               unavailable.disabled = hasFile;
+
+               if (status) {
+                   status.textContent = hasFile
+                       ? "Selected"
+                       : (isUnavailable ? "Marked Unavailable" : "Requested");
+
+                   status.style.color = hasFile
+                       ? "#16834a"
+                       : (isUnavailable ? "#a05b24" : "#b36b24");
+               }
+
+               if (uploadedOnCell) {
+                   uploadedOnCell.textContent = hasFile
+                       ? new Intl.DateTimeFormat("en-IN", {
+                           day: "2-digit",
+                           month: "short",
+                           year: "numeric"
+                       }).format(new Date())
+                       : "—";
+               }
+           });
+
+           // Previous employer name is mandatory when a previous employer is added.
+           if (docTableBody) {
+               docTableBody.querySelectorAll(".employer-name").forEach(input => {
+                   if (!input.value.trim()) {
+                       complete = false;
+                   }
+               });
+           }
+
+           submitButton.disabled = !complete;
+
+           submitHint.textContent = complete
+               ? "All document rows are complete. You can submit your BGV documents."
+               : "Upload every document or mark it unavailable with remarks.";
+       }
+
+
+       // Build initial Education rows after validation elements are initialized.
+       generateEducationDocumentRows();
+
+       // Add Previous Employer: three rows per employer
+
+       if (addEmployerButton && employerTemplate && docTableBody) {
+
+           addEmployerButton.addEventListener("click", function () {
+
+               previousEmployerCount++;
+
+               const employerIndex = previousEmployerCount;
+
+               const fragment = employerTemplate.content.cloneNode(true);
+
+               const rows = fragment.querySelectorAll(".previous-employer-row");
+
+               const employerName = fragment.querySelector(".employer-name");
+
+
+
+               if (employerName) {
+
+                   employerName.name = "employerNames";
+
+                   employerName.placeholder = "Enter Previous Employer " + employerIndex + " Name";
+
+               }
+
+
+
+               rows.forEach((row, rowIndex) => {
+
+                   const key = employerIndex + "_" + rowIndex;
+
+                   const indexInput = row.querySelector(".employer-index");
+
+                   const file = row.querySelector('input[type="file"]');
+
+                   const unavailable = row.querySelector('input[type="checkbox"]');
+
+                   const remarks = row.querySelector(".remarks-field");
+
+                   if (indexInput) indexInput.value = employerIndex;
+
+                   if (file) file.name = "files_" + key;
+
+                   if (unavailable) unavailable.value = key;
+
+                   if (remarks) remarks.name = "remarks_" + key;
+
+               });
+
+
+
+               docTableBody.appendChild(fragment);
+
+               validateDocuments();
+
+               const addedRows = docTableBody.querySelectorAll(".previous-employer-row");
+
+               const firstNewRow = addedRows[addedRows.length - 3];
+
+               if (firstNewRow) firstNewRow.scrollIntoView({ behavior: "smooth", block: "center" });
+
+           });
+
+       }
+
+
+
+       // Event delegation handles original and newly added rows
+
+       if (docTable) {
+
+           docTable.addEventListener("change", function (event) {
+
+               if (event.target.matches('input[type="file"], input[type="checkbox"]')) validateDocuments();
+
+           });
+
+           docTable.addEventListener("input", function (event) {
+               if (event.target.matches(".employer-name")) {
+                   const employerNameInput = event.target;
+                   const employerRow = employerNameInput.closest(".previous-employer-row");
+                   const indexField = employerRow && employerRow.querySelector(".employer-index");
+                   const employerIndex = indexField ? indexField.value : "";
+
+                   if (employerIndex !== "") {
+                       const employerRows = Array.from(docTable.querySelectorAll(".previous-employer-row"))
+                           .filter(row => {
+                               const rowIndex = row.querySelector(".employer-index");
+                               return rowIndex && rowIndex.value === employerIndex;
+                           });
+
+                       employerRows.forEach((row, rowPosition) => {
+                           const description = row.querySelector(".component-description");
+                           if (!description) return;
+
+                           if (rowPosition === 0) {
+                               // Show the employer name only once, in the first document row.
+                               const prefix = description.querySelector("span");
+                               if (prefix) prefix.hidden = employerNameInput.value.trim().length > 0;
+                           } else {
+                               // Keep the matching Component Description cells blank on rows 2 and 3.
+                               description.textContent = "";
+                           }
+                       });
+                   }
+               }
+
+               if (event.target.matches(".bgv-remarks, .employer-name")) validateDocuments();
+           });
+
+       }
+
+    // Display selected document names
+
+       if (docTable) {
+
+           docTable.addEventListener("change", function(event) {
+
+               if (!event.target.matches('input[type="file"]')) {
+
+                   return;
+
+               }
+
+
+
+               const row = event.target.closest("tr");
+
+               const fileNameElement = row
+
+                   ? row.querySelector(".bgv-file-name")
+
+                   : null;
+
+
+
+               if (fileNameElement) {
+
+                   const files = Array.from(event.target.files || []);
+
+
+
+                   fileNameElement.textContent = files
+
+                       .map(file => file.name)
+
+                       .join(", ");
+
+               }
+
+
+
+               validateDocuments();
+
+           });
+
+       }
+
+       validateDocuments();
+
+});
+
+</script>
+
+
+
+
+	<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const modal = document.getElementById("bgvUploadModal");
+    const typeSelect = document.getElementById("bgvDocumentTypeSelect");
+    const modalFile = document.getElementById("bgvModalFileInput");
+    const preview = document.getElementById("bgvUploadPreview");
+    const applyButton = document.getElementById("bgvUploadApply");
+    const cancelButton = document.getElementById("bgvUploadCancel");
+    const docTable = document.querySelector(".bgv-doc-table");
+
+    if (!modal || !typeSelect || !modalFile || !preview || !docTable) return;
+
+    let activeFileInput = null;
+    let previewUrl = null;
+
+    const educationTypes = [
+        "10th Standard", "12th Standard", "Diploma", "UG", "PG", "Doctorate"
+    ];
+    const employmentTypes = [
+        "Form 16 - (Non-Availability of UAN number)",
+        "HR Email Confirmation - (HR Confirmation on Non-Availability of Form 16 & UAN Number)",
+        "Offer/Appointment Letter with Correct DOJ",
+        "Service or Experience Letter",
+        "UAN Number",
+        "Pay slips - Last Two Months"
+    ];
+
+    function clearPreview() {
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+        preview.innerHTML = "Choose a document to preview it here.";
+        applyButton.disabled = true;
+    }
+
+    function closeModal() {
+        modal.hidden = true;
+        activeFileInput = null;
+        modalFile.value = "";
+        clearPreview();
+    }
+
+    function getCategory(row) {
+        // The upload modal can outlive a row if the table is rebuilt.
+        // Always validate the row before querying it.
+        if (!(row instanceof HTMLTableRowElement) || !row.isConnected) {
+            console.error("BGV: Upload row is missing or no longer attached to the document.", row);
+            return "";
+        }
+
+        const categoryInput = row.querySelector('input[name="employerTypes"]');
+        return categoryInput?.value?.trim() || "";
+    }
+
+    const databaseDocumentTypes = [
+        "PAN Card",
+        "Passport",
+        "Aadhaar Card"
+    ];
+
+    const otherDocumentTypes = [
+        "Letter of Authorization"
+    ];
+
+    function getDocumentOptions(category) {
+        if (category === "EDUCATION") return educationTypes;
+        if (category === "CURRENT" || category === "PREVIOUS") return employmentTypes;
+        if (category === "DATABASE") return databaseDocumentTypes;
+        if (category === "OTHER") return otherDocumentTypes;
+        return [];
+    }
+
+    function getCurrentDocumentType(row) {
+        if (!(row instanceof HTMLTableRowElement) || !row.isConnected) return "";
+        return row.querySelector('input[name="docTypes"]')?.value || "";
+    }
+
+    function openModal(fileInput) {
+        const row = fileInput.closest("tr");
+        if (!row) return;
+
+        const category = getCategory(row);
+        const options = getDocumentOptions(category);
+        if (!options.length) return;
+
+        activeFileInput = fileInput;
+        typeSelect.innerHTML = "";
+
+        options.forEach(option => {
+            const item = document.createElement("option");
+            item.value = option;
+            item.textContent = option;
+            typeSelect.appendChild(item);
+        });
+
+        const selectedTypes = JSON.parse(row.dataset.selectedComponentTypes || "[]");
+        const currentType = selectedTypes.length
+            ? selectedTypes[selectedTypes.length - 1]
+            : getCurrentDocumentType(row);
+        const matched = options.find(option =>
+            option === currentType ||
+            (category === "EDUCATION" && (
+                (currentType === "Marksheet" && ["10th Standard", "Intermediate", "Diploma"].includes(option)) ||
+                (currentType === "Semester Marksheets" && ["UG", "PG", "Doctorate"].includes(option))
+            )) ||
+            (category !== "EDUCATION" && currentType &&
+                (option === currentType || currentType.startsWith(option) || option.startsWith(currentType)))
+        );
+        if (matched) typeSelect.value = matched;
+
+        // Allow multiple files in one selection as well as repeated uploads.
+        modalFile.multiple = true;
+        modalFile.accept = fileInput.accept || ".pdf,.jpg,.jpeg,.png";
+        modal.hidden = false;
+        clearPreview();
+    }
+
+    function addUploadButtons(root) {
+        const scope = root || document;
+        scope.querySelectorAll('input[type="file"].bgv-file-input').forEach(fileInput => {
+            if (fileInput.dataset.uploadButtonReady === "true") return;
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "bgv-upload-button";
+            button.innerHTML = '<img src="data:image/webp;base64,UklGRs4EAABXRUJQVlA4IMIEAAAwGQCdASpAAEAAPj0aikMiIaEYCgWAIAPEtgBOmYl8z9m/Jz2VKq/N/vhytsk+ZX4l+w/Zn1ivMA/Un9XP2A7R/mG/lH+H6onoAf0j/E9Yh6AHlq/sb8I/7Vfsj8AH7J///NTe1r+7WRH7DfdeFPas/tO8DwU0jsyL9XfP79Mf9z3DP1f/2+9AEta9lK/7Yc+I5ycfP79d1ye93nK2t9KLhOfRwdZx2d5XQZXsPrjJxqKMzHlkXobpD5LMdK6u53JOWqezUDD+RXLZo+oxBt/XHAAA/vzAs25v5gbm/d/7c0XCsciUGA4nfxjJwWb2wRh02JZaZmLcss/Ko6LEVpvqJ+n/mAsxHZmjzdv7lPOe+d+M6QwrO4dlfOVyQ5l3YWmi7wyNU7QQ8twTmlKlDqIO09aPAD4xv/4egWDxEuOi1WuFbX6dut8MtMuhMF7H3b4t+Nvwyq6e4eVqlwDEWo7eaD/i2UirD+9C2LO54HisErf8WVChyO15z9crYjrCI6wxeR0Y1ApuKL22thFBHCfstLRX5i8ExTjaT8erwXFsqc/UfK5BdPKpDNDCFX3TqObhn2fdQBHM7ktf4WpwO49zhe6j79NA1pZIbSkqra2sGRU/3JbzNoT3hSB/8ETpCOYb+NWiQ+BER8aOQ1lGT+HLuhg3Wn5Oo0PKKusLeXVgXV6McA6aBLVEe2lKag4XcA6L7PrKvMaTjviW7EvWAz3kpeSKXkxNyRkjEOMUqMtyavkgtW/2Ro0yyNWrYtzmJ9GDDDPiMAZKpLr63A/BM/QP+6W36fz6JzDyTkVy2PTA9awW7baccX9gIOJ48UDLxcTgPgElVcVUtg24wFFQmpu7o1EIzCrnHDsNUbP4D6JeDWybkYEjfNFMiig/JyP+cEGsKqQfUwN+KBkv35mVmmM2d5Gl/wsPbI5gKiu2MykRQqh7fvvZYnuebigmjtdw4Q1GrR2zhf+8d+mp4+7oQg8u/9fzyq2fZqiDVEGzt7vcMoMWduUpa2XkcFWPAw8vT+TTuVbt8c88rTbsV9j//F33ndJ/HMW3ANE16AAxR/wLXs9vQHWaIvU0Ze0f7/OmVxjVezixe2wuATVEDX7a9qouHq0ltp8XK4xzu4rVlpROOmqwPlbMNG06UMGSI8d7PVQQfufyKO4Z7J7Lz//57/7Vh1sCPIAIBxu4TjAhlP6wub7zl1p8c0t8CDy2tL0LvMGgKi/moM30q98QE/l2J1mjpd+9XyGEg2snAqEkTve/FRb9oeYzUojIN+Z2zY2VnbsbZ2GBp5Q3d3/BlKq1ptbx55HNh9AyrgqEOf1DCWZrJgx9qUsbuMYub++7h8vEgLjx6hcMhK4ArywjDMq72ulByoQyfvE+kwo3cTuFybTLJ6Zafu7eYEPd/kOcvJvuQrtD1P5Tkmhz0KEF7jSpnHGN/X/dyQ6eLg+Scy+36XNK/iMAi/NysPKX+PQHEdY6AitA5bGjo5bLIdpq0vDAPsP0LTfralvvW6+ibPYXUFI08tFepnhW5dr9lhhKuffqRIVKnSWDniJcEGszB2QnY6qxZxnQ4fuV0HUNkuz5CAtzgvxT4Il0MvPxGw0pSvdyiY8W5K4aCijchYHxm4mJurwAAAA=" alt="Upload">';
+            button.setAttribute("aria-label", "Upload document");
+            button.title = "Upload document";
+            fileInput.insertAdjacentElement("beforebegin", button);
+            fileInput.dataset.uploadButtonReady = "true";
+            fileInput.style.display = "none";
+        });
+    }
+
+    addUploadButtons(docTable);
+    const uploadButtonObserver = new MutationObserver(mutations => {
+        mutations.forEach(mutation => {
+            mutation.addedNodes.forEach(node => {
+                if (node.nodeType === 1) addUploadButtons(node);
+            });
+        });
+    });
+    uploadButtonObserver.observe(docTable, { childList: true, subtree: true });
+
+    docTable.addEventListener("click", function (event) {
+        const uploadButton = event.target.closest(".bgv-upload-button");
+        if (uploadButton) {
+            event.preventDefault();
+            const fileInput = uploadButton.nextElementSibling;
+            if (fileInput && fileInput.matches('input[type="file"].bgv-file-input')) {
+                openModal(fileInput);
+            }
+            return;
+        }
+
+        const fileInput = event.target.closest('input[type="file"].bgv-file-input');
+        if (!fileInput) return;
+
+        const row = fileInput.closest("tr");
+        const category = row ? getCategory(row) : "";
+        if (!["EDUCATION", "CURRENT", "PREVIOUS", "DATABASE", "OTHER"].includes(category)) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+        openModal(fileInput);
+    }, true);
+
+    modalFile.addEventListener("change", function () {
+        clearPreview();
+        const file = modalFile.files && modalFile.files[0];
+        if (!file) return;
+
+        previewUrl = URL.createObjectURL(file);
+        const type = file.type.toLowerCase();
+
+        if (type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
+            preview.innerHTML = "";
+            const frame = document.createElement("iframe");
+            frame.src = previewUrl;
+            frame.title = "Selected PDF preview";
+            preview.appendChild(frame);
+        } else if (type.startsWith("image/")) {
+            preview.innerHTML = "";
+            const image = document.createElement("img");
+            image.src = previewUrl;
+            image.alt = "Selected document preview";
+            preview.appendChild(image);
+        } else {
+            preview.textContent = file.name + " selected. Preview is not available for this file type.";
+        }
+        applyButton.disabled = false;
+    });
+
+    function refreshEducationTypeCells() {
+        const educationRows = Array.from(document.querySelectorAll("#educationDocumentRows tr"));
+        educationRows.forEach((educationRow, index) => {
+            const typeCell = educationRow.cells[0];
+            if (index === 0) {
+                if (typeCell) {
+                    typeCell.textContent = "Education";
+                    typeCell.rowSpan = educationRows.length;
+                } else {
+                    const cell = document.createElement("td");
+                    cell.textContent = "Education";
+                    cell.rowSpan = educationRows.length;
+                    educationRow.insertBefore(cell, educationRow.firstElementChild);
+                }
+            } else if (typeCell && typeCell.textContent.trim() === "Education") {
+                typeCell.remove();
+            }
+        });
+    }
+
+    function getEducationTargetRow(sourceRow, selectedType) {
+        const group = sourceRow.dataset.educationGroup || "1";
+        const rows = Array.from(document.querySelectorAll("#educationDocumentRows tr"));
+        const existing = rows.find(candidate =>
+            candidate.dataset.educationGroup === group &&
+            candidate.dataset.selectedEducationType === selectedType
+        );
+        if (existing) return existing;
+
+        if (!sourceRow.dataset.selectedEducationType) {
+            sourceRow.dataset.selectedEducationType = selectedType;
+            return sourceRow;
+        }
+
+        const clone = sourceRow.cloneNode(true);
+        clone.dataset.selectedEducationType = selectedType;
+        clone.dataset.educationGroup = group;
+
+        const firstCell = clone.cells[0];
+        if (firstCell && firstCell.textContent.trim() === "Education") firstCell.remove();
+
+        const descriptionCell = clone.querySelector(".component-description");
+        if (descriptionCell) {
+            descriptionCell.textContent = selectedType;
+            descriptionCell.dataset.baseDescription = selectedType;
+            descriptionCell.title = selectedType;
+        }
+
+        const isHigherEducation = ["UG", "PG", "Doctorate"].includes(selectedType);
+        const nameCell = clone.cells[1];
+        if (nameCell) {
+            nameCell.textContent = isHigherEducation
+                ? "Semester Marksheets (Total Semesters - 2) "
+                : "Marksheet ";
+            const required = document.createElement("span");
+            required.className = "required";
+            required.textContent = "*";
+            nameCell.appendChild(required);
+        }
+
+        const docType = clone.querySelector('input[name="docTypes"]');
+        if (docType) docType.value = isHigherEducation ? "Semester Marksheets" : "Marksheet";
+
+        const fileInput = clone.querySelector('input[type="file"].bgv-file-input');
+        if (fileInput) fileInput.value = "";
+
+        const fileName = clone.querySelector(".bgv-file-name");
+        if (fileName) fileName.textContent = "";
+
+        const status = clone.querySelector(".bgv-status");
+        if (status) status.textContent = "Requested";
+
+        const unavailable = clone.querySelector('input[type="checkbox"][name="unavailableDocs"]');
+        if (unavailable) {
+            unavailable.checked = false;
+            unavailable.value = "education_" + group + "_" + selectedType.replace(/[^a-z0-9]+/gi, "_");
+        }
+
+        const remarks = clone.querySelector(".bgv-remarks");
+        if (remarks) {
+            remarks.value = "";
+            remarks.name = "remarks_education_" + group + "_" + selectedType.replace(/[^a-z0-9]+/gi, "_");
+        }
+
+        const employerIndex = clone.querySelector('input[name="employerIndexes"]');
+        if (employerIndex) employerIndex.value = group;
+
+        document.getElementById("educationDocumentRows").appendChild(clone);
+        refreshEducationTypeCells();
+        return clone;
+    }
+
+    applyButton.addEventListener("click", function () {
+        if (!activeFileInput || !modalFile.files.length) return;
+
+        const sourceRow = activeFileInput.closest("tr");
+
+        // Prevent a null-row querySelector error if the original row was
+        // removed/rebuilt while the upload modal was open.
+        if (!(sourceRow instanceof HTMLTableRowElement) || !sourceRow.isConnected) {
+            alert("This document row is no longer available. Please close the window and click Upload again.");
+            closeModal();
+            return;
+        }
+
+        const selectedType = typeSelect.value;
+        const category = getCategory(sourceRow);
+        if (!category) {
+            alert("Could not identify the document category. Please close the window and try again.");
+            closeModal();
+            return;
+        }
+
+        let targetRow = sourceRow;
+
+        if (category === "EDUCATION") {
+            targetRow = getEducationTargetRow(sourceRow, selectedType);
+            targetRow.dataset.selectedEducationType = selectedType;
+
+            const description = targetRow.querySelector(".component-description");
+            if (description) {
+                description.textContent = selectedType;
+                description.dataset.baseDescription = selectedType;
+                description.title = selectedType;
+            }
+            const docTypeInput = targetRow.querySelector('input[name="docTypes"]');
+            if (docTypeInput) {
+                docTypeInput.value = ["UG", "PG", "Doctorate"].includes(selectedType)
+                    ? "Semester Marksheets" : "Marksheet";
+            }
+        } else {
+            const docTypeInput = targetRow.querySelector('input[name="docTypes"]');
+            const componentDescription = targetRow.querySelector(".component-description");
+
+            const selectedTypes = JSON.parse(targetRow.dataset.selectedComponentTypes || "[]");
+            if (!selectedTypes.includes(selectedType)) selectedTypes.push(selectedType);
+            targetRow.dataset.selectedComponentTypes = JSON.stringify(selectedTypes);
+
+            if (componentDescription) {
+                const baseDescription = componentDescription.dataset.baseDescription || componentDescription.textContent.trim();
+                componentDescription.textContent = baseDescription + " - " + selectedTypes.join(", ");
+                componentDescription.title = selectedTypes.join("\n");
+            }
+            if (docTypeInput) docTypeInput.value = selectedType;
+
+            // Locate the document-name cell relative to the file input.
+            // Fixed cell indexes are unsafe because Type/Description cells
+            // use rowspan, so later rows have fewer cells in their DOM row.
+            const actionCell = targetRow.querySelector('input[type="file"].bgv-file-input')?.closest("td");
+            const nameCell = actionCell?.previousElementSibling;
+
+            if (nameCell) {
+                const wasRequired = !!nameCell.querySelector(".required");
+                nameCell.textContent = selectedType + " ";
+                if (wasRequired) {
+                    const mark = document.createElement("span");
+                    mark.className = "required";
+                    mark.textContent = "*";
+                    nameCell.appendChild(mark);
+                }
+            }
+        }
+
+        const targetFileInput = targetRow.querySelector('input[type="file"].bgv-file-input');
+        if (!targetFileInput) return;
+
+        try {
+            const transfer = new DataTransfer();
+            Array.from(targetFileInput.files || []).forEach(file => transfer.items.add(file));
+            const existingFiles = Array.from(targetFileInput.files || []);
+            const incomingFiles = Array.from(modalFile.files || []);
+            incomingFiles.forEach(file => {
+                const duplicate = existingFiles.some(existing =>
+                    existing.name === file.name &&
+                    existing.size === file.size &&
+                    existing.lastModified === file.lastModified
+                );
+                if (!duplicate) transfer.items.add(file);
+            });
+            targetFileInput.files = transfer.files;
+        } catch (error) {
+            alert("The selected file could not be attached. Please try again.");
+            return;
+        }
+
+        let fileName = targetRow.querySelector(".bgv-file-name");
+        if (!fileName) {
+            fileName = document.createElement("span");
+            fileName.className = "bgv-file-name";
+            targetFileInput.insertAdjacentElement("afterend", fileName);
+        }
+        const savedFiles = Array.from(targetFileInput.files || []);
+        fileName.textContent = savedFiles.map(file => file.name).join(", ");
+        fileName.title = savedFiles.map(file => file.name).join("\n");
+
+        targetFileInput.dispatchEvent(new Event("change", { bubbles: true }));
+        refreshEducationTypeCells();
+        closeModal();
+    });
+    cancelButton.addEventListener("click", closeModal);
+    modal.addEventListener("click", function (event) {
+        if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !modal.hidden) closeModal();
+    });
+});
+</script>
+
+</body>
+
+</html>

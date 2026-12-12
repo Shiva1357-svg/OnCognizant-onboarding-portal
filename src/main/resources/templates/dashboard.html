@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Home</title>
+    <link rel="stylesheet" th:href="@{/css/portal.css}">
+    <style>
+        /* Only the four Learn More image cards are affected. */
+        .learn-card.image-card {
+            display: block;
+            position: relative;
+            overflow: hidden;
+            padding: 0;
+        }
+        .learn-card.image-card .learn-card-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <!-- 1. Original Dashboard Header -->
+    <div th:replace="~{fragments :: bgvHeader}"></div>
+
+    <!-- 3. Common Navigation -->
+    <div th:replace="~{fragments :: nav}"></div>
+
+    <!-- 4. Dashboard Content -->
+    <main class="page">
+        <!-- Welcome Banner -->
+        <section class="hero">
+            <img th:src="@{/images/cognizant-welcome-banner.png}"
+                 alt="Welcome to Cognizant"
+                 class="hero-reference-image">
+        </section>
+
+        <div class="dashboard-grid">
+            <!-- LEFT SECTION: unchanged -->
+            <section>
+                <div class="section-ribbon">
+                    <span>⌁</span> YOUR PATH OF JOINING
+                </div>
+                <div class="journey-panel">
+                    <!-- 1. Job Offer -->
+                    <a class="journey-row"
+                       th:href="@{/offer}"
+                       th:classappend="${offerStatus == 'Completed' ? 'status-completed' :
+                           (offerStatus == 'InProgress' ? 'status-progress' : 'status-pending')}">
+                        <img class="journey-icon"
+                             th:src="@{/images/01-job-offer.png}"
+                             alt="Job Offer">
+                        <b>REVIEW &amp; ACCEPT OFFER</b>
+                        <em th:text="${offerStatus}">Yet to Start</em>
+                    </a>
+
+                    <!-- 2. BGV Document Submission -->
+                    <a class="journey-row"
+                       th:href="@{/bgv}"
+                       th:classappend="${documents != null and !documents.isEmpty() ? 'status-progress' : 'status-pending'}">
+                        <img class="journey-icon"
+                             th:src="@{/images/02-document-verification.png}"
+                             alt="BGV">
+                        <b>BGV DOCUMENT SUBMISSION</b>
+                        <em th:text="${documents != null and !documents.isEmpty() ? 'InProgress' : 'Yet to Start'}">
+                            Yet to Start
+                        </em>
+                    </a>
+
+                    <!-- 3. Pre-Joining Formalities -->
+                    <a class="journey-row"
+                       th:href="@{/prejoining}"
+                       th:classappend="${prejoiningStatus != null and #strings.equalsIgnoreCase(prejoiningStatus, 'Completed') ? 'status-completed' :
+                           (prejoiningStatus != null and #strings.equalsIgnoreCase(prejoiningStatus, 'InProgress') ? 'status-progress' : 'status-pending')}">
+                        <img class="journey-icon"
+                             th:src="@{/images/03-onboarding-checklist.png}"
+                             alt="Checklist">
+                        <b>PRE-JOINING FORMALITIES</b>
+                        <em th:text="${prejoiningStatus != null ? prejoiningStatus : 'InProgress'}">
+                            InProgress
+                        </em>
+                    </a>
+
+                    <!-- 4. Your Day 1 -->
+                    <a class="journey-row status-pending"
+                       th:href="@{/prejoining}">
+                        <img class="journey-icon"
+                             th:src="@{/images/04-welcome-joining.png}"
+                             alt="Day 1">
+                        <b>YOUR DAY 1</b>
+                        <em>Yet to Start</em>
+                    </a>
+                </div>
+
+                <!-- Point of Contact -->
+                <div class="section-ribbon">
+                    <span>♙</span> YOUR POINT OF CONTACT
+                </div>
+                <div class="poc-panel">
+                    For questions about your demo onboarding journey,
+                    submit a recruiter query from the Offer Acceptance page.
+                </div>
+            </section>
+
+            <!-- RIGHT SECTION -->
+            <section>
+                <div class="section-ribbon">
+                    <span>☟</span> LEARN MORE ABOUT...
+                </div>
+                <div class="learn-grid">
+                    <!-- 01: Your Onboarding Process -->
+                    <a class="learn-card card-one image-card"
+                       aria-label="Your Onboarding Process">
+                        <img class="learn-card-image"
+                             th:src="@{/images/learn-01-onboarding-process.png}"
+                             alt="01 Your Onboarding Process">
+                    </a>
+
+                    <!-- 02: Policies -->
+                    <a class="learn-card card-two image-card"
+                       aria-label="Policies">
+                        <img class="learn-card-image"
+                             th:src="@{/images/learn-02-policies.png}"
+                             alt="02 Policies">
+                    </a>
+
+                    <!-- 03: Locations -->
+                    <a class="learn-card card-three image-card"
+                       aria-label="Locations">
+                        <img class="learn-card-image"
+                             th:src="@{/images/learn-03-locations.png}"
+                             alt="03 Locations">
+                    </a>
+
+                    <!-- 04: Learning and Growth -->
+                    <a class="learn-card card-four image-card"
+                       aria-label="Learning and Growth">
+                        <img class="learn-card-image"
+                             th:src="@{/images/learn-04-learning-growth.png}"
+                             alt="04 Learning and Growth">
+                    </a>
+
+                    <div class="learn-card card-five">
+    <small>05</small>
+    <div class="card-art art-todo"></div>
+    <b>YOUR TO DO LIST</b>
+</div>
+
+<!-- 06 -->
+<div class="learn-card card-six">
+    <small>06</small>
+    <div class="card-art art-program"></div>
+    <b>PROGRAMS</b>
+</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+    </footer>
+</body>
+</html>
