@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BGV Submission Successful | OnboardOne</title>
+    <link rel="stylesheet" th:href="@{/css/portal.css}">
+    <style>
+        .bgv-success-page {
+            min-height: calc(100vh - 190px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            background: #f5f7fa;
+        }
+
+        .bgv-success-card {
+            width: 100%;
+            max-width: 680px;
+            padding: 42px 36px;
+            box-sizing: border-box;
+            text-align: center;
+            background: #ffffff;
+            border: 1px solid #dce3eb;
+            border-radius: 6px;
+            box-shadow: 0 3px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .bgv-success-icon {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #e6f4ea;
+            color: #218838;
+            font-size: 44px;
+            font-weight: 700;
+        }
+
+        .bgv-success-card h1 {
+            margin: 0 0 14px;
+            color: #16479e;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .bgv-success-card p {
+            margin: 0 auto 28px;
+            max-width: 540px;
+            color: #4b5563;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .bgv-home-button {
+            display: inline-block;
+            min-width: 150px;
+            padding: 11px 24px;
+            border: 0;
+            border-radius: 3px;
+            background: #16479e;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .bgv-home-button:hover {
+            background: #103b85;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .bgv-success-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #d9dfe6;
+            background: #ffffff;
+            color: #59636e;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        @media (max-width: 600px) {
+            .bgv-success-page { padding: 25px 14px; }
+            .bgv-success-card { padding: 32px 20px; }
+            .bgv-success-card h1 { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Reuse the exact BGV header and navigation fragments -->
+    <div th:replace="~{fragments :: bgvHeader}"></div>
+    <div th:replace="~{fragments :: nav}"></div>
+
+    <main class="bgv-success-page">
+        <section class="bgv-success-card" role="status" aria-live="polite">
+            <div class="bgv-success-icon" aria-hidden="true">&#10003;</div>
+
+            <h1>BGV Documents Submitted Successfully!</h1>
+
+            <p>
+                Your Background Verification documents have been submitted successfully.
+                Thank you for completing the document submission process.
+                Our team will review the submitted documents and contact you if any
+                additional information is required.
+            </p>
+
+            <a class="bgv-home-button" th:href="@{/dashboard}">Go to Home</a>
+        </section>
+    </main>
+
+    <footer class="bgv-success-footer">
+        <span>&copy; OnboardOne. All rights reserved.</span>
+    </footer>
+
+</body>
+</html>

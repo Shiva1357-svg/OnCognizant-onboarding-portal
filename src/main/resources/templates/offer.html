@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Offer Acceptance | OnboardOne</title>
+
+<link rel="stylesheet" th:href="@{/css/portal.css}">
+</head>
+
+<body>
+
+	<!-- Offer page header -->
+	<div th:replace="~{fragments :: bgvHeader}"></div>
+
+	<!-- Navigation -->
+	<div th:replace="~{fragments :: nav}"></div>
+
+	<main class="content-page offer-reference-page">
+
+		<!-- Cognizant welcome banner -->
+		<section class="offer-reference-banner">
+			<img th:src="@{/images/cognizant-offer-banner.png}"
+				alt="Welcome to Cognizant">
+		</section>
+
+		<!-- Cognizant welcome information -->
+		<section class="offer-reference-copy">
+
+			<p>Welcome aboard Cognizant! As an organization that believes in
+				a passion to make a difference to all that we undertake, our
+				Associates are our biggest assets! Along with our will to be the
+				best on the best, it is our Associates who ensure our success, year
+				on year. Armed with a cultural DNA that is Collaborative, Flexible,
+				Open, Opportunity-filled, Transparent, Empowering and Dynamic, we
+				sport a non-hierarchical, global workforce! And suited to this very
+				culture are our Processes, Philosophies and Polices. Our performance
+				policies and payouts have been acknowledged as the best in the
+				industry, our learning and training programs are at par with the
+				global requirements and our rewards and recognition programs ensure
+				that our Associates are taken care of. We are a great place to work
+				at and we welcome you to join our global family! We greatly
+				appreciate the experience and wisdom that you bring with you when
+				you join us, and we look forward to a lasting association with you
+				at Cognizant. Wishing you success and many so laurels!</p>
+
+			<p>To avoid start date delays, complete all background
+				verification and pre-joining forms immediately (within seven (7)
+				days of offer acceptance/ no later than five (5) days prior to
+				scheduled date of joining (DOJ)). If your DOJ is less than five (5)
+				days away, you must complete all background verification and
+				pre-joining forms no later than one (1) day prior to your DOJ.
+				Failure to do so will result in a delayed start date.</p>
+
+		</section>
+
+		<div class="download-row offer-reference-download">
+
+			<a th:if="${hasOfferLetter}" class="outline-btn link-button"
+				th:href="@{/candidate/offer-letter}"> DOWNLOAD OFFER LETTER </a> <span
+				th:unless="${hasOfferLetter}"> Offer letter has not been
+				uploaded yet. </span>
+
+		</div>
+
+		<!-- Backend messages -->
+		<div th:if="${errorMessage}" class="alert error"
+			th:text="${errorMessage}"></div>
+
+		<div th:if="${successMessage}" class="alert success"
+			th:text="${successMessage}"></div>
+
+		<!-- Offer response section -->
+		<section class="offer-reference-actions">
+
+			<h3>Please proceed by Selecting the following:</h3>
+
+			<!-- Single offer response form -->
+			<form th:action="@{/offer/respond}" method="post"
+				id="offerResponseForm">
+
+				<!-- Accept / Decline radio buttons -->
+				<div class="offer-reference-radio">
+
+					<label> <input type="radio" name="decision"
+						value="Accept Offer" required> Accept Offer
+					</label> <label> <input type="radio" name="decision"
+						value="Decline Offer"> Decline Offer
+					</label>
+
+				</div>
+
+				<!-- Recruiter button -->
+				<div class="offer-reference-recruiter">
+
+					<a th:href="@{/recruiter}" class="offer-reference-recruiter-btn">
+						I WANT TO CONNECT WITH MY RECRUITER </a>
+
+				</div>
+
+				<!-- Acceptance details: displayed after popup OK -->
+				<div id="acceptanceDetails" class="acceptance-details"
+					style="display: none;">
+
+					<p class="acceptance-greeting">
+						Dear <b
+							th:text="${candidateName != null ? candidateName : 'Candidate'}">
+							Candidate </b>,
+					</p>
+
+					<p>Before submitting your acceptance to our offer, we would
+						like you to confirm your date of joining and proceed with the
+						pre-joining forms. Please note that Cognizant conducts an
+						induction program for new-joiners. A member of our Global
+						Onboarding team will get in touch with you shortly and help you
+						through the process. Please also indicate a preferred time for us
+						to call if required. We look forward to having you on board! Thank
+						you.</p>
+
+					<p>Please share the below information with us at the earliest.
+						We look forward to having you on board! Thank you.</p>
+
+					<!-- Joining information fields -->
+					<div class="acceptance-form-grid">
+
+						<label> Expected date of joining <input type="date"
+							name="joiningDate" th:value="${joiningDate}" required>
+						</label> <label> Time to contact you <select name="contactTime"
+							required>
+
+								<option>09:00 AM – 12:00 PM</option>
+
+								<option selected>12:00 PM – 04:00 PM</option>
+
+								<option>04:00 PM – 07:00 PM</option>
+
+						</select>
+						</label> <label> Preferred contact number <input type="tel"
+							name="phone" placeholder="Enter contact number"
+							pattern="[0-9+() -]{7,20}" required>
+						</label> <label> Work Location <input type="text" name="location"
+							th:value="${location}" required>
+						</label>
+
+					</div>
+
+					<!-- Accept Submit Button -->
+					<div class="acceptance-submit-row">
+
+						<button type="submit" class="green-btn">SUBMIT</button>
+
+					</div>
+
+				</div>
+
+				<!-- Decline Submit Button: outside acceptanceDetails -->
+				<div id="declineSubmitRow" class="acceptance-submit-row"
+					style="display: none;">
+
+					<button type="submit" class="green-btn">SUBMIT</button>
+
+				</div>
+
+			</form>
+
+		</section>
+
+	</main>
+
+	<!-- Accept Offer Confirmation Popup -->
+	<div id="acceptOfferModal" class="offer-modal">
+
+		<div class="offer-modal-content">
+
+			<p>I hereby agree that I have understood the terms and conditions
+				of the current document accepted electronically. I further
+				understand that the said terms and conditions are legally binding
+				upon me and in event I fail to adhere to the same, the same would
+				amount to violation of Cognizant policies and Cognizant can take
+				appropriate action against me as per law and equity.</p>
+
+			<div class="offer-modal-footer">
+
+				<button type="button" id="acceptOfferOk">OK</button>
+
+			</div>
+
+		</div>
+
+	</div>
+
+	<!-- Offer Acceptance JavaScript -->
+	<script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const acceptRadio = document.querySelector(
+                'input[name="decision"][value="Accept Offer"]'
+            );
+
+            const declineRadio = document.querySelector(
+                'input[name="decision"][value="Decline Offer"]'
+            );
+
+            const modal = document.getElementById("acceptOfferModal");
+
+            const okButton = document.getElementById("acceptOfferOk");
+
+            const details = document.getElementById("acceptanceDetails");
+
+            const declineSubmitRow =
+                document.getElementById("declineSubmitRow");
+
+            const acceptanceFields = details.querySelectorAll(
+                "input, select, textarea"
+            );
+
+            // Enable or disable acceptance fields
+            function enableAcceptanceFields(enabled) {
+
+                acceptanceFields.forEach(function (field) {
+
+                    field.disabled = !enabled;
+
+                });
+
+            }
+
+            // Initial state
+            details.style.display = "none";
+
+            declineSubmitRow.style.display = "none";
+
+            modal.style.display = "none";
+
+            enableAcceptanceFields(false);
+
+
+            // Accept Offer
+            acceptRadio.addEventListener("change", function () {
+
+                if (this.checked) {
+
+                    // Show confirmation popup
+                    modal.style.display = "flex";
+
+                    // Hide both submit sections
+                    details.style.display = "none";
+
+                    declineSubmitRow.style.display = "none";
+
+                    // Disable joining fields until confirmation
+                    enableAcceptanceFields(false);
+
+                }
+
+            });
+
+
+            // Confirmation popup OK
+            okButton.addEventListener("click", function () {
+
+                // Close popup
+                modal.style.display = "none";
+
+                // Show joining details
+                details.style.display = "block";
+
+                // Hide Decline Submit
+                declineSubmitRow.style.display = "none";
+
+                // Enable required joining fields
+                enableAcceptanceFields(true);
+
+            });
+
+
+            // Decline Offer
+            declineRadio.addEventListener("change", function () {
+
+                if (this.checked) {
+
+                    // Close popup if visible
+                    modal.style.display = "none";
+
+                    // Hide acceptance details
+                    details.style.display = "none";
+
+                    // Show Decline Submit button
+                    declineSubmitRow.style.display = "block";
+
+                    // Disable joining fields to avoid required validation
+                    enableAcceptanceFields(false);
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

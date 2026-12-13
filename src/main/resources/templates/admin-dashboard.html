@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+
+    <h2>OnboardOne - Admin Dashboard</h2>
+
+    <hr>
+
+    <h3>Admin Menu</h3>
+
+    <ul>
+        <li>
+            <a th:href="@{/admin/candidates/new}">
+                Create Candidate
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/admin/candidates}">
+                View Candidates
+            </a>
+        </li>
+    </ul>
+
+</body>
+</html>

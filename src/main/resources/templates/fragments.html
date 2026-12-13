@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<body>
+
+<!-- ================================================= -->
+<!-- 1. DASHBOARD HEADER -->
+<!-- ================================================= -->
+
+<header th:fragment="header" class="dashboard-header">
+
+    <div class="dashboard-topbar">
+
+        <a th:href="@{/dashboard}">
+            <img th:src="@{/images/one-cognizant-logo.png}"
+                 alt="One Cognizant">
+        </a>
+
+        <strong>Onboarding</strong>
+
+        <div class="dashboard-user-area">
+
+            <span>
+                Welcome :
+                <b th:text="${candidateDisplayName != null ? candidateDisplayName : #authentication.name}">
+                    Candidate
+                </b>
+            </span>
+
+            <details class="candidate-profile-menu">
+                <summary class="candidate-profile-trigger" title="Profile options">
+                    <img th:if="${candidatePhotoFileName != null and !#strings.isEmpty(candidatePhotoFileName)}"
+                         th:src="@{/candidate-photos/{filename}(filename=${candidatePhotoFileName})}"
+                         class="avatar-photo"
+                         alt="Candidate Profile">
+                    <img th:unless="${candidatePhotoFileName != null and !#strings.isEmpty(candidatePhotoFileName)}"
+                         th:src="@{/images/avatar-demo.svg}"
+                         class="avatar-photo"
+                         alt="Default Profile">
+                </summary>
+                <div class="candidate-profile-dropdown">
+                    <span class="candidate-profile-dropdown-name"
+                          th:text="${candidateDisplayName != null ? candidateDisplayName : #authentication.name}">
+                        Candidate
+                    </span>
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="candidate-logout-button">Logout</button>
+                    </form>
+                </div>
+            </details>
+
+        </div>
+    </div>
+
+</header>
+
+
+<!-- ================================================= -->
+<!-- 2. BGV HEADER -->
+<!-- ================================================= -->
+
+<header th:fragment="bgvHeader" class="cognizant-header">
+
+    <!-- Top navy strip -->
+    <div class="cognizant-topbar">
+
+        <a th:href="@{/dashboard}" class="topbar-brand">
+            OneCognizant
+        </a>
+
+    </div>
+
+    <!-- Cognizant branding row -->
+    <div class="cognizant-mainbar">
+
+        <div class="cognizant-brand">
+
+            <a th:href="@{/dashboard}" class="cognizant-logo-link">
+
+                <img th:src="@{/images/cognizant-logo.png}"
+                     alt="Cognizant"
+                     class="cognizant-logo">
+
+            </a>
+
+            <span class="global-onboarding">
+                Global Onboarding
+            </span>
+
+        </div>
+
+        <!-- Header right side -->
+        <div class="cognizant-header-right">
+
+            <!-- Notification -->
+            <div class="header-notification">
+
+                <details class="notification-wrapper">
+
+                    <summary class="notification-button">
+
+                        <span class="notification-dot"></span>
+
+                        <svg viewBox="0 0 24 24" class="tool-icon">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                            <path d="M10 21h4"/>
+                        </svg>
+
+                    </summary>
+
+                    <div class="notification-dropdown">
+                        <h3>Notifications</h3>
+                        <p>Welcome to OnboardOne!</p>
+                        <p>Please complete your BGV documents.</p>
+                    </div>
+
+                </details>
+
+            </div>
+
+            <!-- Social links -->
+            <div class="header-social-links">
+
+                <a href="https://www.yahoo.com/"
+                   class="social-link yahoo-icon"
+                   target="_blank"
+                   rel="noopener noreferrer">y!</a>
+
+                <a href="https://x.com/"
+                   class="social-link x-icon"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-8.1L4.8 22H1.6l7.3-8.5L1 2h6.5l4.5 7.5L18.9 2Zm-1.1 18h1.7L6.5 3.9H4.7L17.8 20Z"/>
+                    </svg>
+
+                </a>
+
+                <a href="https://www.facebook.com/"
+                   class="social-link facebook-icon"
+                   target="_blank"
+                   rel="noopener noreferrer">f</a>
+
+                <a href="https://www.linkedin.com/"
+                   class="social-link linkedin-icon"
+                   target="_blank"
+                   rel="noopener noreferrer">in</a>
+
+                <a th:href="@{/dashboard}"
+                   class="social-link help-icon">?</a>
+
+            </div>
+
+            <!-- Candidate name and profile photo -->
+            <div class="header-profile">
+
+                <span class="header-candidate-name"
+                      th:text="${candidateDisplayName != null ? candidateDisplayName : 'Candidate'}">
+                    Candidate Name
+                </span>
+
+                <details class="candidate-profile-menu">
+                    <summary class="candidate-profile-trigger" title="Profile options">
+                        <img th:if="${candidatePhotoFileName != null and !#strings.isEmpty(candidatePhotoFileName)}"
+                             th:src="@{/candidate-photos/{filename}(filename=${candidatePhotoFileName})}"
+                             alt="Candidate profile"
+                             class="avatar-photo">
+
+                        <img th:unless="${candidatePhotoFileName != null and !#strings.isEmpty(candidatePhotoFileName)}"
+                             th:src="@{/images/avatar-demo.svg}"
+                             alt="Default profile"
+                             class="avatar-photo">
+                    </summary>
+
+                    <div class="candidate-profile-dropdown">
+                        <span class="candidate-profile-dropdown-name"
+                              th:text="${candidateDisplayName != null ? candidateDisplayName : 'Candidate'}">
+                            Candidate
+                        </span>
+                        <form th:action="@{/logout}" method="post">
+                            <button type="submit" class="candidate-logout-button">
+                                Logout
+                            </button>
+                        </form>
+                    </div>
+                </details>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+<!-- BGV DOCUMENT PAGE HEADER -->
+<header th:fragment="bgvDocumentHeader"
+        class="bgv-document-header">
+
+    <div class="bgv-document-topbar">
+        <a th:href="@{/dashboard}" class="bgv-document-brand">
+            OneCognizant
+        </a>
+    </div>
+
+    <div class="bgv-document-title">
+        <span class="bgv-header-icon">◉</span>
+        Background Verification
+    </div>
+
+</header>
+
+<!-- ================================================= -->
+<!-- 3. COMMON NAVIGATION -->
+<!-- ================================================= -->
+
+<nav class="main-nav" th:fragment="nav">
+
+    <a th:href="@{/dashboard}">Home</a>
+
+    <div class="nav-menu">
+
+        About OnboardOne ▾
+
+        <div class="dropdown">
+
+            <a th:href="@{/prejoining}">
+                Onboarding process
+            </a>
+
+            <a th:href="@{/bgv}">
+                Document checklist
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="nav-menu">
+
+        Our Culture ▾
+
+        <div class="dropdown">
+
+            <a th:href="@{/dashboard}">
+                Learning and growth
+            </a>
+
+            <a th:href="@{/dashboard}">
+                Programs
+            </a>
+
+        </div>
+
+    </div>
+
+    <span class="nav-fill"></span>
+
+    <a sec:authorize="hasRole('ADMIN')"
+       th:href="@{/admin}">
+        Admin Console
+    </a>
+
+</nav>
+
+
+<!-- ================================================= -->
+<!-- 4. DASHBOARD PORTAL TOOLS -->
+<!-- ================================================= -->
+
+<div th:fragment="portalTools" class="portal-tools">
+
+    <div class="portal-social-links">
+
+        <details class="notification-wrapper">
+
+            <summary class="notification-button">
+
+                <span class="notification-dot"></span>
+
+                <svg viewBox="0 0 24 24" class="tool-icon">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                    <path d="M10 21h4"/>
+                </svg>
+
+            </summary>
+
+            <div class="notification-dropdown">
+                <h3>Notifications</h3>
+                <p>Welcome to OnboardOne!</p>
+                <p>Please complete your BGV documents.</p>
+            </div>
+
+        </details>
+
+        <a href="https://www.yahoo.com/"
+           class="social-link yahoo-icon"
+           target="_blank"
+           rel="noopener noreferrer">y!</a>
+
+        <a href="https://x.com/"
+           class="social-link x-icon"
+           target="_blank"
+           rel="noopener noreferrer">X</a>
+
+        <a href="https://www.facebook.com/"
+           class="social-link facebook-icon"
+           target="_blank"
+           rel="noopener noreferrer">f</a>
+
+        <a href="https://www.linkedin.com/"
+           class="social-link linkedin-icon"
+           target="_blank"
+           rel="noopener noreferrer">in</a>
+
+        <a th:href="@{/dashboard}"
+           class="social-link help-icon">?</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

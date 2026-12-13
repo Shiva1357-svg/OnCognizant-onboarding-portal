@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Cognizant | Terms & Conditions</title>
+
+    <link rel="stylesheet" th:href="@{/css/portal.css}">
+
+    <style>
+        .terms-card {
+            width: 650px;
+            max-width: 94%;
+            margin: 45px auto;
+            padding: 32px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,.08);
+        }
+
+        .terms-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            color: #173b70;
+        }
+
+        .terms-mark {
+            font-size: 30px;
+            color: #1769aa;
+        }
+
+        .terms-brand small {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .terms-content {
+            max-height: 350px;
+            overflow-y: auto;
+            padding: 18px;
+            border: 1px solid #e0e5ec;
+            border-radius: 6px;
+            margin: 20px 0;
+            color: #555;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .terms-accept {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 20px 0;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .terms-accept input {
+            margin-top: 3px;
+        }
+
+        .terms-submit {
+            width: 100%;
+            padding: 13px;
+            background: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .terms-submit:disabled {
+            background: #aab6c4;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body class="login-page">
+
+<section class="terms-card">
+
+    <div class="terms-brand">
+    <img th:src="@{/images/cognizant-logo.png}"
+         src="/images/cognizant-logo.png"
+         alt="Cognizant"
+         class="terms-logo">
+
+    <div class="terms-subtitle">
+        GLOBAL ONBOARDING
+    </div>
+</div>
+
+    <h2>Terms & Conditions</h2>
+
+    <p>
+        Welcome,
+        <strong th:text="${candidateName}">Candidate</strong>.
+    </p>
+
+    <p>
+        Please review the following onboarding terms before continuing.
+    </p>
+
+    <div class="terms-content">
+
+        <h3>1. Account Security</h3>
+        <p>
+            You are responsible for maintaining the confidentiality
+            of your login credentials and authenticator access.
+        </p>
+
+        <h3>2. Information Accuracy</h3>
+        <p>
+            You agree to provide accurate and complete information
+            during the onboarding process.
+        </p>
+
+        <h3>3. Document Submission</h3>
+        <p>
+            Documents submitted through the onboarding portal must
+            be genuine, valid and belong to the candidate.
+        </p>
+
+        <h3>4. Personal Information</h3>
+        <p>
+            Information submitted through this educational demo
+            portal is intended for the onboarding workflow.
+        </p>
+
+        <h3>5. Acceptable Use</h3>
+        <p>
+            You agree not to misuse, modify or attempt unauthorized
+            access to the portal.
+        </p>
+
+        <h3>6. Acknowledgement</h3>
+        <p>
+            By accepting these terms, you acknowledge that you have
+            read and understood the displayed onboarding conditions.
+        </p>
+
+        <p>
+            This is a locally developed educational demonstration,
+            not an official Cognizant legal agreement.
+        </p>
+
+    </div>
+
+    <form th:action="@{/terms/accept}" method="post">
+
+        <label class="terms-accept">
+            <input type="checkbox"
+                   id="acceptTerms"
+                   required>
+
+            <span>
+                I have read and agree to the Terms & Conditions.
+            </span>
+        </label>
+
+        <button type="submit"
+                id="acceptButton"
+                class="terms-submit"
+                disabled>
+            ACCEPT & CONTINUE
+        </button>
+
+    </form>
+
+</section>
+
+<script>
+    const checkbox = document.getElementById("acceptTerms");
+    const button = document.getElementById("acceptButton");
+
+    checkbox.addEventListener("change", function () {
+        button.disabled = !this.checked;
+    });
+</script>
+
+</body>
+</html>

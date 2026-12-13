@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/portal.css}">
+    <style>
+        .admin-wrap{max-width:1500px;margin:26px auto;padding:0 22px 48px;color:#172b4d}
+        .admin-hero{display:flex;justify-content:space-between;align-items:center;gap:20px;background:linear-gradient(115deg,#092b70,#1455ae);color:#fff;padding:26px 30px;border-radius:14px;box-shadow:0 8px 22px #092b7020}
+        .admin-hero h1{margin:0 0 7px;font-size:27px}.admin-hero p{margin:0;color:#dbeafe}
+        .admin-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:8px;background:#fff;color:#123f86;text-decoration:none;font-weight:700;border:0;cursor:pointer}
+        .admin-btn.primary{background:#1455ae;color:#fff}.admin-btn.danger{background:#b42318;color:#fff}.admin-btn.small{padding:7px 10px;font-size:13px}
+        .admin-alert{padding:12px 16px;border-radius:8px;margin:16px 0}.admin-alert.success{background:#e9f8ef;color:#176b3a}.admin-alert.error{background:#fff0ef;color:#a4261d}
+        .admin-stats{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:16px;margin:22px 0}.admin-stat{background:#fff;border:1px solid #e4eaf2;border-radius:12px;padding:19px;box-shadow:0 3px 12px #102a4310}.admin-stat span{display:block;color:#64748b;font-size:13px}.admin-stat strong{display:block;font-size:29px;margin-top:7px;color:#123f86}
+        .admin-panel{background:#fff;border:1px solid #e4eaf2;border-radius:12px;padding:22px;margin:18px 0;box-shadow:0 3px 12px #102a430a}.admin-panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}.admin-panel h2{margin:0;font-size:20px;color:#163e78}.admin-search{width:min(360px,100%);padding:10px 12px;border:1px solid #ccd6e2;border-radius:8px;font-size:14px}
+        .admin-table-wrap{overflow-x:auto}.admin-table{width:100%;border-collapse:collapse;min-width:850px}.admin-table th{background:#eff5fc;color:#23436f;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:13px 12px}.admin-table td{padding:13px 12px;border-bottom:1px solid #edf1f5;font-size:14px;vertical-align:middle}.admin-table tr:hover td{background:#fafcff}.admin-photo{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid #dbe3ed}.admin-pill{display:inline-block;border-radius:20px;padding:5px 9px;background:#eef2f7;color:#45556c;font-size:12px;font-weight:700}.admin-pill.good{background:#e8f7ee;color:#187244}.admin-pill.warn{background:#fff5df;color:#8a5b00}.admin-pill.bad{background:#ffeded;color:#a12622}.admin-actions{display:flex;gap:7px;flex-wrap:wrap}.admin-muted{color:#64748b;font-size:13px}.admin-empty{text-align:center;padding:28px;color:#64748b}.admin-document-name{font-weight:650;color:#203b60}.admin-section-note{font-size:13px;color:#64748b;margin:8px 0 0}
+        @media(max-width:850px){.admin-stats{grid-template-columns:repeat(2,1fr)}.admin-hero{align-items:flex-start;flex-direction:column}.admin-panel-head{align-items:flex-start;flex-direction:column}}
+        @media(max-width:480px){.admin-stats{grid-template-columns:1fr 1fr}.admin-stat{padding:13px}.admin-stat strong{font-size:23px}.admin-wrap{padding:0 12px 30px}}
+    </style>
+</head>
+<body>
+<div class="brand-line"><strong>OneCognizant</strong><span>Global Onboarding</span></div>
+<div th:replace="~{fragments :: nav}"></div>
+<main class="admin-wrap">
+    <section class="admin-hero">
+        <div><h1>Admin Console</h1><p>Manage candidates, review background-verification documents and track onboarding.</p></div>
+        <a class="admin-btn" th:href="@{/admin/candidates/new}">＋ Create Candidate</a>
+    </section>
+    <div th:if="${successMessage}" class="admin-alert success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="admin-alert error" th:text="${errorMessage}"></div>
+    <section class="admin-stats">
+        <div class="admin-stat"><span>Total candidates</span><strong th:text="${totalCandidates}">0</strong></div>
+        <div class="admin-stat"><span>Registration completed</span><strong th:text="${registeredCandidates}">0</strong></div>
+        <div class="admin-stat"><span>Documents pending review</span><strong th:text="${pendingReviews}">0</strong></div>
+        <div class="admin-stat"><span>Documents approved</span><strong th:text="${approvedDocuments}">0</strong></div>
+    </section>
+
+    <section class="admin-panel">
+        <div class="admin-panel-head"><div><h2>Candidate Management</h2><p class="admin-section-note">Open a candidate to view their profile, education, offer response and uploaded documents.</p></div><input id="candidateSearch" class="admin-search" type="search" placeholder="Search name or email..."></div>
+        <div class="admin-table-wrap"><table class="admin-table" id="candidateTable">
+            <thead><tr><th>Candidate</th><th>Email</th><th>Type</th><th>Joining date</th><th>Location</th><th>Registration</th><th>Actions</th></tr></thead>
+            <tbody>
+            <tr th:each="c : ${candidates}">
+                <td><div style="display:flex;align-items:center;gap:10px"><img class="admin-photo" th:if="${c.photoFileName != null}" th:src="@{/candidate-photos/{f}(f=${c.photoFileName})}" alt="Photo"><span class="admin-photo" th:if="${c.photoFileName == null}" style="display:grid;place-items:center">👤</span><strong th:text="${c.candidateName}">Candidate</strong></div></td>
+                <td th:text="${c.username}">email</td><td><span class="admin-pill" th:text="${c.candidateType}">EXPERIENCED</span></td>
+                <td th:text="${c.joiningDate != null ? #temporals.format(c.joiningDate,'dd MMM yyyy') : '—'}">—</td>
+                <td th:text="${c.joiningLocation != null ? c.joiningLocation : '—'}">—</td>
+                <td><span class="admin-pill" th:classappend="${c.registrationCompleted ? ' good' : ' warn'}" th:text="${c.registrationCompleted ? 'Completed' : 'Pending'}">Pending</span></td>
+                <td><div class="admin-actions"><a class="admin-btn primary small" th:href="@{/admin/candidates/{id}(id=${c.id})}">View details</a></div></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(candidates)}"><td colspan="7" class="admin-empty">No candidates have been created yet.</td></tr>
+            </tbody>
+        </table></div>
+    </section>
+
+    <section class="admin-panel">
+        <div class="admin-panel-head"><div><h2>Recent BGV Document Reviews</h2><p class="admin-section-note">These are the actual files submitted from the candidate Background Verification page.</p></div></div>
+        <div class="admin-table-wrap"><table class="admin-table">
+            <thead><tr><th>Candidate</th><th>Document</th><th>File</th><th>Uploaded</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+            <tr th:each="d : ${recentDocuments}">
+                <td th:text="${d.username}">candidate</td><td><span class="admin-document-name" th:text="${d.documentType}">Document</span><div class="admin-muted" th:if="${d.employerName != null}" th:text="${d.employerName}"></div></td>
+                <td><a th:if="${d.storedFileName != null and !d.unavailable}" th:href="@{/admin/bgv-documents/{id}/file(id=${d.id})}" target="_blank" rel="noopener" th:text="${d.originalFileName != null ? d.originalFileName : 'View file'}">View file</a><span th:if="${d.unavailable}" class="admin-muted">Marked unavailable</span></td>
+                <td th:text="${d.uploadedAt != null ? #temporals.format(d.uploadedAt,'dd MMM yyyy HH:mm') : '—'}">—</td>
+                <td><span class="admin-pill" th:classappend="${d.status.name() == 'VERIFIED' ? ' good' : (d.status.name() == 'REJECTED' ? ' bad' : ' warn')}" th:text="${d.status}">UPLOADED</span></td>
+                <td><a class="admin-btn primary small" th:href="@{/admin/candidates/open(username=${d.username})}">Review</a></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(recentDocuments)}"><td colspan="6" class="admin-empty">No BGV documents have been uploaded yet.</td></tr>
+            </tbody>
+        </table></div>
+    </section>
+
+    <section class="admin-panel">
+        <h2>Latest Offer Responses</h2>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Candidate</th><th>Decision</th><th>Joining date</th><th>Phone</th><th>Location</th><th>Submitted</th></tr></thead><tbody>
+        <tr th:each="o : ${offers}"><td th:text="${o.username}"></td><td th:text="${o.decision}"></td><td th:text="${o.joiningDate}"></td><td th:text="${o.phone}"></td><td th:text="${o.workLocation}"></td><td th:text="${o.submittedAt != null ? #temporals.format(o.submittedAt,'dd MMM yyyy HH:mm') : '—'}"></td></tr>
+        <tr th:if="${#lists.isEmpty(offers)}"><td colspan="6" class="admin-empty">No offer responses received yet.</td></tr>
+        </tbody></table></div>
+    </section>
+</main>
+<script>
+ document.getElementById('candidateSearch')?.addEventListener('input', function(){
+   const q=this.value.toLowerCase();
+   document.querySelectorAll('#candidateTable tbody tr').forEach(row=>{row.style.display=row.innerText.toLowerCase().includes(q)?'':'none';});
+ });
+</script>
+</body></html>
