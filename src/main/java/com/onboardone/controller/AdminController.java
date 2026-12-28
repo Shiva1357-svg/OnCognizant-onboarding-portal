@@ -97,7 +97,35 @@ public class AdminController {
     public String candidatesPage() {
         return "redirect:/admin";
     }
+    @PostMapping("/admin/candidates/{id}/toggle-status")
+    public String toggleCandidateStatus(
+            @PathVariable Long id,
+            @RequestParam boolean enabled,
+            RedirectAttributes redirect) {
 
+        CandidateAccount candidate = candidates.findById(id).orElse(null);
+
+        if (candidate == null ||
+                !"CANDIDATE".equalsIgnoreCase(candidate.getRole())) {
+
+            redirect.addFlashAttribute(
+                    "errorMessage", "Candidate was not found.");
+
+            return "redirect:/admin";
+        }
+
+        candidate.setEnabled(enabled);
+        candidates.save(candidate);
+
+        redirect.addFlashAttribute(
+                "successMessage",
+                enabled
+                        ? "Candidate account enabled successfully."
+                        : "Candidate account disabled successfully."
+        );
+
+        return "redirect:/admin";
+    }
     @GetMapping("/admin/candidates/new")
     public String createCandidatePage() {
         return "admin-create-candidate";

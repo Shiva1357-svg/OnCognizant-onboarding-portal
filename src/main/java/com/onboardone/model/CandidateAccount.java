@@ -22,6 +22,8 @@ public class CandidateAccount {
     
     private LocalDate joiningDate;
     
+    @Column(nullable = false)
+    private boolean enabled = true;
 
     // Candidate registration
     @Column(nullable = false)
@@ -88,8 +90,15 @@ public class CandidateAccount {
         this.passwordHash = passwordHash;
         this.candidateName = username; // temporary fallback
     }
+    
 
-    public String getOfferLetterFileName() {
+    public boolean isEnabled() {
+		return enabled;
+	}
+	public void setEnabled(boolean enabled) {
+		this.enabled = enabled;
+	}
+	public String getOfferLetterFileName() {
 		return offerLetterFileName;
 	}
     

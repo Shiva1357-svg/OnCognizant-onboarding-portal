@@ -1,11 +1,14 @@
 package com.onboardone.config;
 
 import java.io.IOException;
+
 import org.springframework.security.core.Authentication;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.stereotype.Component;
+
 import com.onboardone.model.CandidateAccount;
 import com.onboardone.repository.CandidateAccountRepository;
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -37,6 +40,14 @@ public class CandidateLoginSuccessHandler implements AuthenticationSuccessHandle
                 .findByUsernameIgnoreCase(authentication.getName()).orElse(null);
         if (candidate == null) {
             response.sendRedirect(request.getContextPath() + "/login?error");
+            return;
+        }
+     // Check whether candidate account is disabled
+        if (!candidate.isEnabled()) {
+            session.invalidate();
+            response.sendRedirect(
+                request.getContextPath() + "/login?disabled"
+            );
             return;
         }
 

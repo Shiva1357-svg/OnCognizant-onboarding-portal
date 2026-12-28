@@ -629,48 +629,129 @@ public ResponseEntity<Resource> downloadOfferLetter(Authentication auth)
             .body(resource);
 }
 
-	@PostMapping("/offer/respond")
-	public String respond(@RequestParam String decision, @RequestParam(required = false) String joiningDate,
-			@RequestParam(required = false) String contactTime, @RequestParam(required = false) String phone,
-			@RequestParam(required = false) String location, Authentication auth, RedirectAttributes redirect) {
 
-		if (!decision.equals("Accept Offer") && !decision.equals("Decline Offer")) {
 
-			redirect.addFlashAttribute("errorMessage", "Please select Accept Offer or Decline Offer.");
+@PostMapping("/offer/respond")
+public String respond(
+        @RequestParam String decision,
+        @RequestParam(required = false) String contactTime,
+        @RequestParam(required = false) String phone,
+        @RequestParam(required = false) String location,
+        Authentication auth,
+        RedirectAttributes redirect) {
 
-			return "redirect:/offer";
-		}
+    String username = auth.getName();
 
-		// DECLINE OFFER
-		if ("Decline Offer".equals(decision)) {
+    // Prevent multiple offer responses
+    if (offerRepository.existsByUsername(username)) {
 
-			offerRepository.save(new OfferResponse(auth.getName(), decision, null, null, null, null));
+        redirect.addFlashAttribute(
+                "errorMessage",
+                "You have already submitted your offer response. Further changes are not allowed."
+        );
 
-			redirect.addFlashAttribute("successMessage", "Your offer response has been submitted.");
+        return "redirect:/offer";
+    }
 
-			return "redirect:/offer";
-		}
+    // Validate decision
+    if (!"Accept Offer".equals(decision)
+            && !"Decline Offer".equals(decision)) {
 
-		// ACCEPT OFFER VALIDATION
-		if (joiningDate == null || joiningDate.isBlank() || contactTime == null || contactTime.isBlank()
-				|| phone == null || !phone.matches("[0-9+()\\- ]{7,20}") || location == null || location.isBlank()) {
+        redirect.addFlashAttribute(
+                "errorMessage",
+                "Please select Accept Offer or Decline Offer."
+        );
 
-			redirect.addFlashAttribute("errorMessage", "Please provide all required joining details.");
+        return "redirect:/offer";
+    }
 
-			return "redirect:/offer";
-		}
+    // Handle offer rejection
+    if ("Decline Offer".equals(decision)) {
 
-		// SAVE ACCEPTANCE
-		offerRepository.save(new OfferResponse(auth.getName(), decision, LocalDate.parse(joiningDate), contactTime,
-				phone, location));
+        offerRepository.save(
+                new OfferResponse(
+                        username,
+                        decision,
+                        null,
+                        null,
+                        null,
+                        null
+                )
+        );
 
-		markCompleted(auth.getName(), "OFFER");
+        redirect.addFlashAttribute(
+                "successMessage",
+                "Your offer response has been submitted."
+        );
 
-		redirect.addFlashAttribute("successMessage", "Your offer has been successfully accepted.");
+        return "redirect:/offer";
+    }
 
-		// Navigate to Background Verification page
-		return "redirect:/bgv-overview";
-	}
+    // Fetch candidate details from database
+    CandidateAccount candidate = candidateRepository
+            .findByUsernameIgnoreCase(username)
+            .orElse(null);
+
+    if (candidate == null) {
+
+        redirect.addFlashAttribute(
+                "errorMessage",
+                "Candidate account not found."
+        );
+
+        return "redirect:/offer";
+    }
+
+    // Always use the joining date assigned by Admin
+    LocalDate adminJoiningDate = candidate.getJoiningDate();
+
+    if (adminJoiningDate == null) {
+
+        redirect.addFlashAttribute(
+                "errorMessage",
+                "Your joining date has not been assigned by Admin. Please contact the administrator."
+        );
+
+        return "redirect:/offer";
+    }
+
+    // Validate acceptance details
+    if (contactTime == null || contactTime.isBlank()
+            || phone == null
+            || !phone.matches("[0-9+()\\- ]{7,20}")
+            || location == null || location.isBlank()) {
+
+        redirect.addFlashAttribute(
+                "errorMessage",
+                "Please provide all required joining details."
+        );
+
+        return "redirect:/offer";
+    }
+
+    // Save response using Admin-assigned joining date
+    offerRepository.save(
+            new OfferResponse(
+                    username,
+                    decision,
+                    adminJoiningDate,
+                    contactTime,
+                    phone,
+                    location
+            )
+    );
+
+    markCompleted(username, "OFFER");
+
+    redirect.addFlashAttribute(
+            "successMessage",
+            "Your offer has been successfully accepted."
+    );
+
+    return "redirect:/bgv-overview";
+}
+
+
 
 	@PostMapping("/recruiter")
 	public String recruiter(@RequestParam @NotBlank String message, Authentication auth, RedirectAttributes redirect) {
