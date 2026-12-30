@@ -20,7 +20,7 @@
 		<div th:if="${successMessage}" class="alert success"
 			th:text="${successMessage}"></div>
 		<div class="welcome-note">
-			<b>Dear <span th:text="${candidateName}">Candidate</span>,
+			<b>Dear <span th:text="${}">Candidate</span>,
 			</b>
 			<p>
 				Your joining date with Cognizant.  Please
@@ -53,8 +53,7 @@
 			</p>
 			<p class="muted">The  onboarding pass becomes eligible for
 				generation after required pre-joining forms and document checks are
-				complete. This local demo does not perform real background
-				verification.</p>
+				complete.</p>
 			<a class="outline-btn link-button" th:href="@{/bgv}">OPEN
 				DOCUMENT SUBMISSION</a>
 		</div>
